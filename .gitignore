@@ -1,0 +1,19 @@
+# Build outputs
+target/
+
+# Local environment and secret files
+.env
+.env.*
+!.env.example
+
+# IDE files
+.idea/
+*.iml
+.project
+.classpath
+.settings/
+.vscode/
+
+# Operating system files
+.DS_Store
+Thumbs.db
