@@ -12,7 +12,7 @@ public class SecurityConfig {
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) {
         http.authorizeHttpRequests(auth -> auth
-                .requestMatchers(HttpMethod.GET, "/api/v1/governorates").permitAll()
+                .requestMatchers(HttpMethod.GET, "/api/v1/governorates", "/api/v1/villages").permitAll()
                 .anyRequest().authenticated()
         );
         http.httpBasic(basic -> {});
