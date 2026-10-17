@@ -1,0 +1,165 @@
+# Phase 2: validation and REST errors
+
+The implemented business routes are `GET /api/v1/governorates` and
+`GET /api/v1/villages`. They accept no declared body, path variables, or query
+parameters. Both retain their existing JSON arrays, including `200 []` for empty
+collections. Additional query parameters are not validated filters.
+
+## Error contract
+
+Shared MVC infrastructure in `com.qaryati.config.ApiExceptionHandler` extends
+Spring's `ResponseEntityExceptionHandler`. Errors use RFC 9457 ProblemDetail,
+`application/problem+json`, with `type`, `title`, numeric `status`, safe `detail`,
+and `instance` (request path without query values). Spring retains protocol
+headers such as `Allow` and `Accept`.
+
+For an authenticated, CSRF-valid POST to `/api/v1/villages`:
+
+```json
+{
+  "type": "about:blank",
+  "title": "Method Not Allowed",
+  "status": 405,
+  "detail": "The HTTP method is not supported for this resource.",
+  "instance": "/api/v1/villages"
+}
+```
+
+MVC infrastructure covers body and method input validation (400), malformed JSON,
+missing required parameters and type conversion failures (400), unknown routes
+(404), unsupported methods (405), unacceptable response media (406), oversized
+requests (413), unsupported request media (415), and unexpected failures (500).
+Unexpected failures are logged at ERROR using SLF4J. Client responses exclude
+exception messages, stack traces, rejected values, SQL, and internal class names.
+Unclassified persistence exceptions remain 500; there is no write operation with
+a known business conflict to map to 409. Return-value validation failures remain
+server errors, rather than blaming the client.
+
+Validation failures additionally contain `errors`, an array of `{field, message}`.
+Standard constraint codes map to stable messages without interpolating rejected
+values; unknown constraints use `Invalid value.`. Object/cross-parameter errors
+use `request`. Example from the **test-only** controller (not a deployed route):
+
+```json
+{
+  "type": "about:blank",
+  "title": "Bad Request",
+  "status": 400,
+  "detail": "Request validation failed.",
+  "instance": "/test-input",
+  "errors": [{"field": "name", "message": "Must not be blank."}]
+}
+```
+
+## Security boundary
+
+The existing security chain is unchanged: only GETs to the two collection paths
+are public, other requests require authentication, HTTP Basic is configured,
+and CSRF protection is enabled. Anonymous requests to protected paths return 401;
+unsafe requests without a valid CSRF token return 403 before MVC. These filter
+responses are outside this ProblemDetail contract. Authentication, CSRF token
+delivery and consistent security-filter errors belong to a later security phase.
+Controller advice does not replace the filter-chain handlers.
+
+## Automated tests
+
+Use Java 21 and the Maven Wrapper. In PowerShell:
+
+```powershell
+$env:JAVA_HOME = 'C:\Program Files\Java\jdk-21' # adjust to your Java 21 installation
+.\mvnw.cmd '-Dtest=ApiExceptionHandlerTest' test
+```
+
+This MVC slice uses mocked services, the real security chain and test-only input
+routes. It does not start a database or write data. It verifies real empty and
+populated collection responses, error statuses and fields, sanitization, protocol
+headers, and authentication/CSRF preservation. Validation, JSON and parameter
+cases demonstrate infrastructure readiness, not implemented business writes.
+
+For the complete suite, start the existing PostgreSQL service, then configure:
+
+```powershell
+$env:QARYATI_DB_URL = 'jdbc:postgresql://localhost:5433/qaryati'
+$env:QARYATI_DB_USERNAME = 'qaryati'
+# Supply QARYATI_DB_PASSWORD from your existing secret environment; never print it.
+.\mvnw.cmd test
+```
+
+The existing repository tests only read using `findAll()`. Full application tests
+still run Flyway and Hibernate schema validation; startup can apply pending
+migrations. Review migrations before running against a shared database. Phase 2
+adds no migrations and no database-writing tests. Do not reset databases or remove
+volumes. Docker connects at `postgres:5432`; host execution connects at
+`localhost:5433`. `application.yaml` defaults to host port 5432, so set the URL
+explicitly for this Compose setup. Required configuration names are
+`QARYATI_DB_URL`, `QARYATI_DB_USERNAME`, `QARYATI_DB_PASSWORD`. Compose supplies
+the internal URL/username through `SPRING_DATASOURCE_URL` and
+`SPRING_DATASOURCE_USERNAME`.
+
+Verification on 2026-10-17 with Java 21.0.6:
+
+- `.\mvnw.cmd -o '-Dtest=ApiExceptionHandlerTest' test`: 16 tests, no failures,
+  errors or skips.
+- `.\mvnw.cmd -o test`: 19 tests (16 MVC + 3 existing), no failures, errors or
+  skips. PostgreSQL used host port 5433 and the existing container credential,
+  read into the process environment without displaying it. Flyway validated the
+  existing migration and reported no migration necessary.
+- Initial sandbox runs stalled on Mockito JVM attachment pipe access. The first
+  unrestricted full run exposed a missing explicit problem type (fixed) and two
+  database-context errors due to an absent host password (resolved using the
+  running container environment). The final commands above both passed.
+- Apidog/manual HTTP checks were not executed, and the running application was
+  not rebuilt or deployed automatically.
+
+## Apidog checks
+
+1. After rebuilding locally with `docker compose up -d --build`, set an Apidog
+   environment variable `baseUrl` to `http://localhost:8080`.
+2. Send `GET {{baseUrl}}/api/v1/governorates`, with no authentication and
+   `Accept: application/json`. Expect 200 and an array (`[]` if the database is empty).
+3. Send the same GET for `/api/v1/villages`. Expect 200 and an array. Stored data
+   can make either response nonempty; do not delete records to reproduce `[]`.
+4. Send `GET /api/v1/villages` with `Accept: application/xml`. Expect 406 with
+   ProblemDetail, status 406 and instance `/api/v1/villages` (the framework can
+   fall back to a problem media type for errors).
+5. Send `GET /api/v1/unknown` anonymously. Expect 401 from security; do not expect
+   the MVC error schema. With valid existing Basic credentials, the same request
+   reaches MVC and returns 404 ProblemDetail.
+6. Send `POST /api/v1/villages` without CSRF. Expect 403 from security. A 405
+   ProblemDetail and `Allow` including GET can be checked only with valid existing
+   authentication and a valid CSRF token. No production token-delivery endpoint
+   exists yet; the automated test supplies both via Spring Security test support.
+
+Do not invent credentials or disable security to run optional checks. There is no
+production endpoint for manually exercising body validation, malformed JSON or
+parameter conversion; those checks run against test-only routes in the MVC tests.
+Do not induce database failures on the development database to reproduce a 500.
+
+## Requirements and limits
+
+| Source | Phase 2 evidence |
+| --- | --- |
+| `docs/requirements.md`, API-01 | Consistent structured errors and appropriate statuses; validation infrastructure and documented API checks. Filtering/pagination and full API documentation remain deferred. |
+| `docs/requirements.md`, NFR-01; `docs/adr/ADR-002-modular-monolith.md` | Shared HTTP advice in config, without new dependencies between domain modules or business logic in controllers. |
+| `docs/requirements.md`, NFR-02 | Environment-based setup and sanitized client errors; existing security retained. Full observability/security requirements remain deferred. |
+| `docs/requirements.md`, NFR-03 | MVC behavior tests with mocked services; existing read-only persistence tests retained. |
+| `docs/architecture.md`, sections 4.1, 11, 12; ADR-001 implementation guidance | Central error contract and controller/validation tests using existing framework dependencies. |
+
+The original instructor specification/grading rubric is not present; the working
+baseline attributes requirements to it, but full instructor compliance cannot be
+independently verified.
+
+Future write APIs must add `@Valid` request DTOs with constraints derived from
+approved rules and the schema (nonblank Arabic names; optional latitude -90..90,
+longitude -180..180; positive land area). Optional governorate relationships must
+remain optional unless requirements change. Services retain business checks such
+as referenced-resource existence and accurately classified conflicts. For Spring
+MVC's built-in method validation, constraints on parameters do not need class-level
+`@Validated`; service proxy validation is a separate mechanism and server failures
+must not automatically become client errors.
+
+Authentication/user management, authorization design, village CRUD, individual
+resource lookup, population/source/audit features, external integration, search,
+performance work, and full API tooling remain deferred. No applied migration,
+successful endpoint contract or security setting changes in this phase. This
+incremental framework choice does not require a new architecture ADR.
