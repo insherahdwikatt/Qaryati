@@ -45,6 +45,10 @@ Backend foundation implemented, including:
 
 Additional application features are under development.
 
+Phase 2 adds shared REST error handling and validation infrastructure. See
+[API errors and validation](docs/api-errors.md) for the contract, test commands,
+Apidog checks, configuration and scope limits.
+
 ## Getting Started with Docker
 
 ### Prerequisites
