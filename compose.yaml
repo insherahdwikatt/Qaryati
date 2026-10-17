@@ -1,0 +1,35 @@
+services:
+  app:
+    build: .
+    container_name: qaryati-app
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/qaryati
+      SPRING_DATASOURCE_USERNAME: qaryati
+      QARYATI_DB_PASSWORD: ${QARYATI_DB_PASSWORD:?Set QARYATI_DB_PASSWORD}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+
+  postgres:
+    image: postgres:17
+    container_name: qaryati-db
+    ports:
+      - "5433:5432"
+    environment:
+      POSTGRES_DB: qaryati
+      POSTGRES_USER: qaryati
+      POSTGRES_PASSWORD: ${QARYATI_DB_PASSWORD:?Set QARYATI_DB_PASSWORD}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U qaryati -d qaryati"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
