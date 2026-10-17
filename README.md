@@ -1,11 +1,11 @@
-# Qaryati
+﻿# Qaryati
 
-Qaryati is an API-centric platform for organizing and providing
-reliable information about Palestinian villages.
+Qaryati is an API-centric platform for organizing and providing reliable information about Palestinian villages.
 
 ## Project Scope
 
 The platform will manage:
+
 - Village identity and alternative names
 - Geographic information and nearby villages
 - Population records and their sources
@@ -17,14 +17,68 @@ The platform will manage:
 ## Team
 
 - Insherah
-- Team Member 2
-- Team Member 3
-- Team Member 4
+- Raya
+- Meera
+- Masuod
 
 ## Technology Stack
 
-To be decided by the team.
+- Java 21
+- Spring Boot 4.1.1
+- Maven
+- PostgreSQL 17
+- Spring Data JPA / Hibernate
+- Flyway for database migrations
+- Spring Security
+- Docker and Docker Compose
+- JUnit and Testcontainers
+- REST API
 
 ## Project Status
 
-Requirements analysis and initial architecture planning.
+Backend foundation implemented, including:
+
+- Initial database schema and Flyway migrations
+- Governorate and Village REST API endpoints
+- Database integration tests
+- Docker Compose setup for Spring Boot and PostgreSQL
+
+Additional application features are under development.
+
+## Getting Started with Docker
+
+### Prerequisites
+
+- Git
+- Docker Desktop (running)
+
+### Setup
+
+**1.** Clone the repository or pull the latest changes from `main`.
+
+**2.** Copy `.env.example` to `.env`:
+
+`Copy-Item .env.example .env`
+
+**3.** Open `.env` and replace `change_me` with a local database password.
+
+**4.** Start the application and database:
+
+`docker compose up -d --build`
+
+**5.** Access the Village API:
+
+http://localhost:8080/api/v1/villages
+
+### Services
+
+- Spring Boot API: `localhost:8080`
+- PostgreSQL: `localhost:5433`
+
+### Important Notes
+
+- Never commit `.env` or database passwords to GitHub.
+- Database data is stored in a persistent Docker volume.
+- Do not run `docker compose down -v` unless you intentionally want to delete database data.
+- Stop containers without deleting data using `docker compose down`.
+- If the database volume already exists, changing the password in `.env` alone will not change the existing PostgreSQL user's password.
