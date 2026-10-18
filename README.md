@@ -49,6 +49,10 @@ Phase 2 adds shared REST error handling and validation infrastructure. See
 [API errors and validation](docs/api-errors.md) for the contract, test commands,
 Apidog checks, configuration and scope limits.
 
+Phase 3 provides database-backed session authentication and opt-in local account
+provisioning. See [Authentication](docs/authentication.md) for setup, login,
+CSRF/cookie handling, logout, tests and limitations.
+
 ## Getting Started with Docker
 
 ### Prerequisites

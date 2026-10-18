@@ -53,13 +53,13 @@ use `request`. Example from the **test-only** controller (not a deployed route):
 
 ## Security boundary
 
-The existing security chain is unchanged: only GETs to the two collection paths
-are public, other requests require authentication, HTTP Basic is configured,
-and CSRF protection is enabled. Anonymous requests to protected paths return 401;
-unsafe requests without a valid CSRF token return 403 before MVC. These filter
-responses are outside this ProblemDetail contract. Authentication, CSRF token
-delivery and consistent security-filter errors belong to a later security phase.
-Controller advice does not replace the filter-chain handlers.
+Phase 3 now provides database-backed sessions, a public CSRF-token endpoint and
+filter-chain ProblemDetail responses; see [authentication](authentication.md).
+The two collection GETs remain public, and CSRF protection remains enabled.
+Protected anonymous reads return 401; unsafe requests without valid CSRF return
+403 before MVC. Dedicated security handlers write the same error contract;
+controller advice does not replace filter-chain handlers. HTTP Basic has been
+replaced by session login.
 
 ## Automated tests
 
@@ -123,12 +123,12 @@ Verification on 2026-10-17 with Java 21.0.6:
    ProblemDetail, status 406 and instance `/api/v1/villages` (the framework can
    fall back to a problem media type for errors).
 5. Send `GET /api/v1/unknown` anonymously. Expect 401 from security; do not expect
-   the MVC error schema. With valid existing Basic credentials, the same request
-   reaches MVC and returns 404 ProblemDetail.
+   the MVC handler to run. Phase 3 formats this 401 as ProblemDetail too. With a
+   valid authenticated session, the same request reaches MVC and returns 404.
 6. Send `POST /api/v1/villages` without CSRF. Expect 403 from security. A 405
    ProblemDetail and `Allow` including GET can be checked only with valid existing
-   authentication and a valid CSRF token. No production token-delivery endpoint
-   exists yet; the automated test supplies both via Spring Security test support.
+   authentication and a valid CSRF token. Phase 3 supplies login and token
+   retrieval; follow the session flow in [authentication](authentication.md).
 
 Do not invent credentials or disable security to run optional checks. There is no
 production endpoint for manually exercising body validation, malformed JSON or
@@ -158,8 +158,9 @@ MVC's built-in method validation, constraints on parameters do not need class-le
 `@Validated`; service proxy validation is a separate mechanism and server failures
 must not automatically become client errors.
 
-Authentication/user management, authorization design, village CRUD, individual
-resource lookup, population/source/audit features, external integration, search,
-performance work, and full API tooling remain deferred. No applied migration,
-successful endpoint contract or security setting changes in this phase. This
-incremental framework choice does not require a new architecture ADR.
+Phase 3 implements authentication and local provisioning. User administration,
+business authorization design, village CRUD, individual resource lookup,
+population/source/audit features, external integration, search, performance work,
+and full API tooling remain deferred. Phase 2 changed no applied migration,
+successful endpoint contract or security setting and required no new ADR; the
+subsequent authentication decision is recorded separately in ADR-003.

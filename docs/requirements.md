@@ -111,7 +111,7 @@ The sections below distinguish **assignment requirements** from **team-selected 
 | Database | PostgreSQL |
 | Persistence | Spring Data JPA / Hibernate + selected raw SQL |
 | Migrations | Flyway |
-| Security | Spring Security; authentication mechanism TBD |
+| Security | Spring Security sessions (Phase 3, ADR-003); business-role permissions deferred to Phase 4 |
 | API documentation | OpenAPI / Swagger UI as an agreed equivalent, subject to any required course approval |
 | Tests | JUnit + Spring Boot Test; Testcontainers where useful |
 | Load testing | k6 |

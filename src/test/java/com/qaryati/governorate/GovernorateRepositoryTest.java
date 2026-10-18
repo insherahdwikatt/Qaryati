@@ -6,7 +6,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 
-@SpringBootTest
+@SpringBootTest(properties = "QARYATI_PROVISION_ENABLED=false")
 class GovernorateRepositoryTest {
 
     @Autowired
