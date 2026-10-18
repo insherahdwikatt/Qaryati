@@ -30,7 +30,9 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 /** No database: real security filters, mocked services, and explicitly imported test-only routes. */
 @WebMvcTest(controllers = {GovernorateController.class, VillageController.class})
-@Import({SecurityConfig.class, ApiExceptionHandler.class, ApiExceptionHandlerTest.InputController.class})
+@Import({SecurityConfig.class, ApiExceptionHandler.class, ApiExceptionHandlerTest.InputController.class,
+        ApiExceptionHandlerTest.FrameworkRouteSecurity.class, MethodSecurityConfig.class,
+        ApiExceptionHandlerTest.RoleController.class})
 class ApiExceptionHandlerTest {
     @Autowired MockMvc mvc;
     @MockitoBean GovernorateService governorates;
@@ -117,15 +119,15 @@ class ApiExceptionHandlerTest {
 
     @Test
     void unsupportedMethodPreservesAllow() throws Exception {
-        mvc.perform(post("/api/v1/villages").with(user("tester")).with(csrf()))
+        mvc.perform(put("/test-input").with(user("tester")).with(csrf()))
                 .andExpect(status().isMethodNotAllowed()).andExpect(header().string("Allow", containsString("GET")))
-                .andExpect(jsonPath("$.status").value(405)).andExpect(jsonPath("$.instance").value("/api/v1/villages"));
+                .andExpect(jsonPath("$.status").value(405)).andExpect(jsonPath("$.instance").value("/test-input"));
     }
 
     @Test
-    void unknownRouteIsSanitizedAfterSecurityAllowsIt() throws Exception {
-        mvc.perform(get("/api/v1/unknown").with(user("tester"))).andExpect(status().isNotFound())
-                .andExpect(jsonPath("$.status").value(404)).andExpect(jsonPath("$.instance").value("/api/v1/unknown"));
+    void missingTestRouteIsSanitizedAfterSecurityAllowsIt() throws Exception {
+        mvc.perform(get("/test-framework-missing").with(user("tester"))).andExpect(status().isNotFound())
+                .andExpect(jsonPath("$.status").value(404)).andExpect(jsonPath("$.instance").value("/test-framework-missing"));
     }
 
     @Test
@@ -160,6 +162,32 @@ class ApiExceptionHandlerTest {
         mvc.perform(post("/api/v1/villages").with(user("tester"))).andExpect(status().isForbidden());
     }
 
+    @ParameterizedTest
+    @ValueSource(strings = {"CONTRIBUTOR", "VERIFIER", "ADMINISTRATOR", "NONE"})
+    void methodRoleDenialsUseProblemDetailWithValidCsrf(String role) throws Exception {
+        var principal = user("tester");
+        if (role.equals("NONE")) principal.authorities(new org.springframework.security.core.GrantedAuthority[0]);
+        else principal.roles(role);
+        var result = mvc.perform(post("/test-role-check").with(principal).with(csrf()));
+        if (role.equals("VERIFIER")) result.andExpect(status().isOk());
+        else result.andExpect(status().isForbidden())
+                .andExpect(content().contentTypeCompatibleWith("application/problem+json"))
+                .andExpect(jsonPath("$.type").value("about:blank"))
+                .andExpect(jsonPath("$.status").value(403))
+                .andExpect(jsonPath("$.title").value("Forbidden"))
+                .andExpect(jsonPath("$.instance").value("/test-role-check"))
+                .andExpect(jsonPath("$.trace").doesNotExist())
+                .andExpect(content().string(not(containsString("AccessDeniedException"))));
+    }
+
+    @RestController
+    static class RoleController {
+        /** A test-only capability, not a village/review permission or deployed endpoint. */
+        @PostMapping("/test-role-check")
+        @org.springframework.security.access.prepost.PreAuthorize("hasRole('VERIFIER')")
+        public void verifierOnly() {}
+    }
+
     @RestController
     static class InputController {
         record Input(@NotBlank String name) {}
@@ -167,5 +195,26 @@ class ApiExceptionHandlerTest {
         void body(@Valid @RequestBody Input input) {}
         @GetMapping("/test-input")
         int parameter(@RequestParam @Min(1) int count) { return count; }
+    }
+
+    /** Only this test slice admits these literal paths; the production chain still denies them. */
+    @org.springframework.boot.test.context.TestConfiguration(proxyBeanMethods = false)
+    static class FrameworkRouteSecurity {
+        @org.springframework.context.annotation.Bean
+        @org.springframework.core.annotation.Order(0)
+        org.springframework.security.web.SecurityFilterChain frameworkRoutes(
+                org.springframework.security.config.annotation.web.builders.HttpSecurity http,
+                tools.jackson.databind.ObjectMapper mapper) {
+            SecurityProblemSupport problems = new SecurityProblemSupport(mapper);
+            http.securityMatcher("/test-input", "/test-framework-missing", "/test-role-check")
+                    .authorizeHttpRequests(auth -> auth.anyRequest().authenticated())
+                    .exceptionHandling(errors -> errors.authenticationEntryPoint((request, response, exception) ->
+                            problems.write(request, response, org.springframework.http.HttpStatus.UNAUTHORIZED,
+                                    "Authentication is required."))
+                            .accessDeniedHandler((request, response, exception) ->
+                                    problems.write(request, response, org.springframework.http.HttpStatus.FORBIDDEN,
+                                            "Access denied or CSRF token missing or invalid.")));
+            return http.build();
+        }
     }
 }

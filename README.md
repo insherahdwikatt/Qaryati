@@ -53,6 +53,10 @@ Phase 3 provides database-backed session authentication and opt-in local account
 provisioning. See [Authentication](docs/authentication.md) for setup, login,
 CSRF/cookie handling, logout, tests and limitations.
 
+Phase 4 explicitly allowlists current routes, denies unmatched requests and enables
+method authorization. See [Authorization](docs/authorization.md) for the current
+permissions matrix, requirement sources, tests and deferred business policies.
+
 ## Getting Started with Docker
 
 ### Prerequisites

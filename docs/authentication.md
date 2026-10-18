@@ -15,8 +15,11 @@ account are replaced. Do not send Basic credentials: retain the session cookie.
 | POST `/api/v1/auth/logout` | CSRF token + cookie | 204, session invalidated, cookie expired |
 
 GET `/api/v1/governorates` and GET `/api/v1/villages` remain public and return
-their existing JSON arrays. Other routes remain authenticated. No registration,
-user-admin or role-management route has been added. Login and logout are handled
+their existing JSON arrays. Phase 4 explicitly permits authenticated GETs to
+`/api/v1/auth/me`, `/actuator/health` and `/actuator/info`, and denies unmatched
+routes even for ADMINISTRATOR. See [authorization](authorization.md) for the
+permissions matrix and the distinction between implemented and planned policy.
+No registration, user-admin or role-management route has been added. Login and logout are handled
 by Spring Security filters, not business controllers. GET on a login path is not
 an HTML login page.
 
