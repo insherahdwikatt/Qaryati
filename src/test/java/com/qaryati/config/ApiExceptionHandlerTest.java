@@ -35,6 +35,7 @@ class ApiExceptionHandlerTest {
     @Autowired MockMvc mvc;
     @MockitoBean GovernorateService governorates;
     @MockitoBean VillageService villages;
+    @MockitoBean org.springframework.security.core.userdetails.UserDetailsService users;
 
     @ParameterizedTest
     @ValueSource(strings = {"governorates", "villages"})

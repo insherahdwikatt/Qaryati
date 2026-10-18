@@ -200,6 +200,13 @@ The team must review the conceptual ERD before implementing the first production
 
 ## 9. Authentication and authorization
 
+Phase 3 implements database-backed session authentication with BCrypt, CSRF and
+opt-in account provisioning; see [authentication](authentication.md) and
+[ADR-003](adr/ADR-003-session-authentication.md). The detailed business-role
+permissions matrix remains Phase 4 work. The questions below describe the broader
+design baseline; the authentication mechanism and 30-minute idle session lifetime
+are now implemented.
+
 Spring Security will protect write and administrative operations.
 
 Public read access and protected write access are proposed in `docs/use-cases.md`, but the exact role model remains open.
@@ -287,11 +294,13 @@ At least three ADRs are required by the assignment. Proposed records are:
 | --- | --- |
 | ADR-001 | Java 21, Spring Boot, and PostgreSQL technology stack |
 | ADR-002 | Modular Monolith architecture |
-| ADR-003 | External geographic API provider and resilience strategy |
+| ADR-003 | Database-backed session authentication (implemented in Phase 3) |
+| ADR-004 (planned) | External geographic API provider and resilience strategy |
 
 Each ADR should record the context, considered alternatives, decision, consequences, and trade-offs.
 
-ADR-003 must wait until the team evaluates and selects the external provider.
+The external-provider ADR must wait until the team evaluates and selects that
+provider. ADR-003 records the authentication decision separately.
 
 ## 16. Open architecture decisions
 
@@ -299,7 +308,7 @@ Before implementation, the team must confirm:
 
 1. Exact Spring Boot release and project dependencies.
 2. Final module boundaries and allowed dependencies.
-3. Authentication mechanism and authorization rules.
+3. Business authorization rules (session authentication is implemented in ADR-003).
 4. Verification workflow and conflict-handling policy.
 5. Final API and error contracts.
 6. External provider and resilience settings.
