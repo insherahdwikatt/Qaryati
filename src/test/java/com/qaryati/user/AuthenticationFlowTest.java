@@ -17,6 +17,12 @@ import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
 import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.context.annotation.Import;
+import org.springframework.security.access.AccessDeniedException;
+import org.springframework.security.core.context.SecurityContext;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.web.context.HttpSessionSecurityContextRepository;
+import com.qaryati.config.RoleAuthorizationProbe;
 import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
 import org.testcontainers.postgresql.PostgreSQLContainer;
@@ -33,6 +39,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @AutoConfigureMockMvc
 @Testcontainers
 @Transactional
+@Import(AuthenticationFlowTest.ProbeConfiguration.class)
 class AuthenticationFlowTest {
     @Container @ServiceConnection
     static final PostgreSQLContainer postgres = new PostgreSQLContainer("postgres:17");
@@ -44,6 +51,13 @@ class AuthenticationFlowTest {
     @Autowired PasswordEncoder encoder;
     @Autowired AccountProvisioner provisioner;
     @Autowired org.springframework.jdbc.core.JdbcTemplate jdbc;
+    @Autowired RoleAuthorizationProbe probe;
+
+    @org.springframework.boot.test.context.TestConfiguration(proxyBeanMethods = false)
+    static class ProbeConfiguration {
+        @org.springframework.context.annotation.Bean
+        RoleAuthorizationProbe roleProbe() { return new RoleAuthorizationProbe(); }
+    }
 
     String username;
     String password;
@@ -253,6 +267,131 @@ class AuthenticationFlowTest {
         mvc.perform(get("/api/v1/villages")).andExpect(status().isOk()).andExpect(content().json("[]"));
         Client client = loggedIn();
         mvc.perform(post("/api/v1/auth/register").session(client.session()).header(client.header(), client.token()))
-                .andExpect(status().isNotFound());
+                .andExpect(status().isForbidden());
+    }
+
+    Client loginWithRoles(String... names) throws Exception {
+        Set<Role> persistedRoles = new java.util.HashSet<>();
+        for (String name : names) {
+            persistedRoles.add(roles.findByName(name).orElseGet(() -> roles.saveAndFlush(new Role(name))));
+        }
+        String name = "policy-" + UUID.randomUUID();
+        accounts.saveAndFlush(new UserAccount(name, encoder.encode(password), true, persistedRoles));
+        Client client = csrf(null);
+        mvc.perform(login(client, name, password)).andExpect(status().isOk());
+        return csrf(client.session());
+    }
+
+    void withSessionAuthorities(Client client, Runnable checks) {
+        SecurityContext previous = SecurityContextHolder.getContext();
+        try {
+            SecurityContext actual = (SecurityContext) client.session().getAttribute(
+                    HttpSessionSecurityContextRepository.SPRING_SECURITY_CONTEXT_KEY);
+            assertNotNull(actual);
+            SecurityContextHolder.setContext(actual);
+            checks.run();
+        } finally {
+            SecurityContextHolder.setContext(previous);
+        }
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"CONTRIBUTOR", "VERIFIER", "ADMINISTRATOR"})
+    void persistedRolesDriveProxiedMethodChecksWithoutAdministratorBypass(String role) throws Exception {
+        Client client = loginWithRoles(role);
+        mvc.perform(get("/api/v1/auth/me").session(client.session())).andExpect(status().isOk())
+                .andExpect(jsonPath("$.roles", contains(role)));
+        withSessionAuthorities(client, () -> {
+            if (role.equals("CONTRIBUTOR")) assertEquals("contributor", probe.contributorOnly());
+            else assertThrows(AccessDeniedException.class, probe::contributorOnly);
+            if (role.equals("VERIFIER")) assertEquals("verifier", probe.verifierOnly());
+            else assertThrows(AccessDeniedException.class, probe::verifierOnly);
+            if (role.equals("ADMINISTRATOR")) assertEquals("administrator", probe.administratorOnly());
+            else assertThrows(AccessDeniedException.class, probe::administratorOnly);
+        });
+        // A valid token ensures denial is authorization, not CSRF. No write endpoint exists.
+        mvc.perform(post("/api/v1/villages").session(client.session()).header(client.header(), client.token()))
+                .andExpect(status().isForbidden()).andExpect(jsonPath("$.status").value(403))
+                .andExpect(jsonPath("$.type").value("about:blank"))
+                .andExpect(jsonPath("$.instance").value("/api/v1/villages"))
+                .andExpect(jsonPath("$.trace").doesNotExist()).andExpect(jsonPath("$.exception").doesNotExist())
+                .andExpect(content().string(not(containsString(password))));
+    }
+
+    @Test
+    void rolelessPersistedAccountCanReadOwnProfileButHasNoRoleCapabilities() throws Exception {
+        Client client = loginWithRoles();
+        mvc.perform(get("/api/v1/auth/me").session(client.session())).andExpect(status().isOk())
+                .andExpect(jsonPath("$.roles").isEmpty());
+        withSessionAuthorities(client, () -> {
+            assertThrows(AccessDeniedException.class, probe::contributorOnly);
+            assertThrows(AccessDeniedException.class, probe::verifierOnly);
+            assertThrows(AccessDeniedException.class, probe::administratorOnly);
+        });
+    }
+
+    @Test
+    void persistedMultipleRolesAreCombinedWithoutHierarchy() throws Exception {
+        Client client = loginWithRoles("CONTRIBUTOR", "VERIFIER");
+        withSessionAuthorities(client, () -> {
+            assertEquals("contributor", probe.contributorOnly());
+            assertEquals("verifier", probe.verifierOnly());
+            assertThrows(AccessDeniedException.class, probe::administratorOnly);
+        });
+    }
+
+    @Test
+    void databaseRoleChangesRequireAnotherLoginToRefreshSessionAuthorities() throws Exception {
+        Client client = loggedIn();
+        Role verifier = roles.saveAndFlush(new Role("VERIFIER"));
+        jdbc.update("insert into user_roles (user_id, role_id) select id, ? from users where username = ?",
+                jdbc.queryForObject("select id from roles where name = ?", Long.class, verifier.getName()), username);
+        entityManager.clear();
+        mvc.perform(get("/api/v1/auth/me").session(client.session())).andExpect(status().isOk())
+                .andExpect(jsonPath("$.roles", contains("CONTRIBUTOR")));
+        withSessionAuthorities(client, () -> assertThrows(AccessDeniedException.class, probe::verifierOnly));
+        mvc.perform(post("/api/v1/auth/logout").session(client.session()).header(client.header(), client.token()))
+                .andExpect(status().isNoContent());
+        Client refreshed = loggedIn();
+        mvc.perform(get("/api/v1/auth/me").session(refreshed.session())).andExpect(status().isOk())
+                .andExpect(jsonPath("$.roles", contains("CONTRIBUTOR", "VERIFIER")));
+        withSessionAuthorities(refreshed, () -> assertEquals("verifier", probe.verifierOnly()));
+    }
+
+    @Test
+    void unmatchedRoutesAreDeniedIncludingForAdministratorAndWithoutCsrfConfusion() throws Exception {
+        Client admin = loginWithRoles("ADMINISTRATOR");
+        for (String path : new String[]{"/api/v1/unknown", "/api/v1/villages/1", "/test-input", "/actuator/env",
+                "/actuator", "/actuator/health/nested", "/api/v1/auth/me/extra"}) {
+            mvc.perform(get(path)).andExpect(status().isUnauthorized()).andExpect(jsonPath("$.status").value(401));
+            mvc.perform(get(path).session(admin.session())).andExpect(status().isForbidden())
+                    .andExpect(jsonPath("$.status").value(403)).andExpect(jsonPath("$.instance").value(path));
+        }
+        mvc.perform(post("/api/v1/villages").session(admin.session()).header(admin.header(), admin.token()))
+                .andExpect(status().isForbidden());
+        Client anonymous = csrf(null);
+        mvc.perform(post("/api/v1/villages").session(anonymous.session())
+                .header(anonymous.header(), anonymous.token())).andExpect(status().isUnauthorized());
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"/actuator/health", "/actuator/info"})
+    void documentedActuatorReadsStayAuthenticated(String path) throws Exception {
+        mvc.perform(get(path)).andExpect(status().isUnauthorized()).andExpect(jsonPath("$.status").value(401));
+        Client client = loggedIn();
+        mvc.perform(get(path).session(client.session())).andExpect(status().isOk());
+    }
+
+    @Test
+    void internalErrorDispatchCanRenderWithoutOpeningErrorEndpoint() throws Exception {
+        mvc.perform(get("/error")).andExpect(status().isUnauthorized());
+        mvc.perform(get("/error").with(request -> {
+                    request.setDispatcherType(jakarta.servlet.DispatcherType.ERROR);
+                    return request;
+                })
+                .requestAttr(jakarta.servlet.RequestDispatcher.ERROR_STATUS_CODE, 500)
+                .requestAttr(jakarta.servlet.RequestDispatcher.ERROR_REQUEST_URI, "/original"))
+                .andExpect(status().isInternalServerError()).andExpect(jsonPath("$.status").value(500))
+                .andExpect(jsonPath("$.trace").doesNotExist());
     }
 }

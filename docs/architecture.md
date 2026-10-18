@@ -203,7 +203,10 @@ The team must review the conceptual ERD before implementing the first production
 Phase 3 implements database-backed session authentication with BCrypt, CSRF and
 opt-in account provisioning; see [authentication](authentication.md) and
 [ADR-003](adr/ADR-003-session-authentication.md). The detailed business-role
-permissions matrix remains Phase 4 work. The questions below describe the broader
+permissions for unimplemented business operations remain deferred. Phase 4's
+[authorization matrix](authorization.md) documents current route enforcement,
+method security and explicitly proposed future permissions. The questions below
+describe the broader
 design baseline; the authentication mechanism and 30-minute idle session lifetime
 are now implemented.
 

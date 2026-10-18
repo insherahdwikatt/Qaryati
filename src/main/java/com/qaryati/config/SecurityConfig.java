@@ -1,6 +1,7 @@
 package com.qaryati.config;
 
 import com.qaryati.user.CurrentUserResponse;
+import jakarta.servlet.DispatcherType;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
@@ -30,8 +31,12 @@ public class SecurityConfig {
         provider.setPasswordEncoder(encoder);
         http.authenticationProvider(provider);
         http.authorizeHttpRequests(auth -> auth
+                // Allow the container to render errors, without opening /error to direct requests.
+                .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
                 .requestMatchers(HttpMethod.GET, "/api/v1/governorates", "/api/v1/villages", "/api/v1/auth/csrf").permitAll()
-                .anyRequest().authenticated()
+                .requestMatchers(HttpMethod.GET, "/api/v1/auth/me", "/actuator/health", "/actuator/info").authenticated()
+                // New routes need an explicit policy; even ADMINISTRATOR has no implicit bypass.
+                .anyRequest().denyAll()
         );
         http.exceptionHandling(errors -> errors
                 .authenticationEntryPoint((request, response, exception) -> problems.write(request, response,
@@ -47,8 +52,7 @@ public class SecurityConfig {
                     mapper.writeValue(response.getOutputStream(), CurrentUserResponse.from(authentication));
                 })
                 .failureHandler((request, response, exception) -> problems.write(request, response,
-                        HttpStatus.UNAUTHORIZED, "Invalid credentials."))
-                .permitAll());
+                        HttpStatus.UNAUTHORIZED, "Invalid credentials.")));
         http.logout(logout -> logout.logoutUrl("/api/v1/auth/logout")
                 .deleteCookies("JSESSIONID")
                 .logoutSuccessHandler((request, response, authentication) -> response.setStatus(204)));

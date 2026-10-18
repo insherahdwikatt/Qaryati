@@ -13,14 +13,15 @@ Spring's `ResponseEntityExceptionHandler`. Errors use RFC 9457 ProblemDetail,
 and `instance` (request path without query values). Spring retains protocol
 headers such as `Allow` and `Accept`.
 
-For an authenticated, CSRF-valid POST to `/api/v1/villages`:
+Phase 4's deny-by-default routing blocks an authenticated, CSRF-valid POST to
+`/api/v1/villages` before MVC, returning:
 
 ```json
 {
   "type": "about:blank",
-  "title": "Method Not Allowed",
-  "status": 405,
-  "detail": "The HTTP method is not supported for this resource.",
+  "title": "Forbidden",
+  "status": 403,
+  "detail": "Access denied or CSRF token missing or invalid.",
   "instance": "/api/v1/villages"
 }
 ```
@@ -29,6 +30,9 @@ MVC infrastructure covers body and method input validation (400), malformed JSON
 missing required parameters and type conversion failures (400), unknown routes
 (404), unsupported methods (405), unacceptable response media (406), oversized
 requests (413), unsupported request media (415), and unexpected failures (500).
+These MVC responses require a request to pass authorization first. The 404 and
+405 handlers and protocol headers remain tested through explicitly admitted
+test-only routes; unmatched production paths/methods now stop at security.
 Unexpected failures are logged at ERROR using SLF4J. Client responses exclude
 exception messages, stack traces, rejected values, SQL, and internal class names.
 Unclassified persistence exceptions remain 500; there is no write operation with
@@ -60,6 +64,9 @@ Protected anonymous reads return 401; unsafe requests without valid CSRF return
 403 before MVC. Dedicated security handlers write the same error contract;
 controller advice does not replace filter-chain handlers. HTTP Basic has been
 replaced by session login.
+Phase 4 further denies unmatched paths/methods for authenticated users too (403).
+Exact authenticated profile/health/info reads remain available. See
+[authorization](authorization.md) for the allowlist and current policy matrix.
 
 ## Automated tests
 
@@ -70,8 +77,9 @@ $env:JAVA_HOME = 'C:\Program Files\Java\jdk-21' # adjust to your Java 21 install
 .\mvnw.cmd '-Dtest=ApiExceptionHandlerTest' test
 ```
 
-This MVC slice uses mocked services, the real security chain and test-only input
-routes. It does not start a database or write data. It verifies real empty and
+This MVC slice uses mocked services, the production security chain and a separate
+test-only chain admitting three literal infrastructure-test paths. It does not
+start a database or write data. It verifies real empty and
 populated collection responses, error statuses and fields, sanitization, protocol
 headers, and authentication/CSRF preservation. Validation, JSON and parameter
 cases demonstrate infrastructure readiness, not implemented business writes.
@@ -124,11 +132,12 @@ Verification on 2026-10-17 with Java 21.0.6:
    fall back to a problem media type for errors).
 5. Send `GET /api/v1/unknown` anonymously. Expect 401 from security; do not expect
    the MVC handler to run. Phase 3 formats this 401 as ProblemDetail too. With a
-   valid authenticated session, the same request reaches MVC and returns 404.
-6. Send `POST /api/v1/villages` without CSRF. Expect 403 from security. A 405
-   ProblemDetail and `Allow` including GET can be checked only with valid existing
-   authentication and a valid CSRF token. Phase 3 supplies login and token
-   retrieval; follow the session flow in [authentication](authentication.md).
+   valid authenticated session, Phase 4 now denies the same request with 403.
+6. Send `POST /api/v1/villages` without CSRF. Expect 403 from security. With a
+   valid authenticated session and token, it still returns 403, now from the deny
+   fallback. Protocol-level 405/Allow behavior remains covered on test-only
+   paths; no production write route is implied. Follow token retrieval and login
+   in [authentication](authentication.md).
 
 Do not invent credentials or disable security to run optional checks. There is no
 production endpoint for manually exercising body validation, malformed JSON or
