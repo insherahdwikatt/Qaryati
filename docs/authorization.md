@@ -1,9 +1,9 @@
 # Phase 4: authorization for the current application
 
-This phase implements an explicit HTTP allowlist, deny-by-default routing and
-Spring method-security infrastructure. The production API still has only public
-collection reads and authentication/profile operations. There are no business
-write, review, source, population or audit operations to authorize yet.
+Phase 4 established an explicit HTTP allowlist, deny-by-default routing and
+Spring method-security infrastructure. Phase 5 now also implements public village
+details/search and protected village creation, replacement and deletion. Review,
+source, population and audit operations remain deferred. See [Village API](villages.md).
 
 The working tree was clean on branch Raya at inspection. No schema or account
 data changes are required. The original instructor specification/rubric is not
@@ -22,12 +22,15 @@ available; full compliance cannot be verified against that original source.
 - `authentication.md` and ADR-003 document the existing session flow, profile,
   CSRF, provisioning and role snapshots. Application configuration exposes only
   Actuator health and info; Phase 3 required authentication for both.
+- Phase 5's ADMINISTRATOR-only village write fallback follows the explicit phase
+  instruction for unspecified permissions. Draft UC-03/04 actors are not approved
+  operation grants; contributor/verifier writes still require policy confirmation.
 - The restrictive HTTP fallback below is an implementation safety decision
   requested for Phase 4, not an invented instructor rule. Requirements and use
   cases are not edited to imply that these decisions were already approved.
 
 Supported role names are **CONTRIBUTOR**, **VERIFIER**, **ADMINISTRATOR**. A
-read-only check of the current local database found only CONTRIBUTOR populated;
+read-only check of the local database on 2026-10-19 found only CONTRIBUTOR populated;
 the other supported roles are exercised in isolated fixtures, not seeded into
 development data. Anonymous visitors are not a persisted VISITOR role.
 
@@ -42,6 +45,11 @@ its own profile and the previously authenticated infrastructure reads.
 | --- | --- | --- | --- | --- | --- | --- |
 | GET `/api/v1/governorates` | Allowed, 200 | Allowed | Allowed | Allowed | Allowed | Existing public contract; UC-01 / authentication.md |
 | GET `/api/v1/villages` | Allowed, 200 | Allowed | Allowed | Allowed | Allowed | Existing public contract; UC-01; empty array remains successful |
+| GET `/api/v1/villages/search` | Allowed, 200 | Allowed | Allowed | Allowed | Allowed | Implemented database search/filter/page/sort; UC-01 / API-01 |
+| GET `/api/v1/villages/{id}` | Allowed | Allowed | Allowed | Allowed | Allowed | Implemented core details; 200 or 404; UC-02 / FR-01/02 |
+| POST `/api/v1/villages` | 401* | 403* | 403* | Allowed, 201 | 403* | ADMINISTRATOR fallback requiring policy confirmation; Phase 5 instruction |
+| PUT `/api/v1/villages/{id}` | 401* | 403* | 403* | Allowed, 200 | 403* | Same explicit fallback; full replacement, valid CSRF |
+| DELETE `/api/v1/villages/{id}` | 401* | 403* | 403* | Allowed, 204 or dependency 409 | 403* | Same fallback; preserve dependents through actual FKs |
 | GET `/api/v1/auth/csrf` | Allowed, 200 | Allowed | Allowed | Allowed | Allowed | Existing CSRF/session infrastructure; ADR-003 |
 | POST `/api/v1/auth/login` | Allowed | Allowed | Allowed | Allowed | Allowed | Valid CSRF and form credentials; success 200, invalid credentials 401; ADR-003 |
 | GET `/api/v1/auth/me` | 401 | Allowed, 200 | Allowed, 200 | Allowed, 200 | Allowed, 200 | Only the current security principal's profile; authentication.md |
@@ -55,8 +63,8 @@ can return 403 even when anonymous. Use valid CSRF to distinguish an anonymous
 listed login/logout POSTs before request authorization; removing implicit form
 login permit-all matchers does not block those POSTs.
 
-Unmatched paths include GET `/api/v1/unknown`, GET `/api/v1/villages/1`,
-POST `/api/v1/villages`, POST `/api/v1/auth/register`, `/actuator` discovery,
+Unmatched paths include GET `/api/v1/unknown`, GET `/api/v1/villages/1/extra`,
+POST `/api/v1/villages/1/archive`, POST `/api/v1/auth/register`, `/actuator` discovery,
 `/actuator/env`, nested health paths and paths adjacent to the allowlisted ones.
 ADMINISTRATOR has no bypass. HEAD/OPTIONS and other methods are not implicitly
 authorized by a GET rule; any future protocol/CORS requirement needs an explicit
@@ -82,9 +90,7 @@ until reviewed. No API/service operation is created to demonstrate these rows.
 
 | Planned operation | Anonymous | CONTRIBUTOR | VERIFIER | ADMINISTRATOR | Ownership/state gaps | Source |
 | --- | --- | --- | --- | --- | --- | --- |
-| Village details / population history reads | Proposed public | Proposed public | Proposed public | Proposed public | Resource must exist; missing records are not empty collections | UC-02, UC-06 |
-| Create village | Denied | Proposed actor | Unspecified; deny | Proposed actor | Required fields, duplicates and review-on-create unresolved | UC-03 |
-| Update village | Denied | Proposed actor | Proposed actor | Proposed actor | Editable fields, ownership, visibility/review state unresolved | UC-04 |
+| Population history and composite related-resource details | Proposed public | Proposed public | Proposed public | Proposed public | Core village details already exist; other resource APIs remain deferred | UC-02, UC-06 |
 | Add/update population | Denied | Proposed actor | Proposed actor | Unspecified; deny | Source/date consistency, conflicting figures and verification policy unresolved | UC-05 |
 | History/heritage writes | Denied | Proposed actor | Proposed actor | Unspecified; deny | Verification/conflict policy unresolved | UC-07 |
 | Agriculture/facility writes | Denied | Proposed actor | Unspecified; deny | Proposed actor | Final operation permissions unresolved | UC-08 |
@@ -93,7 +99,10 @@ until reviewed. No API/service operation is created to demonstrate these rows.
 | Manage user roles | Denied | Denied | Denied | Proposed actor | Assignment restrictions and administrative boundaries unresolved | UC-11 |
 | Source management / audit access | Denied | Unresolved; deny | Unresolved; deny | Unresolved; deny | No approved role matrix or implemented operations | FR-07, use-cases cross-cutting rules |
 
-No ownership or record-state authorization checks are claimed for nonexistent
+Village create/update/delete now exist under the restrictive fallback above.
+The proposed contributor/verifier actors in UC-03/04 do not override that fallback;
+broader grants, ownership, deletion retention and review-state policy require
+confirmation. Names are not made globally unique. No ownership or record-state authorization checks are claimed for nonexistent
 operations. The only current identity condition is `/me` returning the principal
 selected by Spring Security, not a client-supplied user ID.
 
@@ -107,8 +116,9 @@ selected by Spring Security, not a client-supplied user ID.
   `AuthController.me` has `@PreAuthorize("isAuthenticated()")`, so its existing
   authentication requirement also applies through a Spring-managed proxy.
 - Public governorate/village read services have no unnecessary role guard.
-  There is no sensitive business service entry point to assign a write role to
-  yet, and no new role hierarchy or custom authorization framework.
+  VillageService.create, replace and delete each require hasRole('ADMINISTRATOR')
+  at the actual transaction/service entry point, consistent with exact HTTP method
+  and path rules. No new role hierarchy or custom authorization framework is added.
 - Future modules must first approve an operation/ownership/state policy, add the
   exact method/path rule, and guard the relevant **Spring-managed application
   service** with `@PreAuthorize` as needed. `hasRole('VERIFIER')` checks
@@ -149,6 +159,10 @@ management endpoint, and no changes to existing passwords or roles.
   repository tests are retained. No new persistence writes reach the development
   database; fixtures use Testcontainers and transactional rollback. Existing
   repository tests remain read-only with provisioning explicitly disabled.
+- Phase 5 adds VillageManagementTest with real persisted ADMINISTRATOR, CONTRIBUTOR,
+  VERIFIER and roleless sessions exercising production writes and service proxies;
+  see [Village API tests](villages.md) for the actual feature evidence. Earlier
+  role-probe tests remain infrastructure tests rather than substituted coverage.
 
 Use Java 21 and Docker Desktop. For tests that need no database:
 
@@ -199,12 +213,13 @@ baseUrl=http://localhost:8080 and retain the same host's cookie jar throughout.
    X-CSRF-TOKEN holding that token: 200 safe profile. Retain the changed cookie.
 3. GET `/api/v1/auth/me`: 200 with your username/roles. GET `/actuator/health`
    and `/actuator/info`: 200 with an available, healthy local environment.
-4. GET `/api/v1/unknown`, `/api/v1/villages/1` or `/actuator/env` with the session:
+4. GET `/api/v1/unknown`, `/api/v1/villages/1/extra` or `/actuator/env` with the session:
    403 ProblemDetail, including for an existing ADMINISTRATOR account. These
-   are blocked paths, not implemented individual-resource/admin APIs.
+   are blocked paths. GET `/api/v1/villages/{id}` itself is now public and returns
+   200 or 404 under Phase 5.
 5. GET `/api/v1/auth/csrf` again to refresh the post-login token. POST
-   `/api/v1/villages` with that token and session: 403 from authorization.
-   This is an intentional deny fallback, not village CRUD. Without a token the
+   `/api/v1/villages/1/archive` with that token and session: 403 from authorization.
+   This is an unimplemented path, not an archive feature. Without a token the
    request also returns 403, so that variant does not prove authorization.
 6. In a separate empty cookie jar, obtain an anonymous CSRF token/session and
    send that same POST with valid CSRF: 401. An authenticated GET to a blocked
@@ -215,15 +230,17 @@ baseUrl=http://localhost:8080 and retain the same host's cookie jar throughout.
 The security error contract remains `{type, title, status, detail, instance}`;
 for authenticated denial, title is Forbidden, status is 403, and detail remains
 `Access denied or CSRF token missing or invalid.`. Cache-Control includes no-store.
-No current production operation permits one authenticated project role while
-rejecting another, so there is no honest manual business-role check to provide.
-The isolated test-only capabilities prove that foundation without inventing APIs.
+Phase 5 now offers real role-specific checks: a valid-CSRF village POST is allowed
+for ADMINISTRATOR and denied for CONTRIBUTOR/VERIFIER/roleless accounts. Follow the
+synthetic end-to-end walkthrough in [Village API](villages.md) rather than changing
+an existing contributor's roles. The isolated role probes still have no business
+meaning; production role grants are exactly the explicit village fallback above.
 
 ## Deferred work
 
-Final business-role grants, ownership, self-review/state restrictions, role
+Final broader business-role grants, ownership, self-review/state restrictions, role
 administration and immediate session revocation remain unresolved until their
-features and policies exist. Village/source/population/review/audit integration,
+features and policies exist. Source/population/review/audit integration,
 frontend work, new auth mechanisms and permissive CORS are outside this phase.
 The current applicable authorization work is implemented; future business
 authorization is not claimed complete.

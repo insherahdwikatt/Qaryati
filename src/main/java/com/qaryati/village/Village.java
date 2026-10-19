@@ -56,7 +56,7 @@ public class Village {
     @Column(name = "created_at", nullable = false, insertable = false, updatable = false)
     private OffsetDateTime createdAt;
 
-    @Column(name = "updated_at", nullable = false, insertable = false, updatable = false)
+    @Column(name = "updated_at", nullable = false, insertable = false)
     private OffsetDateTime updatedAt;
 
     protected Village() {
@@ -89,4 +89,5 @@ public class Village {
     public void setLandAreaKm2(BigDecimal landAreaKm2) { this.landAreaKm2 = landAreaKm2; }
     public OffsetDateTime getCreatedAt() { return createdAt; }
     public OffsetDateTime getUpdatedAt() { return updatedAt; }
+    void markUpdated() { updatedAt = OffsetDateTime.now(java.time.ZoneOffset.UTC); }
 }

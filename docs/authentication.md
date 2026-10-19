@@ -19,6 +19,8 @@ their existing JSON arrays. Phase 4 explicitly permits authenticated GETs to
 `/api/v1/auth/me`, `/actuator/health` and `/actuator/info`, and denies unmatched
 routes even for ADMINISTRATOR. See [authorization](authorization.md) for the
 permissions matrix and the distinction between implemented and planned policy.
+Phase 5 also permits public village details/search and ADMINISTRATOR-only village
+writes with CSRF, under a documented provisional fallback; see [Village API](villages.md).
 No registration, user-admin or role-management route has been added. Login and logout are handled
 by Spring Security filters, not business controllers. GET on a login path is not
 an HTML login page.
