@@ -13,8 +13,8 @@ Spring's `ResponseEntityExceptionHandler`. Errors use RFC 9457 ProblemDetail,
 and `instance` (request path without query values). Spring retains protocol
 headers such as `Allow` and `Accept`.
 
-Phase 4's deny-by-default routing blocks an authenticated, CSRF-valid POST to
-`/api/v1/villages` before MVC, returning:
+Phase 5 permits ADMINISTRATOR village writes. An authenticated CONTRIBUTOR or
+VERIFIER with valid CSRF is still blocked on POST `/api/v1/villages`, returning:
 
 ```json
 {
@@ -35,8 +35,9 @@ These MVC responses require a request to pass authorization first. The 404 and
 test-only routes; unmatched production paths/methods now stop at security.
 Unexpected failures are logged at ERROR using SLF4J. Client responses exclude
 exception messages, stack traces, rejected values, SQL, and internal class names.
-Unclassified persistence exceptions remain 500; there is no write operation with
-a known business conflict to map to 409. Return-value validation failures remain
+Unclassified persistence exceptions remain 500. Phase 5 maps only the eight
+identified dependency FK violations on village deletion to 409 and missing
+village/governorate references to 404; see [Village API](villages.md). Return-value validation failures remain
 server errors, rather than blaming the client.
 
 Validation failures additionally contain `errors`, an array of `{field, message}`.
@@ -65,7 +66,8 @@ Protected anonymous reads return 401; unsafe requests without valid CSRF return
 controller advice does not replace filter-chain handlers. HTTP Basic has been
 replaced by session login.
 Phase 4 further denies unmatched paths/methods for authenticated users too (403).
-Exact authenticated profile/health/info reads remain available. See
+Exact authenticated profile/health/info reads remain available. Phase 5 explicitly
+adds public village details/search and ADMINISTRATOR village writes. See
 [authorization](authorization.md) for the allowlist and current policy matrix.
 
 ## Automated tests
@@ -134,14 +136,15 @@ Verification on 2026-10-17 with Java 21.0.6:
    the MVC handler to run. Phase 3 formats this 401 as ProblemDetail too. With a
    valid authenticated session, Phase 4 now denies the same request with 403.
 6. Send `POST /api/v1/villages` without CSRF. Expect 403 from security. With a
-   valid authenticated session and token, it still returns 403, now from the deny
-   fallback. Protocol-level 405/Allow behavior remains covered on test-only
-   paths; no production write route is implied. Follow token retrieval and login
-   in [authentication](authentication.md).
+   valid CONTRIBUTOR/VERIFIER session and token, it still returns 403 from role
+   authorization. Phase 5 ADMINISTRATOR sessions can create with valid JSON (201),
+   or receive request validation errors (400). Protocol-level 405/Allow behavior
+   remains covered on test-only paths. Follow token retrieval and login in
+   [authentication](authentication.md) and request bodies in [Village API](villages.md).
 
-Do not invent credentials or disable security to run optional checks. There is no
-production endpoint for manually exercising body validation, malformed JSON or
-parameter conversion; those checks run against test-only routes in the MVC tests.
+Do not invent credentials or disable security to run optional checks. Phase 5's
+real village endpoints now exercise body validation and parameter conversion;
+the test-only routes still provide focused framework regression coverage.
 Do not induce database failures on the development database to reproduce a 500.
 
 ## Requirements and limits
@@ -158,7 +161,8 @@ The original instructor specification/grading rubric is not present; the working
 baseline attributes requirements to it, but full instructor compliance cannot be
 independently verified.
 
-Future write APIs must add `@Valid` request DTOs with constraints derived from
+Phase 5 implements validated village write DTOs. Future other-module write APIs
+must add `@Valid` request DTOs with constraints derived from
 approved rules and the schema (nonblank Arabic names; optional latitude -90..90,
 longitude -180..180; positive land area). Optional governorate relationships must
 remain optional unless requirements change. Services retain business checks such
@@ -168,7 +172,7 @@ MVC's built-in method validation, constraints on parameters do not need class-le
 must not automatically become client errors.
 
 Phase 3 implements authentication and local provisioning. User administration,
-business authorization design, village CRUD, individual resource lookup,
+broader business authorization design,
 population/source/audit features, external integration, search, performance work,
 and full API tooling remain deferred. Phase 2 changed no applied migration,
 successful endpoint contract or security setting and required no new ADR; the

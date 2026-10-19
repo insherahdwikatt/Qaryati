@@ -309,11 +309,11 @@ class AuthenticationFlowTest {
             if (role.equals("ADMINISTRATOR")) assertEquals("administrator", probe.administratorOnly());
             else assertThrows(AccessDeniedException.class, probe::administratorOnly);
         });
-        // A valid token ensures denial is authorization, not CSRF. No write endpoint exists.
-        mvc.perform(post("/api/v1/villages").session(client.session()).header(client.header(), client.token()))
+        // A valid token ensures denial is authorization, not CSRF. No archive endpoint exists.
+        mvc.perform(post("/api/v1/villages/1/archive").session(client.session()).header(client.header(), client.token()))
                 .andExpect(status().isForbidden()).andExpect(jsonPath("$.status").value(403))
                 .andExpect(jsonPath("$.type").value("about:blank"))
-                .andExpect(jsonPath("$.instance").value("/api/v1/villages"))
+                .andExpect(jsonPath("$.instance").value("/api/v1/villages/1/archive"))
                 .andExpect(jsonPath("$.trace").doesNotExist()).andExpect(jsonPath("$.exception").doesNotExist())
                 .andExpect(content().string(not(containsString(password))));
     }
@@ -361,13 +361,13 @@ class AuthenticationFlowTest {
     @Test
     void unmatchedRoutesAreDeniedIncludingForAdministratorAndWithoutCsrfConfusion() throws Exception {
         Client admin = loginWithRoles("ADMINISTRATOR");
-        for (String path : new String[]{"/api/v1/unknown", "/api/v1/villages/1", "/test-input", "/actuator/env",
+        for (String path : new String[]{"/api/v1/unknown", "/api/v1/villages/1/extra", "/test-input", "/actuator/env",
                 "/actuator", "/actuator/health/nested", "/api/v1/auth/me/extra"}) {
             mvc.perform(get(path)).andExpect(status().isUnauthorized()).andExpect(jsonPath("$.status").value(401));
             mvc.perform(get(path).session(admin.session())).andExpect(status().isForbidden())
                     .andExpect(jsonPath("$.status").value(403)).andExpect(jsonPath("$.instance").value(path));
         }
-        mvc.perform(post("/api/v1/villages").session(admin.session()).header(admin.header(), admin.token()))
+        mvc.perform(post("/api/v1/villages/1/archive").session(admin.session()).header(admin.header(), admin.token()))
                 .andExpect(status().isForbidden());
         Client anonymous = csrf(null);
         mvc.perform(post("/api/v1/villages").session(anonymous.session())

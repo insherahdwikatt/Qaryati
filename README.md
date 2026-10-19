@@ -57,6 +57,11 @@ Phase 4 explicitly allowlists current routes, denies unmatched requests and enab
 method authorization. See [Authorization](docs/authorization.md) for the current
 permissions matrix, requirement sources, tests and deferred business policies.
 
+Phase 5 adds public village details and paginated search plus protected village
+create/replace/delete operations. The existing collection remains a JSON array.
+See [Village API](docs/villages.md) for request/response contracts, the provisional
+write policy, safe deletion, tests and a synthetic Apidog walkthrough.
+
 ## Getting Started with Docker
 
 ### Prerequisites

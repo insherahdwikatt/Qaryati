@@ -34,6 +34,10 @@ public class SecurityConfig {
                 // Allow the container to render errors, without opening /error to direct requests.
                 .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
                 .requestMatchers(HttpMethod.GET, "/api/v1/governorates", "/api/v1/villages", "/api/v1/auth/csrf").permitAll()
+                .requestMatchers(HttpMethod.GET, "/api/v1/villages/search", "/api/v1/villages/{id}").permitAll()
+                .requestMatchers(HttpMethod.POST, "/api/v1/villages").hasRole("ADMINISTRATOR")
+                .requestMatchers(HttpMethod.PUT, "/api/v1/villages/{id}").hasRole("ADMINISTRATOR")
+                .requestMatchers(HttpMethod.DELETE, "/api/v1/villages/{id}").hasRole("ADMINISTRATOR")
                 .requestMatchers(HttpMethod.GET, "/api/v1/auth/me", "/actuator/health", "/actuator/info").authenticated()
                 // New routes need an explicit policy; even ADMINISTRATOR has no implicit bypass.
                 .anyRequest().denyAll()

@@ -210,6 +210,12 @@ describe the broader
 design baseline; the authentication mechanism and 30-minute idle session lifetime
 are now implemented.
 
+Phase 5's [Village API](villages.md) applies the requested ADMINISTRATOR-only
+fallback to real village service writes pending business-policy confirmation.
+It adds public core details and database-backed search/pagination while keeping
+the legacy array collection. FK constraints enforce non-cascading deletion; no
+new schema or cross-module repository access is introduced.
+
 Spring Security will protect write and administrative operations.
 
 Public read access and protected write access are proposed in `docs/use-cases.md`, but the exact role model remains open.

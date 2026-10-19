@@ -3,6 +3,8 @@ package com.qaryati.config;
 import java.net.URI;
 import java.util.ArrayList;
 import java.util.List;
+import com.qaryati.shared.ResourceNotFoundException;
+import com.qaryati.village.VillageDependencyException;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -87,12 +89,23 @@ public class ApiExceptionHandler extends ResponseEntityExceptionHandler {
                 HttpStatus.INTERNAL_SERVER_ERROR, request);
     }
 
+    @ExceptionHandler(ResourceNotFoundException.class)
+    public ResponseEntity<Object> handleMissingResource(ResourceNotFoundException ex, WebRequest request) {
+        return handleExceptionInternal(ex, null, new HttpHeaders(), HttpStatus.NOT_FOUND, request);
+    }
+
+    @ExceptionHandler(VillageDependencyException.class)
+    public ResponseEntity<Object> handleVillageDependency(VillageDependencyException ex, WebRequest request) {
+        return handleExceptionInternal(ex, null, new HttpHeaders(), HttpStatus.CONFLICT, request);
+    }
+
     private ProblemDetail problem(HttpStatusCode status, WebRequest request) {
         String detail = switch (status.value()) {
             case 400 -> "The request is invalid. Check its body and parameters.";
             case 404 -> "The requested resource was not found.";
             case 405 -> "The HTTP method is not supported for this resource.";
             case 406 -> "The requested response media type is not supported.";
+            case 409 -> "The village has dependent records and cannot be deleted.";
             case 413 -> "The request is too large.";
             case 415 -> "The request media type is not supported.";
             default -> status.is5xxServerError()
