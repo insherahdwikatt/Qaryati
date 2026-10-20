@@ -9,7 +9,9 @@ import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.jpa.domain.Specification;
-import org.hibernate.exception.ConstraintViolationException;
+import com.qaryati.shared.ConstraintFailures;
+import com.qaryati.audit.AuditService;
+import com.qaryati.audit.AuditLog;
 import java.util.List;
 import java.util.Locale;
 import java.util.Set;
@@ -19,14 +21,16 @@ public class VillageService {
 
     private final VillageRepository villageRepository;
     private final GovernorateService governorates;
+    private final AuditService audit;
     private static final Set<String> DEPENDENCY_KEYS = Set.of(
             "fk_village_names_village", "fk_village_neighbors_village", "fk_village_neighbors_neighbor_village",
             "fk_population_records_village", "fk_history_entries_village", "fk_heritage_items_village",
-            "fk_economic_activities_village", "fk_facilities_village");
+            "fk_economic_activities_village", "fk_facilities_village", "fk_village_sources_village");
 
-    public VillageService(VillageRepository villageRepository, GovernorateService governorates) {
+    public VillageService(VillageRepository villageRepository, GovernorateService governorates, AuditService audit) {
         this.villageRepository = villageRepository;
         this.governorates = governorates;
+        this.audit = audit;
     }
 
     @Transactional(readOnly = true)
@@ -44,22 +48,30 @@ public class VillageService {
     public VillageResponse create(VillageRequest request) {
         Village village = new Village(request.nameAr());
         replaceValues(village, request);
-        return persist(village);
+        VillageResponse response = persist(village);
+        audit.record(AuditLog.Target.VILLAGE, response.id(), AuditLog.Action.CREATE, null, response.auditValues());
+        return response;
     }
 
     @Transactional
     @PreAuthorize("hasRole('ADMINISTRATOR')")
     public VillageResponse replace(Long id, VillageRequest request) {
-        Village village = requireVillage(id);
+        Village village = villageRepository.findLockedById(id).orElseThrow(ResourceNotFoundException::new);
+        var before = VillageResponse.from(village).auditValues();
         replaceValues(village, request);
+        var after = VillageResponse.from(village).auditValues();
+        if (before.equals(after)) return VillageResponse.from(village);
         village.markUpdated();
-        return persist(village);
+        VillageResponse response = persist(village);
+        audit.record(AuditLog.Target.VILLAGE, id, AuditLog.Action.UPDATE, before, after);
+        return response;
     }
 
     @Transactional
     @PreAuthorize("hasRole('ADMINISTRATOR')")
     public void delete(Long id) {
-        Village village = requireVillage(id);
+        Village village = villageRepository.findLockedById(id).orElseThrow(ResourceNotFoundException::new);
+        var before = VillageResponse.from(village).auditValues();
         try {
             villageRepository.delete(village);
             villageRepository.flush(); // FK checks must happen here, not after the HTTP response is selected.
@@ -67,6 +79,7 @@ public class VillageService {
             if (foreignKeyIs(failure, DEPENDENCY_KEYS)) throw new VillageDependencyException();
             throw failure;
         }
+        audit.record(AuditLog.Target.VILLAGE, id, AuditLog.Action.DELETE, before, null);
     }
 
     @Transactional(readOnly = true)
@@ -122,10 +135,6 @@ public class VillageService {
     }
 
     private boolean foreignKeyIs(Throwable failure, Set<String> names) {
-        for (Throwable cause = failure; cause != null; cause = cause.getCause()) {
-            if (cause instanceof ConstraintViolationException constraint
-                    && "23503".equals(constraint.getSQLState()) && names.contains(constraint.getConstraintName())) return true;
-        }
-        return false;
+        return ConstraintFailures.matches(failure, "23503", names);
     }
 }

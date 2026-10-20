@@ -15,6 +15,21 @@ public record VillageResponse(
         BigDecimal elevationM,
         BigDecimal landAreaKm2
 ) {
+    public java.util.Map<String, String> auditValues() {
+        var values = new java.util.LinkedHashMap<String, String>();
+        values.put("governorateId", governorateId == null ? null : governorateId.toString());
+        values.put("nameAr", nameAr);
+        values.put("nameEn", nameEn);
+        values.put("nameOrigin", nameOrigin);
+        values.put("localAffiliation", localAffiliation);
+        values.put("locationDescription", locationDescription);
+        values.put("latitude", number(latitude));
+        values.put("longitude", number(longitude));
+        values.put("elevationM", number(elevationM));
+        values.put("landAreaKm2", number(landAreaKm2));
+        return values;
+    }
+    private static String number(BigDecimal value) { return value == null ? null : value.stripTrailingZeros().toPlainString(); }
     public static VillageResponse from(Village village) {
         return new VillageResponse(
                 village.getId(),

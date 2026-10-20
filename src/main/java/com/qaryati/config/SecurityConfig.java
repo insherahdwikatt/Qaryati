@@ -38,6 +38,13 @@ public class SecurityConfig {
                 .requestMatchers(HttpMethod.POST, "/api/v1/villages").hasRole("ADMINISTRATOR")
                 .requestMatchers(HttpMethod.PUT, "/api/v1/villages/{id}").hasRole("ADMINISTRATOR")
                 .requestMatchers(HttpMethod.DELETE, "/api/v1/villages/{id}").hasRole("ADMINISTRATOR")
+                .requestMatchers(HttpMethod.GET, "/api/v1/sources", "/api/v1/sources/{id}",
+                        "/api/v1/villages/{villageId}/sources", "/api/v1/audit-logs").hasRole("ADMINISTRATOR")
+                .requestMatchers(HttpMethod.POST, "/api/v1/sources").hasRole("ADMINISTRATOR")
+                .requestMatchers(HttpMethod.PUT, "/api/v1/sources/{id}",
+                        "/api/v1/villages/{villageId}/sources/{sourceId}").hasRole("ADMINISTRATOR")
+                .requestMatchers(HttpMethod.DELETE, "/api/v1/sources/{id}",
+                        "/api/v1/villages/{villageId}/sources/{sourceId}").hasRole("ADMINISTRATOR")
                 .requestMatchers(HttpMethod.GET, "/api/v1/auth/me", "/actuator/health", "/actuator/info").authenticated()
                 // New routes need an explicit policy; even ADMINISTRATOR has no implicit bypass.
                 .anyRequest().denyAll()

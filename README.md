@@ -62,6 +62,11 @@ create/replace/delete operations. The existing collection remains a JSON array.
 See [Village API](docs/villages.md) for request/response contracts, the provisional
 write policy, safe deletion, tests and a synthetic Apidog walkthrough.
 
+Phase 6 adds restricted source management, village-source citations and atomic
+audit history for village/source/provenance mutations. See
+[Sources, provenance and auditing](docs/sources-provenance-audit.md) for contracts,
+V2 migration, policy fallbacks, test isolation and the manual end-to-end scenario.
+
 ## Getting Started with Docker
 
 ### Prerequisites

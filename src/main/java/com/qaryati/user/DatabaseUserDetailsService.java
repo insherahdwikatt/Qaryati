@@ -18,9 +18,8 @@ public class DatabaseUserDetailsService implements UserDetailsService {
         if (account.getPasswordHash() == null || account.getPasswordHash().isBlank()) {
             throw new UsernameNotFoundException("Invalid credentials.");
         }
-        return User.withUsername(account.getUsername()).password(account.getPasswordHash())
-                .disabled(!account.isEnabled())
-                .authorities(account.getRoles().stream().map(role -> "ROLE_" + role.getName()).toArray(String[]::new))
-                .build();
+        return new AccountPrincipal(account.getId(), account.getUsername(), account.getPasswordHash(), account.isEnabled(),
+                account.getRoles().stream().map(role -> new org.springframework.security.core.authority.SimpleGrantedAuthority(
+                        "ROLE_" + role.getName())).toList());
     }
 }

@@ -164,12 +164,13 @@ There is no approved soft-delete policy or archive column. DELETE physically
 removes only a village with no relational dependents, returning 204. It never
 cascades or rewrites children. V1 foreign keys reject deletion if any of these
 exist: village_names; village_neighbors in either direction; population_records;
-history_entries; heritage_items; economic_activities; facilities.
+history_entries; heritage_items; economic_activities; facilities. Phase 6 also
+blocks village_sources through V2; unlink those associations explicitly first.
 
 Delete and flush run inside the service transaction. There is no racy preliminary
 “no children” check. PostgreSQL FK enforcement is the authoritative final check,
 including concurrent dependency insertion. Only SQLSTATE 23503 with one of those
-eight actual FK names maps to 409. The village and children remain intact after
+nine actual FK names (eight from V1 and the V2 association) maps to 409. The village and children remain intact after
 rollback. The response is:
 
 ```json
@@ -180,14 +181,15 @@ Create and PUT also flush inside their transaction. A governorate missing at
 lookup, or removed before persistence triggers its identified FK, maps to 404.
 Other database errors are not automatically reclassified. The ordinary persistence
 path uses JPA; native SQL appears only in isolated test fixtures for unimplemented
-dependent models. Generic audit entity_type/entity_id references have no FK or
-approved type vocabulary in V1. No audit records are deleted; audit integration
-must revisit deletion policy when that feature exists.
+dependent models. Phase 6 records same-transaction CREATE/UPDATE/DELETE history
+and retains it after deletion, using V1's generic target references without a
+target FK. No audit records are deleted. See [Source/provenance/audit](sources-provenance-audit.md).
 
-V1 is unchanged. No migration or new index is needed: existing indexes and FK
-constraints remain in place. No substring-search performance improvement is
-claimed without measurements. No optimistic-lock/version field was added;
-simultaneous PUTs follow the existing last-writer-wins persistence model.
+V1 is unchanged. Phase 5 needed no new index/migration; Phase 6 adds only V2 for
+source associations. No substring-search performance improvement is claimed.
+Phase 6 now locks village update/delete rows to capture consistent audit states.
+No optimistic version/ETag is added; serialized authorized replacements still
+apply the caller's complete replacement representation.
 
 ## Exact local account and Apidog walkthrough
 
@@ -206,7 +208,7 @@ Use a unique marker instead of P5-DEMO if running repeatedly.
    `docker compose up -d --build app`. Compose already uses postgres:5432 with
    username/database qaryati. For host startup, set QARYATI_DB_URL to
    jdbc:postgresql://localhost:5433/qaryati and QARYATI_DB_USERNAME=qaryati. Keep
-   Java 21 configured. There is no new migration to apply.
+   Java 21 configured. Phase 6 startup additionally applies V2 for provenance.
 3. Disable provisioning again and remove its secret; recreate the app without
    those one-time credentials as described in the authentication guide. Existing
    accounts are never changed by this phase. Keep Secure cookies false only for
@@ -279,11 +281,11 @@ all eight dependency FKs and an overlapping insert/delete. The small classificat
 unit suite separately checks strict SQLSTATE/constraint matching and unrelated
 failure propagation; it does not claim to simulate a live governorate-removal race.
 
-The complete suite command is `.\mvnw.cmd test`, with the existing DB environment
-variables supplied for the pre-existing read-only repository tests. Provisioning
-stays disabled in those tests. All new writes target Testcontainers, not the
-development database. Never remove development volumes, reset the database or
-disable Flyway/security to run tests.
+The complete suite command is `.\mvnw.cmd test`. As of Phase 6, even the original
+repository tests use Testcontainers, so no development DB credentials are needed
+and new migrations cannot reach development through tests. Provisioning stays
+disabled. Never remove development volumes, reset the database or disable
+Flyway/security to run tests.
 
 Verification on 2026-10-19, Java 21.0.6:
 
@@ -317,7 +319,10 @@ Changed-file manifest:
   docs/api-errors.md and docs/architecture.md. No requirements or migrations changed.
 
 Deferred: final contributor/verifier write grants, ownership/review/conflicting
-information policy, audits, source/population/history/heritage/community APIs,
+information policy, population/history/heritage/community APIs,
 alternative-name/neighbor CRUD or search, external integration, frontend,
 performance measurement, and automatic session authority refresh. No standalone
 new architecture ADR is needed for this incremental application-module work.
+Phase 6 implements source/provenance APIs and current village auditing separately
+in ADR-004; these are no longer deferred. Field-level provenance and auditing
+future operations remain distinct later work.

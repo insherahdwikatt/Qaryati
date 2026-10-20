@@ -2,11 +2,14 @@
 
 Phase 4 established an explicit HTTP allowlist, deny-by-default routing and
 Spring method-security infrastructure. Phase 5 now also implements public village
-details/search and protected village creation, replacement and deletion. Review,
-source, population and audit operations remain deferred. See [Village API](villages.md).
+details/search and protected village creation, replacement and deletion. Phase 6
+adds restricted source/provenance operations and audit reads; see
+[Sources, provenance and auditing](sources-provenance-audit.md). Review and
+population operations remain deferred. See also [Village API](villages.md).
 
 The working tree was clean on branch Raya at inspection. No schema or account
-data changes are required. The original instructor specification/rubric is not
+data changes were required for Phase 4. Phase 6 adds only the V2 association schema,
+not account changes. The original instructor specification/rubric is not
 available; full compliance cannot be verified against that original source.
 
 ## Sources and policy status
@@ -25,6 +28,9 @@ available; full compliance cannot be verified against that original source.
 - Phase 5's ADMINISTRATOR-only village write fallback follows the explicit phase
   instruction for unspecified permissions. Draft UC-03/04 actors are not approved
   operation grants; contributor/verifier writes still require policy confirmation.
+- Phase 6 uses the requested ADMINISTRATOR fallback for source/provenance mutations
+  and audit reads. No prior public source-read contract existed; metadata and
+  provenance reads also remain ADMINISTRATOR-only pending visibility confirmation.
 - The restrictive HTTP fallback below is an implementation safety decision
   requested for Phase 4, not an invented instructor rule. Requirements and use
   cases are not edited to imply that these decisions were already approved.
@@ -50,6 +56,12 @@ its own profile and the previously authenticated infrastructure reads.
 | POST `/api/v1/villages` | 401* | 403* | 403* | Allowed, 201 | 403* | ADMINISTRATOR fallback requiring policy confirmation; Phase 5 instruction |
 | PUT `/api/v1/villages/{id}` | 401* | 403* | 403* | Allowed, 200 | 403* | Same explicit fallback; full replacement, valid CSRF |
 | DELETE `/api/v1/villages/{id}` | 401* | 403* | 403* | Allowed, 204 or dependency 409 | 403* | Same fallback; preserve dependents through actual FKs |
+| GET `/api/v1/sources`, `/api/v1/sources/{id}` | 401 | 403 | 403 | Allowed, 200 | 403 | Source privacy fallback; no previous approved public visibility |
+| POST/PUT/DELETE implemented source routes | 401* | 403* | 403* | Allowed, 201/200/204 | 403* | Phase 6 explicit restrictive write fallback; reference conflicts 409 |
+| GET village-source associations | 401 | 403 | 403 | Allowed, 200 array | 403 | Avoid exposing private nested source metadata |
+| PUT/DELETE village-source association | 401* | 403* | 403* | Allowed, 201/200/204 | 403* | Phase 6 fallback; only citation metadata, no actor/verification assignment |
+| GET `/api/v1/audit-logs` | 401 | 403 | 403 | Allowed, 200 page | 403 | Phase 6 restricted audit-read fallback |
+| Audit mutation routes | 401* | 403* | 403* | 403* | 403* | No public creation/edit/delete, including for administrators |
 | GET `/api/v1/auth/csrf` | Allowed, 200 | Allowed | Allowed | Allowed | Allowed | Existing CSRF/session infrastructure; ADR-003 |
 | POST `/api/v1/auth/login` | Allowed | Allowed | Allowed | Allowed | Allowed | Valid CSRF and form credentials; success 200, invalid credentials 401; ADR-003 |
 | GET `/api/v1/auth/me` | 401 | Allowed, 200 | Allowed, 200 | Allowed, 200 | Allowed, 200 | Only the current security principal's profile; authentication.md |
@@ -97,14 +109,15 @@ until reviewed. No API/service operation is created to demonstrate these rows.
 | External geographic lookup | Denied unless future policy explicitly permits | Unresolved | Unresolved | Unresolved | User versus internal trigger and persistence workflow unresolved | UC-09 |
 | Verify/reject submissions | Denied | Unspecified; deny | Proposed actor | Proposed actor | State transitions and self-review restriction unresolved; no automatic admin override | UC-10 |
 | Manage user roles | Denied | Denied | Denied | Proposed actor | Assignment restrictions and administrative boundaries unresolved | UC-11 |
-| Source management / audit access | Denied | Unresolved; deny | Unresolved; deny | Unresolved; deny | No approved role matrix or implemented operations | FR-07, use-cases cross-cutting rules |
 
 Village create/update/delete now exist under the restrictive fallback above.
 The proposed contributor/verifier actors in UC-03/04 do not override that fallback;
 broader grants, ownership, deletion retention and review-state policy require
 confirmation. Names are not made globally unique. No ownership or record-state authorization checks are claimed for nonexistent
 operations. The only current identity condition is `/me` returning the principal
-selected by Spring Security, not a client-supplied user ID.
+selected by Spring Security, not a client-supplied user ID. Phase 6 additionally
+uses the stable account ID in the session principal for audit attribution; it
+does not trust actor fields or re-resolve a potentially reused login name.
 
 ## Enforcement and future module integration
 
@@ -119,6 +132,10 @@ selected by Spring Security, not a client-supplied user ID.
   VillageService.create, replace and delete each require hasRole('ADMINISTRATOR')
   at the actual transaction/service entry point, consistent with exact HTTP method
   and path rules. No new role hierarchy or custom authorization framework is added.
+- SourceService and VillageSourceService guard all module operations with
+  hasRole('ADMINISTRATOR'); AuditService.search has the same restriction. The
+  internal audit writer requires an active business transaction and a persisted
+  authenticated actor; it is not exposed as an API or given a public write grant.
 - Future modules must first approve an operation/ownership/state policy, add the
   exact method/path rule, and guard the relevant **Spring-managed application
   service** with `@PreAuthorize` as needed. `hasRole('VERIFIER')` checks
@@ -171,13 +188,12 @@ $env:JAVA_HOME = 'C:\Program Files\Java\jdk-21' # adjust as needed
 .\mvnw.cmd '-Dtest=ApiExceptionHandlerTest,MethodAuthorizationTest' test
 ```
 
-For persisted-role tests use `-Dtest=AuthenticationFlowTest`. For the complete
-suite, supply QARYATI_DB_URL (`jdbc:postgresql://localhost:5433/qaryati` on the
-host), QARYATI_DB_USERNAME and the existing QARYATI_DB_PASSWORD, leave provisioning
-disabled, then run `.\mvnw.cmd test`. Docker uses postgres:5432. New tests do not
-need development credentials; @ServiceConnection supplies disposable connection
-settings. Flyway and security stay enabled. Never clean the development database
-or remove its volumes.
+For persisted-role tests use `-Dtest=AuthenticationFlowTest`. Run the complete
+suite with `.\mvnw.cmd test`; Phase 6 isolates even the original repository tests,
+so no development credentials are needed and no migration is applied to that
+database through tests. @ServiceConnection supplies disposable connections.
+Flyway and security stay enabled. Runtime Docker still uses postgres:5432 and
+host execution localhost:5433. Never clean development or remove its volumes.
 
 Verification on 2026-10-18 with Java 21.0.6:
 
@@ -240,7 +256,8 @@ meaning; production role grants are exactly the explicit village fallback above.
 
 Final broader business-role grants, ownership, self-review/state restrictions, role
 administration and immediate session revocation remain unresolved until their
-features and policies exist. Source/population/review/audit integration,
+features and policies exist. Broader source visibility, population/review APIs,
+additional audit coverage/retention,
 frontend work, new auth mechanisms and permissive CORS are outside this phase.
 The current applicable authorization work is implemented; future business
 authorization is not claimed complete.
