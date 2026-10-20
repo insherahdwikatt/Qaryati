@@ -216,6 +216,13 @@ It adds public core details and database-backed search/pagination while keeping
 the legacy array collection. FK constraints enforce non-cascading deletion; no
 new schema or cross-module repository access is introduced.
 
+Phase 6 adds [sources, village-level provenance and transactional audits](sources-provenance-audit.md).
+The village module owns links and calls source/audit service ports; source depends
+on audit and audit depends on a stable user identity port, with no reverse repository
+coupling. V2 adds only the association table; existing source/audit tables are
+reused. [ADR-004](adr/ADR-004-transactional-provenance-auditing.md) records same-transaction
+auditing, row-lock ordering, retention after target deletion and restricted metadata reads.
+
 Spring Security will protect write and administrative operations.
 
 Public read access and protected write access are proposed in `docs/use-cases.md`, but the exact role model remains open.
@@ -304,7 +311,8 @@ At least three ADRs are required by the assignment. Proposed records are:
 | ADR-001 | Java 21, Spring Boot, and PostgreSQL technology stack |
 | ADR-002 | Modular Monolith architecture |
 | ADR-003 | Database-backed session authentication (implemented in Phase 3) |
-| ADR-004 (planned) | External geographic API provider and resilience strategy |
+| ADR-004 | Explicit provenance and transactional auditing (implemented in Phase 6) |
+| ADR-005 (planned) | External geographic API provider and resilience strategy |
 
 Each ADR should record the context, considered alternatives, decision, consequences, and trade-offs.
 

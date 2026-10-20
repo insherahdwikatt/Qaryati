@@ -35,9 +35,12 @@ These MVC responses require a request to pass authorization first. The 404 and
 test-only routes; unmatched production paths/methods now stop at security.
 Unexpected failures are logged at ERROR using SLF4J. Client responses exclude
 exception messages, stack traces, rejected values, SQL, and internal class names.
-Unclassified persistence exceptions remain 500. Phase 5 maps only the eight
-identified dependency FK violations on village deletion to 409 and missing
-village/governorate references to 404; see [Village API](villages.md). Return-value validation failures remain
+Unclassified persistence exceptions remain 500. Phase 6 extends identified FK
+conflicts to the ninth village dependency and four source references, and handles
+the association pair's actual unique constraint. Missing village/source/governorate
+references are 404. Only constant safe conflict descriptions are returned; SQLSTATE
+and exact key names are checked inside the service. See [Village API](villages.md)
+and [Sources/provenance/audit](sources-provenance-audit.md). Return-value validation failures remain
 server errors, rather than blaming the client.
 
 Validation failures additionally contain `errors`, an array of `{field, message}`.
@@ -86,20 +89,17 @@ populated collection responses, error statuses and fields, sanitization, protoco
 headers, and authentication/CSRF preservation. Validation, JSON and parameter
 cases demonstrate infrastructure readiness, not implemented business writes.
 
-For the complete suite, start the existing PostgreSQL service, then configure:
+For the complete suite, start Docker Desktop and use Java 21:
 
 ```powershell
-$env:QARYATI_DB_URL = 'jdbc:postgresql://localhost:5433/qaryati'
-$env:QARYATI_DB_USERNAME = 'qaryati'
-# Supply QARYATI_DB_PASSWORD from your existing secret environment; never print it.
 .\mvnw.cmd test
 ```
 
-The existing repository tests only read using `findAll()`. Full application tests
-still run Flyway and Hibernate schema validation; startup can apply pending
-migrations. Review migrations before running against a shared database. Phase 2
-adds no migrations and no database-writing tests. Do not reset databases or remove
-volumes. Docker connects at `postgres:5432`; host execution connects at
+The original repository tests read using `findAll()` and, as of Phase 6, also use
+disposable PostgreSQL so no tests need development credentials or apply migrations
+there. Full application tests still run Flyway and Hibernate schema validation
+inside Testcontainers. Do not reset development or remove volumes. At runtime,
+Docker connects at `postgres:5432`; host execution connects at
 `localhost:5433`. `application.yaml` defaults to host port 5432, so set the URL
 explicitly for this Compose setup. Required configuration names are
 `QARYATI_DB_URL`, `QARYATI_DB_USERNAME`, `QARYATI_DB_PASSWORD`. Compose supplies

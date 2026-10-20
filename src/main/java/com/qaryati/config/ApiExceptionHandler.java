@@ -4,7 +4,7 @@ import java.net.URI;
 import java.util.ArrayList;
 import java.util.List;
 import com.qaryati.shared.ResourceNotFoundException;
-import com.qaryati.village.VillageDependencyException;
+import com.qaryati.shared.DataConflictException;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -34,6 +34,7 @@ public class ApiExceptionHandler extends ResponseEntityExceptionHandler {
     protected ResponseEntity<Object> handleExceptionInternal(Exception ex, Object body,
             HttpHeaders headers, HttpStatusCode status, WebRequest request) {
         ProblemDetail problem = problem(status, request);
+        if (ex instanceof DataConflictException conflict) problem.setDetail(conflict.getMessage());
         if (ex instanceof MethodArgumentNotValidException validation) {
             List<ValidationError> errors = new ArrayList<>();
             validation.getBindingResult().getFieldErrors().forEach(error ->
@@ -94,8 +95,8 @@ public class ApiExceptionHandler extends ResponseEntityExceptionHandler {
         return handleExceptionInternal(ex, null, new HttpHeaders(), HttpStatus.NOT_FOUND, request);
     }
 
-    @ExceptionHandler(VillageDependencyException.class)
-    public ResponseEntity<Object> handleVillageDependency(VillageDependencyException ex, WebRequest request) {
+    @ExceptionHandler(DataConflictException.class)
+    public ResponseEntity<Object> handleDataConflict(DataConflictException ex, WebRequest request) {
         return handleExceptionInternal(ex, null, new HttpHeaders(), HttpStatus.CONFLICT, request);
     }
 
@@ -105,7 +106,7 @@ public class ApiExceptionHandler extends ResponseEntityExceptionHandler {
             case 404 -> "The requested resource was not found.";
             case 405 -> "The HTTP method is not supported for this resource.";
             case 406 -> "The requested response media type is not supported.";
-            case 409 -> "The village has dependent records and cannot be deleted.";
+            case 409 -> "The request conflicts with existing data.";
             case 413 -> "The request is too large.";
             case 415 -> "The request media type is not supported.";
             default -> status.is5xxServerError()

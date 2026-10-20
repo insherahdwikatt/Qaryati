@@ -28,6 +28,7 @@ public class UserAccount {
         this.roles.addAll(roles);
     }
     public String getUsername() { return username; }
+    public Long getId() { return id; }
     public String getPasswordHash() { return passwordHash; }
     public boolean isEnabled() { return Boolean.TRUE.equals(enabled); }
     public Set<Role> getRoles() { return Set.copyOf(roles); }

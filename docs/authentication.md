@@ -21,6 +21,9 @@ routes even for ADMINISTRATOR. See [authorization](authorization.md) for the
 permissions matrix and the distinction between implemented and planned policy.
 Phase 5 also permits public village details/search and ADMINISTRATOR-only village
 writes with CSRF, under a documented provisional fallback; see [Village API](villages.md).
+Phase 6 adds administrator-only source/provenance operations and audit reads;
+the session principal now retains a stable persisted account ID for attribution.
+Authentication, CSRF and the existing profile response fields remain unchanged.
 No registration, user-admin or role-management route has been added. Login and logout are handled
 by Spring Security filters, not business controllers. GET on a login path is not
 an HTML login page.
@@ -171,17 +174,17 @@ $env:JAVA_HOME = 'C:\Program Files\Java\jdk-21' # adjust your Java 21 path
 ```
 
 AuthenticationFlowTest uses PostgreSQL 17 via Testcontainers and @ServiceConnection.
-Flyway applies V1 and Hibernate validates the actual schema in that disposable
+Flyway applies the current migrations and Hibernate validates the actual schema in that disposable
 database. All new account/role writes occur there; transactional fixtures roll
 back. Real login uses the DAO provider and BCrypt, obtains a real CSRF token and
 reuses the resulting session. No development data is cleaned or truncated.
 Docker may need to pull postgres:17 and the Testcontainers Ryuk helper image.
 Tests do not silently skip when Docker is unavailable.
 
-For the full suite, configure QARYATI_DB_URL/USERNAME/PASSWORD for the existing
-database as above and run `.\mvnw.cmd test`. The two pre-existing repository
-tests still read that database; review migrations before full application startup
-because Flyway remains enabled. The Phase 2 MVC slice uses mocked services with
+For the full suite, run `.\mvnw.cmd test` with Java 21/Docker. As of Phase 6,
+the two original repository tests also use disposable PostgreSQL; development
+credentials are not required and migrations do not reach development through tests.
+Flyway remains enabled. The Phase 2 MVC slice uses mocked services with
 the real filter chain. Provisioning is explicitly disabled in authentication
 integration tests and disabled by default for other runs; leave it disabled in
 your test environment to avoid accidental local provisioning.
@@ -224,7 +227,8 @@ The baseline is a team working document; the original instructor specification
 and rubric are unavailable, so full instructor compliance cannot be verified.
 Role names were proposed in the baseline; using them here does not finalize
 business permissions. This phase does not provide role management, user CRUD,
-password reset, email verification, OAuth, MFA, audit, or business write endpoints.
+password reset, email verification, OAuth or MFA. Business writes were added in
+Phase 5 and sources/provenance/audits in Phase 6; see their feature guides.
 
 Sessions expire after 30 minutes of inactivity and are lost on app restart.
 Roles/status are a snapshot from login; administrative revocation and immediate
