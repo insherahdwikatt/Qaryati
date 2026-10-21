@@ -187,7 +187,13 @@ class SourceProvenanceAuditTest {
 
     @Test
     void sourceNoOpsAndUrlOnlyChangesAreAuditedWithoutLeakingSignedUrlOrSessionData() throws Exception {
-        Client admin = login("ADMINISTRATOR");
+        Client loggedIn = login("ADMINISTRATOR");
+        // Mock session counter IDs can collide with timestamps/business IDs in a substring assertion.
+        // Retain real persisted authentication, but give this leakage fixture a realistic opaque ID.
+        MockHttpSession opaqueSession = new MockHttpSession(null, "synthetic-session-" + UUID.randomUUID());
+        Collections.list(loggedIn.session().getAttributeNames()).forEach(name ->
+                opaqueSession.setAttribute(name, loggedIn.session().getAttribute(name)));
+        Client admin = csrf(opaqueSession, loggedIn.actorId(), loggedIn.username());
         String title = tag(), signedToken = UUID.randomUUID().toString();
         long id = createSource(admin, json(Map.of("title", title, "url", "https://example.invalid/a?token=" + signedToken)));
         long count = audits.count();
@@ -201,7 +207,9 @@ class SourceProvenanceAuditTest {
                 .andExpect(status().isOk()).andExpect(jsonPath("$.totalElements").value(2)).andReturn();
         String output = result.getResponse().getContentAsString();
         assertFalse(output.contains(signedToken)); assertFalse(output.contains(admin.token()));
-        assertFalse(output.contains(admin.session().getId())); assertFalse(output.contains("$2"));
+        assertFalse(output.contains(admin.session().getId()));
+        assertFalse(output.contains("\"sessionId\"")); assertFalse(output.contains("JSESSIONID"));
+        assertFalse(output.contains("$2"));
         assertFalse(output.contains("password")); assertFalse(output.contains("Authorization"));
         JsonNode event = mapper.readTree(output).get("content").get(0);
         assertEquals(List.of("url"), mapper.convertValue(event.get("changes").get("changedFields"), List.class));

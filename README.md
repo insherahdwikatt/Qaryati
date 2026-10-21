@@ -67,6 +67,12 @@ audit history for village/source/provenance mutations. See
 [Sources, provenance and auditing](docs/sources-provenance-audit.md) for contracts,
 V2 migration, policy fallbacks, test isolation and the manual end-to-end scenario.
 
+Phase 7 adds dated source-backed population claims, pending review, immutable
+reviewed evidence and correction revisions, approved-only public history and
+explicit competing-source alternatives. See [Population API](docs/population.md)
+for the provisional policy, V3 legacy quarantine, expected versions, permissions,
+audit guarantees, test evidence and manual Apidog walkthrough.
+
 ## Getting Started with Docker
 
 ### Prerequisites

@@ -1,5 +1,13 @@
 # Phase 6: sources, village provenance and transactional auditing
 
+Phase 7 update: [population.md](population.md) now implements record-specific source
+evidence, review/corrections and POPULATION_RECORD audits (CREATE/UPDATE/APPROVE/
+REJECT/CORRECT). Full source/provenance metadata routes below stay administrator-only.
+A separate C/V/A source-reference lookup exposes only id/title/type/publicationDate;
+approved population DTOs deliberately publish those limited references. V3 is now the
+next migration; Phase 6 verification and deferred-scope statements below describe
+the historical Phase 6 checkpoint, not current population feature availability.
+
 The inspected Raya checkout had no source, association or audit implementation
 outside the V1 tables. This phase adds one source module and one audit module;
 provenance belongs to the existing village module. No unmerged branch is assumed

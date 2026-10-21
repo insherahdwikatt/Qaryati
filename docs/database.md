@@ -17,6 +17,17 @@ See [sources/provenance/audit](sources-provenance-audit.md) and ADR-004 for the
 implemented schema, type/action vocabulary and selected JSON change_summary.
 The conceptual draft below is not rewritten as an instructor requirement.
 
+Implementation update (Phase 7): [population.md](population.md) and ADR-005 describe
+V3's actual review model. Population keeps V1 fields and non-cascading source/village
+FKs; adds bounded comparison_context, record citation, reviewer/time/reason, version,
+revision/supersedes_id, workflow_managed and legacy_verification_status. Legacy rows
+retain original evidence/actors and old status snapshot but become private
+LEGACY_UNREVIEWED, never automatically approved. Managed claims use a NULLS NOT DISTINCT
+partial unique identity index including source/date/context/revision, plus one
+successor per original. New workflow checks and reviewer/self-reference FKs preserve
+attribution/evidence. See the implemented ERD in the population guide; the conceptual
+draft below remains historical baseline, not a revised instructor specification.
+
 This document proposes the relational database design for Qaryati. The database must support structured village information, historical population records, geography, heritage, agriculture, public facilities, data sources, user permissions, and audit history.
 
 The design prioritizes data integrity, traceability, and maintainability. It is a draft: the team must approve the final entities, constraints, and workflows before implementation.

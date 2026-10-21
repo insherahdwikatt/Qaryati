@@ -5,10 +5,10 @@ import java.time.OffsetDateTime;
 import org.springframework.format.annotation.DateTimeFormat;
 
 public record AuditSearch(
-        @Pattern(regexp = "VILLAGE|SOURCE|VILLAGE_SOURCE") String entityType,
+        @Pattern(regexp = "VILLAGE|SOURCE|VILLAGE_SOURCE|POPULATION_RECORD") String entityType,
         @Positive Long entityId,
         @Positive Long actorUserId,
-        @Pattern(regexp = "CREATE|UPDATE|DELETE|LINK|UNLINK") String action,
+        @Pattern(regexp = "CREATE|UPDATE|DELETE|LINK|UNLINK|APPROVE|REJECT|CORRECT") String action,
         @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) OffsetDateTime from,
         @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) OffsetDateTime to,
         @Min(0) Integer page, @Min(1) @Max(100) Integer size,

@@ -43,6 +43,10 @@ public class VillageService {
         return VillageResponse.from(requireVillage(id));
     }
 
+    /** Existence-only port for dependent content modules. */
+    @Transactional(readOnly = true)
+    public void requireExisting(Long id) { requireVillage(id); }
+
     @Transactional
     @PreAuthorize("hasRole('ADMINISTRATOR')")
     public VillageResponse create(VillageRequest request) {
