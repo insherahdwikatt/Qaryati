@@ -33,6 +33,16 @@ public class SecurityConfig {
         http.authorizeHttpRequests(auth -> auth
                 // Allow the container to render errors, without opening /error to direct requests.
                 .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
+                .requestMatchers(HttpMethod.GET, "/api/v1/villages/{villageId}/population-records",
+                        "/api/v1/villages/{villageId}/population-records/{recordId}",
+                        "/api/v1/villages/{villageId}/population-records/{recordId}/conflicts").permitAll()
+                .requestMatchers(HttpMethod.GET, "/api/v1/source-references").hasAnyRole("CONTRIBUTOR", "VERIFIER", "ADMINISTRATOR")
+                .requestMatchers(HttpMethod.POST, "/api/v1/villages/{villageId}/population-records",
+                        "/api/v1/villages/{villageId}/population-records/{recordId}/corrections").hasAnyRole("CONTRIBUTOR", "ADMINISTRATOR")
+                .requestMatchers(HttpMethod.PUT, "/api/v1/villages/{villageId}/population-records/{recordId}")
+                        .hasAnyRole("CONTRIBUTOR", "ADMINISTRATOR")
+                .requestMatchers(HttpMethod.POST, "/api/v1/villages/{villageId}/population-records/{recordId}/review")
+                        .hasAnyRole("VERIFIER", "ADMINISTRATOR")
                 .requestMatchers(HttpMethod.GET, "/api/v1/governorates", "/api/v1/villages", "/api/v1/auth/csrf").permitAll()
                 .requestMatchers(HttpMethod.GET, "/api/v1/villages/search", "/api/v1/villages/{id}").permitAll()
                 .requestMatchers(HttpMethod.POST, "/api/v1/villages").hasRole("ADMINISTRATOR")

@@ -229,6 +229,9 @@ Role names were proposed in the baseline; using them here does not finalize
 business permissions. This phase does not provide role management, user CRUD,
 password reset, email verification, OAuth or MFA. Business writes were added in
 Phase 5 and sources/provenance/audits in Phase 6; see their feature guides.
+Phase 7 [population claims/review](population.md) reuse the same persisted account
+principal, session cookie and CSRF rotation. Expected versions/ownership/self-review
+are business checks; the authentication/profile/provisioning contract is unchanged.
 
 Sessions expire after 30 minutes of inactivity and are lost on app restart.
 Roles/status are a snapshot from login; administrative revocation and immediate

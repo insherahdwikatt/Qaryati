@@ -1,5 +1,13 @@
 # Phase 2: validation and REST errors
 
+Phase 7 [population APIs](population.md) reuse this ProblemDetail infrastructure.
+Invalid bodies/query/preconditions are 400; hidden or missing nested records are 404;
+ownership/self-review denials are 403. Known claim/successor unique conflicts,
+stale expected versions and invalid transitions are 409 with constant safe details.
+Only matching known constraint names and SQLSTATEs are classified; unrelated
+persistence failures and required-audit failures remain 500 and roll back the write.
+The endpoint summary below describes the original Phase 2 checkpoint.
+
 The implemented business routes are `GET /api/v1/governorates` and
 `GET /api/v1/villages`. They accept no declared body, path variables, or query
 parameters. Both retain their existing JSON arrays, including `200 []` for empty

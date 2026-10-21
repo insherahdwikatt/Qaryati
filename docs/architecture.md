@@ -223,6 +223,16 @@ coupling. V2 adds only the association table; existing source/audit tables are
 reused. [ADR-004](adr/ADR-004-transactional-provenance-auditing.md) records same-transaction
 auditing, row-lock ordering, retention after target deletion and restricted metadata reads.
 
+Phase 7 adds [population claims/review](population.md) in `com.qaryati.population`.
+Population owns transactions and calls village existence, minimal source-reference,
+user identity and audit service ports. No module depends back on population; no
+cross-module repository access is added. V3 retains legacy evidence privately and
+adds managed-review constraints/revision uniqueness. Explicit expected versions and
+row locks protect edits/reviews/corrections; public DTOs exclude private workflow
+fields. [ADR-005](adr/ADR-005-population-review-and-competing-evidence.md) records
+provisional permissions, immutable reviewed evidence, approved-only reads and
+potential disagreements without canonical winner selection.
+
 Spring Security will protect write and administrative operations.
 
 Public read access and protected write access are proposed in `docs/use-cases.md`, but the exact role model remains open.
@@ -312,7 +322,8 @@ At least three ADRs are required by the assignment. Proposed records are:
 | ADR-002 | Modular Monolith architecture |
 | ADR-003 | Database-backed session authentication (implemented in Phase 3) |
 | ADR-004 | Explicit provenance and transactional auditing (implemented in Phase 6) |
-| ADR-005 (planned) | External geographic API provider and resilience strategy |
+| ADR-005 | Population review, revisions and competing evidence (implemented in Phase 7) |
+| ADR-006 (planned) | External geographic API provider and resilience strategy |
 
 Each ADR should record the context, considered alternatives, decision, consequences, and trade-offs.
 

@@ -326,3 +326,7 @@ new architecture ADR is needed for this incremental application-module work.
 Phase 6 implements source/provenance APIs and current village auditing separately
 in ADR-004; these are no longer deferred. Field-level provenance and auditing
 future operations remain distinct later work.
+Phase 7 now implements the separate [population API](population.md), including
+record evidence/review/conflicts and auditing; population is no longer deferred.
+Village CRUD permissions and core response contracts remain unchanged. Population
+dependencies, including reviewed/rejected/legacy evidence, block village deletion.

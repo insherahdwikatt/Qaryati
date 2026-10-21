@@ -4,8 +4,9 @@ Phase 4 established an explicit HTTP allowlist, deny-by-default routing and
 Spring method-security infrastructure. Phase 5 now also implements public village
 details/search and protected village creation, replacement and deletion. Phase 6
 adds restricted source/provenance operations and audit reads; see
-[Sources, provenance and auditing](sources-provenance-audit.md). Review and
-population operations remain deferred. See also [Village API](villages.md).
+[Sources, provenance and auditing](sources-provenance-audit.md). Phase 7 adds
+[population review and approved-only public history](population.md), with the
+explicit provisional permissions below. See also [Village API](villages.md).
 
 The working tree was clean on branch Raya at inspection. No schema or account
 data changes were required for Phase 4. Phase 6 adds only the V2 association schema,
@@ -61,6 +62,13 @@ its own profile and the previously authenticated infrastructure reads.
 | GET village-source associations | 401 | 403 | 403 | Allowed, 200 array | 403 | Avoid exposing private nested source metadata |
 | PUT/DELETE village-source association | 401* | 403* | 403* | Allowed, 201/200/204 | 403* | Phase 6 fallback; only citation metadata, no actor/verification assignment |
 | GET `/api/v1/audit-logs` | 401 | 403 | 403 | Allowed, 200 page | 403 | Phase 6 restricted audit-read fallback |
+| GET population history/detail/conflicts | Approved only | Approved + own | All | All | Approved only | SQL visibility before pagination; hidden detail/anchor 404; private DTOs only owner/reviewers |
+| POST village population collection | 401* | Allowed | 403* | Allowed | 403* | New PENDING claim, trusted actor; Phase 7 provisional policy |
+| PUT population detail | 401* | Own PENDING | 403* | Own PENDING | 403* | Expected version; no edit-any admin bypass |
+| POST population review | 401* | 403* | Other user's PENDING | Other user's PENDING | 403* | No self-review including admin; rejection reason and expected version |
+| POST population corrections | 401* | Own reviewed | 403* | Own reviewed | 403* | New PENDING successor; original immutable; expected version |
+| GET `/api/v1/source-references` | 401 | Minimal lookup | Minimal lookup | Minimal lookup | 403 | id/title/type/publicationDate only; source CRUD permissions unchanged |
+| Population DELETE | 401* | 403* | 403* | 403* | 403* | No destructive API for evidence |
 | Audit mutation routes | 401* | 403* | 403* | 403* | 403* | No public creation/edit/delete, including for administrators |
 | GET `/api/v1/auth/csrf` | Allowed, 200 | Allowed | Allowed | Allowed | Allowed | Existing CSRF/session infrastructure; ADR-003 |
 | POST `/api/v1/auth/login` | Allowed | Allowed | Allowed | Allowed | Allowed | Valid CSRF and form credentials; success 200, invalid credentials 401; ADR-003 |
@@ -102,12 +110,11 @@ until reviewed. No API/service operation is created to demonstrate these rows.
 
 | Planned operation | Anonymous | CONTRIBUTOR | VERIFIER | ADMINISTRATOR | Ownership/state gaps | Source |
 | --- | --- | --- | --- | --- | --- | --- |
-| Population history and composite related-resource details | Proposed public | Proposed public | Proposed public | Proposed public | Core village details already exist; other resource APIs remain deferred | UC-02, UC-06 |
-| Add/update population | Denied | Proposed actor | Proposed actor | Unspecified; deny | Source/date consistency, conflicting figures and verification policy unresolved | UC-05 |
+| Composite related-resource details | Proposed public | Proposed public | Proposed public | Proposed public | Core village details and separate population history exist; broader composition deferred | UC-02 |
 | History/heritage writes | Denied | Proposed actor | Proposed actor | Unspecified; deny | Verification/conflict policy unresolved | UC-07 |
 | Agriculture/facility writes | Denied | Proposed actor | Unspecified; deny | Proposed actor | Final operation permissions unresolved | UC-08 |
 | External geographic lookup | Denied unless future policy explicitly permits | Unresolved | Unresolved | Unresolved | User versus internal trigger and persistence workflow unresolved | UC-09 |
-| Verify/reject submissions | Denied | Unspecified; deny | Proposed actor | Proposed actor | State transitions and self-review restriction unresolved; no automatic admin override | UC-10 |
+| Verify/reject other content submissions | Denied | Unspecified; deny | Proposed actor | Proposed actor | Population has its own explicit Phase 7 state machine; other modules deferred | UC-10 |
 | Manage user roles | Denied | Denied | Denied | Proposed actor | Assignment restrictions and administrative boundaries unresolved | UC-11 |
 
 Village create/update/delete now exist under the restrictive fallback above.
@@ -250,14 +257,16 @@ Phase 5 now offers real role-specific checks: a valid-CSRF village POST is allow
 for ADMINISTRATOR and denied for CONTRIBUTOR/VERIFIER/roleless accounts. Follow the
 synthetic end-to-end walkthrough in [Village API](villages.md) rather than changing
 an existing contributor's roles. The isolated role probes still have no business
-meaning; production role grants are exactly the explicit village fallback above.
+meaning; production role grants are the explicit operation matrix above, including
+the separate provisional Phase 7 ownership and review rules.
 
 ## Deferred work
 
 Final broader business-role grants, ownership, self-review/state restrictions, role
 administration and immediate session revocation remain unresolved until their
-features and policies exist. Broader source visibility, population/review APIs,
-additional audit coverage/retention,
+features and policies exist. Population now has the explicitly provisional Phase 7
+ownership/state/self-review rules above; this does not grant writes to other modules.
+Broader source visibility, review for other content, additional audit coverage/retention,
 frontend work, new auth mechanisms and permissive CORS are outside this phase.
 The current applicable authorization work is implemented; future business
 authorization is not claimed complete.
