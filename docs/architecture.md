@@ -32,7 +32,10 @@ A frontend is not required for the initial project scope. Clients will interact 
 | Deployment | Docker and Docker Compose |
 | Collaboration | GitHub feature branches and Pull Requests |
 
-The exact Spring Boot release and authentication mechanism must be selected before implementation.
+Current implementation uses Java21, Spring Boot4.1.1 (pom.xml) and database-backed
+server sessions with CSRF (ADR-003). [Team handoff](team-handoff.md) distinguishes
+implemented APIs/evidence from the conceptual future modules below. OpenAPI/Swagger
+UI and k6 are planned choices, not currently implemented endpoints or reports.
 
 ## 3. High-level architecture
 
@@ -62,7 +65,7 @@ flowchart TD
     GEO --> PROVIDER[External Geo / Mapping API]
 ```
 
-The diagram shows logical responsibilities, not separate deployed services. All application modules run within the same Spring Boot process.
+The diagram shows logical responsibilities, not separate deployed services. All implemented application modules run within the same Spring Boot process. History/heritage, external geography/provider integration and Swagger UI in this conceptual diagram remain planned, not available runtime features.
 
 ## 4. Internal module structure
 
@@ -237,7 +240,12 @@ Spring Security will protect write and administrative operations.
 
 Public read access and protected write access are proposed in `docs/use-cases.md`, but the exact role model remains open.
 
-The team must finalize:
+Current authentication/CSRF, session lifetime and implemented operation grants are
+documented in the feature guides and [handoff](team-handoff.md). The list below is
+the broader design baseline: future-module permissions and team confirmation of
+provisional policies remain open; authentication is already implemented.
+
+The broader baseline asks the team to finalize:
 
 - Authentication mechanism and credential handling.
 - Exact roles and permissions.
