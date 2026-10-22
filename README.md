@@ -73,6 +73,11 @@ explicit competing-source alternatives. See [Population API](docs/population.md)
 for the provisional policy, V3 legacy quarantine, expected versions, permissions,
 audit guarantees, test evidence and manual Apidog walkthrough.
 
+For current API integration, session/CSRF handling, setup, verification evidence,
+remaining project work and team decisions, see the [Team handoff](docs/team-handoff.md).
+This handoff prepares implemented modules for integration; it does not complete
+the remaining project features.
+
 ## Getting Started with Docker
 
 ### Prerequisites
@@ -107,6 +112,6 @@ http://localhost:8080/api/v1/villages
 
 - Never commit `.env` or database passwords to GitHub.
 - Database data is stored in a persistent Docker volume.
-- Do not run `docker compose down -v` unless you intentionally want to delete database data.
+- Preserve persistent data: do not delete database volumes to clean up tests or demonstrations.
 - Stop containers without deleting data using `docker compose down`.
 - If the database volume already exists, changing the password in `.env` alone will not change the existing PostgreSQL user's password.
