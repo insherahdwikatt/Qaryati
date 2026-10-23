@@ -1,17 +1,18 @@
 package com.qaryati.village;
 
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
+import com.qaryati.audit.AuditLog;
+import com.qaryati.audit.AuditService;
 import com.qaryati.governorate.GovernorateService;
+import com.qaryati.shared.ConstraintFailures;
 import com.qaryati.shared.ResourceNotFoundException;
-import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.jpa.domain.Specification;
-import com.qaryati.shared.ConstraintFailures;
-import com.qaryati.audit.AuditService;
-import com.qaryati.audit.AuditLog;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
 import java.util.List;
 import java.util.Locale;
 import java.util.Set;
@@ -22,12 +23,24 @@ public class VillageService {
     private final VillageRepository villageRepository;
     private final GovernorateService governorates;
     private final AuditService audit;
-    private static final Set<String> DEPENDENCY_KEYS = Set.of(
-            "fk_village_names_village", "fk_village_neighbors_village", "fk_village_neighbors_neighbor_village",
-            "fk_population_records_village", "fk_history_entries_village", "fk_heritage_items_village",
-            "fk_economic_activities_village", "fk_facilities_village", "fk_village_sources_village");
 
-    public VillageService(VillageRepository villageRepository, GovernorateService governorates, AuditService audit) {
+    private static final Set<String> DEPENDENCY_KEYS = Set.of(
+            "fk_village_names_village",
+            "fk_village_neighbors_village",
+            "fk_village_neighbors_neighbor_village",
+            "fk_population_records_village",
+            "fk_history_entries_village",
+            "fk_heritage_items_village",
+            "fk_economic_activities_village",
+            "fk_facilities_village",
+            "fk_village_sources_village"
+    );
+
+    public VillageService(
+            VillageRepository villageRepository,
+            GovernorateService governorates,
+            AuditService audit
+    ) {
         this.villageRepository = villageRepository;
         this.governorates = governorates;
         this.audit = audit;
@@ -35,7 +48,10 @@ public class VillageService {
 
     @Transactional(readOnly = true)
     public List<VillageResponse> getAllVillages() {
-        return villageRepository.findAll().stream().map(VillageResponse::from).toList();
+        return villageRepository.findAll()
+                .stream()
+                .map(VillageResponse::from)
+                .toList();
     }
 
     @Transactional(readOnly = true)
@@ -45,78 +61,178 @@ public class VillageService {
 
     /** Existence-only port for dependent content modules. */
     @Transactional(readOnly = true)
-    public void requireExisting(Long id) { requireVillage(id); }
+    public void requireExisting(Long id) {
+        requireVillage(id);
+    }
 
     @Transactional
     @PreAuthorize("hasRole('ADMINISTRATOR')")
     public VillageResponse create(VillageRequest request) {
         Village village = new Village(request.nameAr());
         replaceValues(village, request);
+
         VillageResponse response = persist(village);
-        audit.record(AuditLog.Target.VILLAGE, response.id(), AuditLog.Action.CREATE, null, response.auditValues());
+
+        audit.record(
+                AuditLog.Target.VILLAGE,
+                response.id(),
+                AuditLog.Action.CREATE,
+                null,
+                response.auditValues()
+        );
+
         return response;
     }
 
     @Transactional
     @PreAuthorize("hasRole('ADMINISTRATOR')")
     public VillageResponse replace(Long id, VillageRequest request) {
-        Village village = villageRepository.findLockedById(id).orElseThrow(ResourceNotFoundException::new);
+        Village village = villageRepository.findLockedById(id)
+                .orElseThrow(ResourceNotFoundException::new);
+
         var before = VillageResponse.from(village).auditValues();
+
         replaceValues(village, request);
+
         var after = VillageResponse.from(village).auditValues();
-        if (before.equals(after)) return VillageResponse.from(village);
+
+        if (before.equals(after)) {
+            return VillageResponse.from(village);
+        }
+
         village.markUpdated();
         VillageResponse response = persist(village);
-        audit.record(AuditLog.Target.VILLAGE, id, AuditLog.Action.UPDATE, before, after);
+
+        audit.record(
+                AuditLog.Target.VILLAGE,
+                id,
+                AuditLog.Action.UPDATE,
+                before,
+                after
+        );
+
         return response;
     }
 
     @Transactional
     @PreAuthorize("hasRole('ADMINISTRATOR')")
     public void delete(Long id) {
-        Village village = villageRepository.findLockedById(id).orElseThrow(ResourceNotFoundException::new);
+        Village village = villageRepository.findLockedById(id)
+                .orElseThrow(ResourceNotFoundException::new);
+
         var before = VillageResponse.from(village).auditValues();
+
         try {
             villageRepository.delete(village);
-            villageRepository.flush(); // FK checks must happen here, not after the HTTP response is selected.
+            villageRepository.flush();
         } catch (DataIntegrityViolationException failure) {
-            if (foreignKeyIs(failure, DEPENDENCY_KEYS)) throw new VillageDependencyException();
+            if (foreignKeyIs(failure, DEPENDENCY_KEYS)) {
+                throw new VillageDependencyException();
+            }
+
             throw failure;
         }
-        audit.record(AuditLog.Target.VILLAGE, id, AuditLog.Action.DELETE, before, null);
+
+        audit.record(
+                AuditLog.Target.VILLAGE,
+                id,
+                AuditLog.Action.DELETE,
+                before,
+                null
+        );
     }
 
     @Transactional(readOnly = true)
     public VillagePageResponse search(VillageSearchRequest request) {
         Specification<Village> filters = (root, query, cb) -> {
-            var predicates = new java.util.ArrayList<jakarta.persistence.criteria.Predicate>();
+            var predicates =
+                    new java.util.ArrayList<jakarta.persistence.criteria.Predicate>();
+
             if (request.q() != null && !request.q().isBlank()) {
                 String text = request.q().strip().toLowerCase(Locale.ROOT)
-                        .replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_");
+                        .replace("\\", "\\\\")
+                        .replace("%", "\\%")
+                        .replace("_", "\\_");
+
                 String pattern = "%" + text + "%";
-                predicates.add(cb.or(cb.like(cb.lower(root.get("nameAr")), pattern, '\\'),
-                        cb.like(cb.lower(root.get("nameEn")), pattern, '\\')));
+
+                var aliases = query.subquery(Long.class);
+                var alias = aliases.from(VillageName.class);
+
+                aliases.select(alias.get("id")).where(
+                        cb.equal(
+                                alias.get("village").get("id"),
+                                root.get("id")
+                        ),
+                        cb.like(
+                                cb.lower(alias.get("name")),
+                                pattern,
+                                '\\'
+                        )
+                );
+
+                predicates.add(cb.or(
+                        cb.like(cb.lower(root.get("nameAr")), pattern, '\\'),
+                        cb.like(cb.lower(root.get("nameEn")), pattern, '\\'),
+                        cb.exists(aliases)
+                ));
             }
+
             if (request.governorateId() != null) {
-                predicates.add(cb.equal(root.get("governorate").get("id"), request.governorateId()));
+                predicates.add(cb.equal(
+                        root.get("governorate").get("id"),
+                        request.governorateId()
+                ));
             }
-            return cb.and(predicates.toArray(jakarta.persistence.criteria.Predicate[]::new));
+
+            return cb.and(
+                    predicates.toArray(
+                            jakarta.persistence.criteria.Predicate[]::new
+                    )
+            );
         };
-        Sort sort = Sort.by(Sort.Direction.fromString(request.direction()), request.sort());
-        if (!request.sort().equals("id")) sort = sort.and(Sort.by("id").ascending());
-        var page = villageRepository.findAll(filters, PageRequest.of(request.page(), request.size(), sort));
-        return new VillagePageResponse(page.getContent().stream().map(VillageResponse::from).toList(),
-                page.getNumber(), page.getSize(), page.getTotalElements(), page.getTotalPages(),
-                page.isFirst(), page.isLast(), request.sort(), request.direction());
+
+        Sort sort = Sort.by(
+                Sort.Direction.fromString(request.direction()),
+                request.sort()
+        );
+
+        if (!request.sort().equals("id")) {
+            sort = sort.and(Sort.by("id").ascending());
+        }
+
+        var page = villageRepository.findAll(
+                filters,
+                PageRequest.of(request.page(), request.size(), sort)
+        );
+
+        return new VillagePageResponse(
+                page.getContent().stream().map(VillageResponse::from).toList(),
+                page.getNumber(),
+                page.getSize(),
+                page.getTotalElements(),
+                page.getTotalPages(),
+                page.isFirst(),
+                page.isLast(),
+                request.sort(),
+                request.direction()
+        );
     }
 
     private Village requireVillage(Long id) {
-        return villageRepository.findById(id).orElseThrow(ResourceNotFoundException::new);
+        return villageRepository.findById(id)
+                .orElseThrow(ResourceNotFoundException::new);
     }
 
     private void replaceValues(Village village, VillageRequest request) {
-        village.setGovernorate(request.governorateId() == null ? null
-                : governorates.getRequiredGovernorate(request.governorateId()));
+        village.setGovernorate(
+                request.governorateId() == null
+                        ? null
+                        : governorates.getRequiredGovernorate(
+                                request.governorateId()
+                        )
+        );
+
         village.setNameAr(request.nameAr());
         village.setNameEn(request.nameEn());
         village.setNameOrigin(request.nameOrigin());
@@ -130,10 +246,17 @@ public class VillageService {
 
     private VillageResponse persist(Village village) {
         try {
-            return VillageResponse.from(villageRepository.saveAndFlush(village));
+            return VillageResponse.from(
+                    villageRepository.saveAndFlush(village)
+            );
         } catch (DataIntegrityViolationException failure) {
-            // A governorate can disappear after its lookup; classify only this actual FK.
-            if (foreignKeyIs(failure, Set.of("fk_villages_governorate"))) throw new ResourceNotFoundException();
+            if (foreignKeyIs(
+                    failure,
+                    Set.of("fk_villages_governorate")
+            )) {
+                throw new ResourceNotFoundException();
+            }
+
             throw failure;
         }
     }

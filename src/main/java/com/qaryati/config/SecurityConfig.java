@@ -18,69 +18,106 @@ import tools.jackson.databind.ObjectMapper;
 @Configuration
 public class SecurityConfig {
 
-    @Bean
-    public PasswordEncoder passwordEncoder() {
-        return new BCryptPasswordEncoder(12);
-    }
+        @Bean
+        public PasswordEncoder passwordEncoder() {
+                return new BCryptPasswordEncoder(12);
+        }
 
-    @Bean
-    public SecurityFilterChain securityFilterChain(HttpSecurity http, UserDetailsService users,
-            PasswordEncoder encoder, ObjectMapper mapper) {
-        SecurityProblemSupport problems = new SecurityProblemSupport(mapper);
-        DaoAuthenticationProvider provider = new DaoAuthenticationProvider(users);
-        provider.setPasswordEncoder(encoder);
-        http.authenticationProvider(provider);
-        http.authorizeHttpRequests(auth -> auth
-                // Allow the container to render errors, without opening /error to direct requests.
-                .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
-                .requestMatchers(HttpMethod.GET, "/api/v1/villages/{villageId}/population-records",
-                        "/api/v1/villages/{villageId}/population-records/{recordId}",
-                        "/api/v1/villages/{villageId}/population-records/{recordId}/conflicts").permitAll()
-                .requestMatchers(HttpMethod.GET, "/api/v1/source-references").hasAnyRole("CONTRIBUTOR", "VERIFIER", "ADMINISTRATOR")
-                .requestMatchers(HttpMethod.POST, "/api/v1/villages/{villageId}/population-records",
-                        "/api/v1/villages/{villageId}/population-records/{recordId}/corrections").hasAnyRole("CONTRIBUTOR", "ADMINISTRATOR")
-                .requestMatchers(HttpMethod.PUT, "/api/v1/villages/{villageId}/population-records/{recordId}")
-                        .hasAnyRole("CONTRIBUTOR", "ADMINISTRATOR")
-                .requestMatchers(HttpMethod.POST, "/api/v1/villages/{villageId}/population-records/{recordId}/review")
-                        .hasAnyRole("VERIFIER", "ADMINISTRATOR")
-                .requestMatchers(HttpMethod.GET, "/api/v1/governorates", "/api/v1/villages", "/api/v1/auth/csrf").permitAll()
-                .requestMatchers(HttpMethod.GET, "/api/v1/villages/search", "/api/v1/villages/{id}").permitAll()
-                .requestMatchers(HttpMethod.POST, "/api/v1/villages").hasRole("ADMINISTRATOR")
-                .requestMatchers(HttpMethod.PUT, "/api/v1/villages/{id}").hasRole("ADMINISTRATOR")
-                .requestMatchers(HttpMethod.DELETE, "/api/v1/villages/{id}").hasRole("ADMINISTRATOR")
-                .requestMatchers(HttpMethod.GET, "/api/v1/sources", "/api/v1/sources/{id}",
-                        "/api/v1/villages/{villageId}/sources", "/api/v1/audit-logs").hasRole("ADMINISTRATOR")
-                .requestMatchers(HttpMethod.POST, "/api/v1/sources").hasRole("ADMINISTRATOR")
-                .requestMatchers(HttpMethod.PUT, "/api/v1/sources/{id}",
-                        "/api/v1/villages/{villageId}/sources/{sourceId}").hasRole("ADMINISTRATOR")
-                .requestMatchers(HttpMethod.DELETE, "/api/v1/sources/{id}",
-                        "/api/v1/villages/{villageId}/sources/{sourceId}").hasRole("ADMINISTRATOR")
-                .requestMatchers(HttpMethod.GET, "/api/v1/auth/me", "/actuator/health", "/actuator/info").authenticated()
-                // New routes need an explicit policy; even ADMINISTRATOR has no implicit bypass.
-                .anyRequest().denyAll()
-        );
-        http.exceptionHandling(errors -> errors
-                .authenticationEntryPoint((request, response, exception) -> problems.write(request, response,
-                        HttpStatus.UNAUTHORIZED, "Authentication is required."))
-                .accessDeniedHandler((request, response, exception) -> problems.write(request, response,
-                        HttpStatus.FORBIDDEN, "Access denied or CSRF token missing or invalid.")));
-        http.formLogin(login -> login
-                .loginPage("/api/v1/auth/login")
-                .loginProcessingUrl("/api/v1/auth/login")
-                .successHandler((request, response, authentication) -> {
-                    response.setStatus(200);
-                    response.setContentType("application/json");
-                    mapper.writeValue(response.getOutputStream(), CurrentUserResponse.from(authentication));
-                })
-                .failureHandler((request, response, exception) -> problems.write(request, response,
-                        HttpStatus.UNAUTHORIZED, "Invalid credentials.")));
-        http.logout(logout -> logout.logoutUrl("/api/v1/auth/logout")
-                .deleteCookies("JSESSIONID")
-                .logoutSuccessHandler((request, response, authentication) -> response.setStatus(204)));
-        // CSRF runs before this filter. Spring's form login retains context persistence,
-        // credential erasure, CSRF rotation and session-fixation protection.
-        http.addFilterBefore(new LoginValidationFilter(problems), UsernamePasswordAuthenticationFilter.class);
-        http.requestCache(cache -> cache.disable());
-        return http.build();
-    }
+        @Bean
+        public SecurityFilterChain securityFilterChain(HttpSecurity http, UserDetailsService users,
+                        PasswordEncoder encoder, ObjectMapper mapper) {
+                SecurityProblemSupport problems = new SecurityProblemSupport(mapper);
+                DaoAuthenticationProvider provider = new DaoAuthenticationProvider(users);
+                provider.setPasswordEncoder(encoder);
+                http.authenticationProvider(provider);
+                http.authorizeHttpRequests(auth -> auth
+                                // Allow the container to render errors, without opening /error to direct
+                                // requests.
+                                .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
+                                .requestMatchers(HttpMethod.GET, "/api/v1/villages/{villageId}/population-records",
+                                                "/api/v1/villages/{villageId}/population-records/{recordId}",
+                                                "/api/v1/villages/{villageId}/population-records/{recordId}/conflicts")
+                                .permitAll()
+                                .requestMatchers(HttpMethod.GET, "/api/v1/source-references")
+                                .hasAnyRole("CONTRIBUTOR", "VERIFIER", "ADMINISTRATOR")
+                                .requestMatchers(HttpMethod.POST, "/api/v1/villages/{villageId}/population-records",
+                                                "/api/v1/villages/{villageId}/population-records/{recordId}/corrections")
+                                .hasAnyRole("CONTRIBUTOR", "ADMINISTRATOR")
+                                .requestMatchers(HttpMethod.PUT,
+                                                "/api/v1/villages/{villageId}/population-records/{recordId}")
+                                .hasAnyRole("CONTRIBUTOR", "ADMINISTRATOR")
+                                .requestMatchers(HttpMethod.POST,
+                                                "/api/v1/villages/{villageId}/population-records/{recordId}/review")
+                                .hasAnyRole("VERIFIER", "ADMINISTRATOR")
+                                .requestMatchers(HttpMethod.GET, "/api/v1/governorates", "/api/v1/villages",
+                                                "/api/v1/auth/csrf")
+                                .permitAll()
+                                .requestMatchers(HttpMethod.GET, "/api/v1/villages/search", "/api/v1/villages/{id}")
+                                .permitAll()
+                                .requestMatchers(HttpMethod.POST, "/api/v1/villages").hasRole("ADMINISTRATOR")
+                                .requestMatchers(HttpMethod.PUT, "/api/v1/villages/{id}").hasRole("ADMINISTRATOR")
+                                .requestMatchers(HttpMethod.DELETE, "/api/v1/villages/{id}").hasRole("ADMINISTRATOR")
+                                .requestMatchers(HttpMethod.GET, "/api/v1/sources", "/api/v1/sources/{id}",
+                                                "/api/v1/villages/{villageId}/sources", "/api/v1/audit-logs")
+                                .hasRole("ADMINISTRATOR")
+                                .requestMatchers(HttpMethod.POST, "/api/v1/sources").hasRole("ADMINISTRATOR")
+                                .requestMatchers(HttpMethod.PUT, "/api/v1/sources/{id}",
+                                                "/api/v1/villages/{villageId}/sources/{sourceId}")
+                                .hasRole("ADMINISTRATOR")
+                                .requestMatchers(HttpMethod.DELETE, "/api/v1/sources/{id}",
+                                                "/api/v1/villages/{villageId}/sources/{sourceId}")
+                                .hasRole("ADMINISTRATOR")
+                                .requestMatchers(HttpMethod.GET, "/api/v1/auth/me", "/actuator/health",
+                                                "/actuator/info")
+                                .authenticated()
+                                // New routes need an explicit policy; even ADMINISTRATOR has no implicit
+                                // bypass.
+                                .requestMatchers(
+                                                HttpMethod.GET,
+                                                "/api/v1/villages/{villageId}/names")
+                                .permitAll()
+
+                                .requestMatchers(
+                                                HttpMethod.POST,
+                                                "/api/v1/villages/{villageId}/names")
+                                .hasRole("ADMINISTRATOR")
+
+                                .requestMatchers(
+                                                HttpMethod.PUT,
+                                                "/api/v1/villages/{villageId}/names/{id}")
+                                .hasRole("ADMINISTRATOR")
+
+                                .requestMatchers(
+                                                HttpMethod.DELETE,
+                                                "/api/v1/villages/{villageId}/names/{id}")
+                                .hasRole("ADMINISTRATOR")
+                                .anyRequest().denyAll());
+                http.exceptionHandling(errors -> errors
+                                .authenticationEntryPoint(
+                                                (request, response, exception) -> problems.write(request, response,
+                                                                HttpStatus.UNAUTHORIZED, "Authentication is required."))
+                                .accessDeniedHandler((request, response, exception) -> problems.write(request, response,
+                                                HttpStatus.FORBIDDEN,
+                                                "Access denied or CSRF token missing or invalid.")));
+                http.formLogin(login -> login
+                                .loginPage("/api/v1/auth/login")
+                                .loginProcessingUrl("/api/v1/auth/login")
+                                .successHandler((request, response, authentication) -> {
+                                        response.setStatus(200);
+                                        response.setContentType("application/json");
+                                        mapper.writeValue(response.getOutputStream(),
+                                                        CurrentUserResponse.from(authentication));
+                                })
+                                .failureHandler((request, response, exception) -> problems.write(request, response,
+                                                HttpStatus.UNAUTHORIZED, "Invalid credentials.")));
+                http.logout(logout -> logout.logoutUrl("/api/v1/auth/logout")
+                                .deleteCookies("JSESSIONID")
+                                .logoutSuccessHandler((request, response, authentication) -> response.setStatus(204)));
+                // CSRF runs before this filter. Spring's form login retains context
+                // persistence,
+                // credential erasure, CSRF rotation and session-fixation protection.
+                http.addFilterBefore(new LoginValidationFilter(problems), UsernamePasswordAuthenticationFilter.class);
+                http.requestCache(cache -> cache.disable());
+                return http.build();
+        }
 }
