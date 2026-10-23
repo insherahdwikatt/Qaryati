@@ -6,7 +6,7 @@ import java.time.OffsetDateTime;
 @Entity
 @Table(name = "audit_logs")
 public class AuditLog {
-    public enum Target { VILLAGE, SOURCE, VILLAGE_SOURCE, POPULATION_RECORD, VILLAGE_NAME }
+    public enum Target { VILLAGE, SOURCE, VILLAGE_SOURCE, POPULATION_RECORD, VILLAGE_NAME, VILLAGE_NEIGHBOR }
     public enum Action { CREATE, UPDATE, DELETE, LINK, UNLINK, APPROVE, REJECT, CORRECT }
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
