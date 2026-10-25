@@ -184,6 +184,26 @@ public class SecurityConfig {
                                                 HttpMethod.POST,
                                                 "/api/v1/villages/{villageId}/economic-activities/{id}/review")
                                 .hasRole("ADMINISTRATOR")
+                                .requestMatchers(
+                                                HttpMethod.GET,
+                                                "/api/v1/villages/{villageId}/facilities",
+                                                "/api/v1/villages/{villageId}/facilities/{id}")
+                                .permitAll()
+
+                                .requestMatchers(
+                                                HttpMethod.POST,
+                                                "/api/v1/villages/{villageId}/facilities")
+                                .authenticated()
+
+                                .requestMatchers(
+                                                HttpMethod.PUT,
+                                                "/api/v1/villages/{villageId}/facilities/{id}")
+                                .authenticated()
+
+                                .requestMatchers(
+                                                HttpMethod.POST,
+                                                "/api/v1/villages/{villageId}/facilities/{id}/review")
+                                .hasRole("ADMINISTRATOR")
                                 .anyRequest().denyAll());
                 http.exceptionHandling(errors -> errors
                                 .authenticationEntryPoint(

@@ -15,8 +15,13 @@ import org.springframework.transaction.annotation.Transactional;
 public class SourceService {
     private final SourceRepository repository;
     private final AuditService audit;
-    private static final Set<String> REFERENCES = Set.of("fk_population_records_source", "fk_history_entries_source",
-            "fk_heritage_items_source", "fk_village_sources_source", "fk_economic_activities_source");
+        private static final Set<String> REFERENCES = Set.of(
+            "fk_population_records_source",
+            "fk_history_entries_source",
+            "fk_heritage_items_source",
+            "fk_village_sources_source",
+            "fk_economic_activities_source",
+            "fk_facilities_source");
     public SourceService(SourceRepository repository, AuditService audit) { this.repository = repository; this.audit = audit; }
 
     @Transactional(readOnly = true)
