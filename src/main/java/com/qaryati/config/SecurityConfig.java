@@ -125,6 +125,45 @@ public class SecurityConfig {
                                                 HttpMethod.POST,
                                                 "/api/v1/villages/{villageId}/history-entries/{id}/review")
                                 .hasRole("ADMINISTRATOR")
+                                .requestMatchers(
+                                                HttpMethod.GET,
+                                                "/api/v1/villages/{villageId}/heritage-items",
+                                                "/api/v1/villages/{villageId}/heritage-items/{id}")
+                                .permitAll()
+
+                                .requestMatchers(
+                                                HttpMethod.POST,
+                                                "/api/v1/villages/{villageId}/heritage-items")
+                                .authenticated()
+
+                                .requestMatchers(
+                                                HttpMethod.PUT,
+                                                "/api/v1/villages/{villageId}/heritage-items/{id}")
+                                .authenticated()
+
+                                .requestMatchers(
+                                                HttpMethod.POST,
+                                                "/api/v1/villages/{villageId}/heritage-items/{id}/review")
+                                .hasRole("ADMINISTRATOR").requestMatchers(
+                                                HttpMethod.GET,
+                                                "/api/v1/villages/{villageId}/heritage-items",
+                                                "/api/v1/villages/{villageId}/heritage-items/{id}")
+                                .permitAll()
+
+                                .requestMatchers(
+                                                HttpMethod.POST,
+                                                "/api/v1/villages/{villageId}/heritage-items")
+                                .authenticated()
+
+                                .requestMatchers(
+                                                HttpMethod.PUT,
+                                                "/api/v1/villages/{villageId}/heritage-items/{id}")
+                                .authenticated()
+
+                                .requestMatchers(
+                                                HttpMethod.POST,
+                                                "/api/v1/villages/{villageId}/heritage-items/{id}/review")
+                                .hasRole("ADMINISTRATOR")
                                 .anyRequest().denyAll());
                 http.exceptionHandling(errors -> errors
                                 .authenticationEntryPoint(
