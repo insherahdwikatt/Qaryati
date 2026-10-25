@@ -105,6 +105,26 @@ public class SecurityConfig {
                                                 HttpMethod.DELETE,
                                                 "/api/v1/villages/{villageId}/neighbors/{neighborVillageId}")
                                 .hasRole("ADMINISTRATOR")
+                                .requestMatchers(
+                                                HttpMethod.GET,
+                                                "/api/v1/villages/{villageId}/history-entries",
+                                                "/api/v1/villages/{villageId}/history-entries/{id}")
+                                .permitAll()
+
+                                .requestMatchers(
+                                                HttpMethod.POST,
+                                                "/api/v1/villages/{villageId}/history-entries")
+                                .authenticated()
+
+                                .requestMatchers(
+                                                HttpMethod.PUT,
+                                                "/api/v1/villages/{villageId}/history-entries/{id}")
+                                .authenticated()
+
+                                .requestMatchers(
+                                                HttpMethod.POST,
+                                                "/api/v1/villages/{villageId}/history-entries/{id}/review")
+                                .hasRole("ADMINISTRATOR")
                                 .anyRequest().denyAll());
                 http.exceptionHandling(errors -> errors
                                 .authenticationEntryPoint(
