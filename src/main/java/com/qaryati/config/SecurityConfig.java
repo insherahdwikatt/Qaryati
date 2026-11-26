@@ -213,6 +213,11 @@ public class SecurityConfig {
                                                 HttpMethod.POST,
                                                 "/api/v1/villages/{villageId}/facilities/{id}/review")
                                 .hasRole("ADMINISTRATOR")
+                                // External geocoding: administrator-only, it consumes a rate-limited provider.
+                                .requestMatchers(HttpMethod.GET, "/api/v1/villages/{villageId}/geocode")
+                                .hasRole("ADMINISTRATOR")
+                                .requestMatchers(HttpMethod.POST, "/api/v1/villages/{villageId}/geocode/apply")
+                                .hasRole("ADMINISTRATOR")
                                 .anyRequest().denyAll());
                 http.exceptionHandling(errors -> errors
                                 .authenticationEntryPoint(

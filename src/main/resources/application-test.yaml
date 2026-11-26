@@ -18,3 +18,9 @@ qaryati:
   rate-limit:
     # Suites log in many times from one address; HttpProtectionTest re-enables it.
     enabled: false
+  geocoding:
+    # Tests mock the provider; never let a test reach the public Nominatim service.
+    base-url: http://127.0.0.1:9
+    connect-timeout: 200ms
+    read-timeout: 200ms
+    max-attempts: 1

@@ -64,3 +64,16 @@ qaryati:
     login-period: ${QARYATI_RATE_LIMIT_LOGIN_PERIOD:1m}
     write-capacity: ${QARYATI_RATE_LIMIT_WRITE_CAPACITY:60}
     write-period: ${QARYATI_RATE_LIMIT_WRITE_PERIOD:1m}
+  geocoding:
+    # OpenStreetMap Nominatim; see docs/adr/ADR-006-external-geocoding.md.
+    enabled: ${QARYATI_GEOCODING_ENABLED:true}
+    base-url: ${QARYATI_GEOCODING_BASE_URL:https://nominatim.openstreetmap.org}
+    # Nominatim's policy requires an identifying User-Agent; operators should add contact details.
+    user-agent: ${QARYATI_GEOCODING_USER_AGENT:Qaryati-geocoder/0.1}
+    contact-email: ${QARYATI_GEOCODING_CONTACT_EMAIL:}
+    connect-timeout: ${QARYATI_GEOCODING_CONNECT_TIMEOUT:2s}
+    read-timeout: ${QARYATI_GEOCODING_READ_TIMEOUT:5s}
+    max-attempts: ${QARYATI_GEOCODING_MAX_ATTEMPTS:3}
+    initial-backoff: ${QARYATI_GEOCODING_INITIAL_BACKOFF:500ms}
+    min-interval: ${QARYATI_GEOCODING_MIN_INTERVAL:1s}
+    cache-ttl: ${QARYATI_GEOCODING_CACHE_TTL:24h}
