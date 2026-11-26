@@ -1,6 +1,7 @@
 # Qaryati — Performance testing report
 
-**Status:** Baseline recorded 2026-11-26. All numbers below come from real k6 runs
+**Status:** Complete for the 2026-11-26 run: baseline, bottleneck, one optimization
+(V8 trigram-indexed suggest) and after-change results. All numbers come from real k6 runs
 on the environment in section 1; nothing is estimated.
 
 Scripts, data preparation and run commands: [perf/README.md](../perf/README.md).
@@ -154,11 +155,31 @@ unchanged so that only one change is measured.
 
 | Item | Value |
 | --- | --- |
-| Change made | TBD (one change at a time, with commit hash) |
-| Hypothesis and evidence that motivated it | TBD |
-| Metric compared | TBD |
-| Before → after | TBD → TBD |
-| Conclusion | TBD |
+| Change made | Trigram-indexed name suggest, commit `405fcb9`: Flyway `V8__village_name_trigram_indexes.sql` (`pg_trgm` + GIN `gin_trgm_ops` on `villages.name_ar`, `villages.name_en`, `village_names.name`) and `VillageRepository.suggestByAnyName` rewritten to select matching names first, then `DISTINCT ON (village_id)` for the best match per village. Response contents and ranking unchanged (identical rows to the old query for 8 probe terms incl. Arabic and no-match; repository tests extended, 365 tests pass). |
+| Hypothesis and evidence that motivated it | Suggest was the slowest endpoint (p95 19.26 ms) and its plan scanned all 2000 villages with 2000 LATERAL loops (4727 buffers) to find 33 matches; trigram indexes alone were not used by that query shape (section 4). |
+| Metric compared | `GET /villages/suggest` avg / p95 in the read-heavy scenario (20 VUs, 2 m), plus `EXPLAIN (ANALYZE, BUFFERS)` of the query |
+| Before → after (k6, vs morning baseline) | avg 11.26 → **4.55 ms** (−60 %), p95 19.26 → **8.42 ms** (−56 %) |
+| Before → after (k6, same conditions, 3.3) | avg 16.59 → **4.55 ms** (3.6× faster), p95 32.25 → **8.42 ms** (3.8× faster) |
+| Before → after (query plan) | 7.37 → 4.67 ms execution; shared buffers 4727 → 168; 2000 LATERAL loops → one pass per name column |
+| Side effects | Throughput unchanged (~100 req/s read, ~9.7 req/s write; both are fixed by think time, not server capacity). Error rate 0 % before and after. Other endpoints and writes unchanged under the same conditions (3.3). V8 index build took 59 ms on this data set. |
+| Conclusion | The change removes the per-village work, which was the measured bottleneck: suggest went from the slowest read endpoint to the second fastest. All thresholds pass before and after. |
+
+### 5.1 Caveats and next steps
+
+- **At 2000 villages the planner does not use the new GIN indexes yet.** It picks
+  sequential scans for each name column (the tables are 50 pages); the gain above comes
+  from the query rewrite. With `enable_seqscan = off` the same query uses
+  `idx_villages_name_ar_trgm`/`idx_villages_name_en_trgm` and runs in 0.65–0.73 ms
+  instead of 4.4 ms, so the indexes are expected to take over as the tables grow. That
+  is an expectation, not yet measured at a larger `QARYATI_SEED_VILLAGE_COUNT`.
+- The host became ~40 % slower between the baseline and the after runs (section 3.3).
+  Compare runs only within the same session, ideally back to back as in 3.3, and
+  preferably with k6 on a separate machine.
+- `/villages/search` (now the slowest read at p95 ≈ 18–20 ms) still uses
+  `lower(col) LIKE '%term%' OR EXISTS (…)` and gets no index help; it is the next
+  candidate, measured separately.
+- Raw k6 exports for every run are in `perf/results/` (git-ignored):
+  `baseline-*`, `after-*`, `recheck-baseline-*`.
 
 ## 6. Cleaning up synthetic data
 
