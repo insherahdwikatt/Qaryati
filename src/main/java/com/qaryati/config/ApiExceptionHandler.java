@@ -119,6 +119,8 @@ public class ApiExceptionHandler extends ResponseEntityExceptionHandler {
             // Exclude query values, which can contain sensitive input.
             problem.setInstance(URI.create(servletRequest.getRequest().getRequestURI()));
         }
+        String requestId = RequestCorrelationFilter.current();
+        if (requestId != null) problem.setProperty("requestId", requestId);
         return problem;
     }
 }

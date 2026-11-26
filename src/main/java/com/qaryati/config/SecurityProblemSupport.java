@@ -23,6 +23,8 @@ public class SecurityProblemSupport {
 
     public void write(HttpServletRequest request, HttpServletResponse response, ProblemDetail problem)
             throws IOException {
+        String requestId = RequestCorrelationFilter.current();
+        if (requestId != null) problem.setProperty("requestId", requestId);
         response.setStatus(problem.getStatus());
         response.setContentType("application/problem+json");
         response.setHeader("Cache-Control", "no-store");
