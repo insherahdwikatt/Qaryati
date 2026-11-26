@@ -216,6 +216,19 @@ public class VillageService {
         );
     }
 
+    /** Autocomplete over primary and alternative names using the native ILIKE query. */
+    @Transactional(readOnly = true)
+    public java.util.List<VillageSuggestionResponse> suggest(VillageSuggestRequest request) {
+        String text = likeEscape(request.q().strip());
+        return villageRepository.suggestByAnyName("%" + text + "%", text + "%", request.limit())
+                .stream().map(VillageSuggestionResponse::from).toList();
+    }
+
+    /** User text is matched literally: LIKE wildcards and the escape character are escaped. */
+    static String likeEscape(String text) {
+        return text.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_");
+    }
+
     private Village requireVillage(Long id) {
         return villageRepository.findById(id)
                 .orElseThrow(ResourceNotFoundException::new);

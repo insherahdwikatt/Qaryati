@@ -52,7 +52,8 @@ public class SecurityConfig {
                                 .requestMatchers(HttpMethod.GET, "/api/v1/governorates", "/api/v1/villages",
                                                 "/api/v1/auth/csrf")
                                 .permitAll()
-                                .requestMatchers(HttpMethod.GET, "/api/v1/villages/search", "/api/v1/villages/{id}")
+                                .requestMatchers(HttpMethod.GET, "/api/v1/villages/search", "/api/v1/villages/suggest",
+                                                "/api/v1/villages/{id}", "/api/v1/population-summaries/governorates")
                                 .permitAll()
                                 .requestMatchers(HttpMethod.POST, "/api/v1/villages").hasRole("ADMINISTRATOR")
                                 .requestMatchers(HttpMethod.PUT, "/api/v1/villages/{id}").hasRole("ADMINISTRATOR")
