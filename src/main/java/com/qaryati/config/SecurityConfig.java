@@ -13,9 +13,16 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
+import org.springframework.security.web.context.SecurityContextHolderFilter;
+import org.springframework.boot.context.properties.EnableConfigurationProperties;
+import org.springframework.web.cors.CorsConfiguration;
+import org.springframework.web.cors.CorsConfigurationSource;
+import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
+import java.util.List;
 import tools.jackson.databind.ObjectMapper;
 
 @Configuration
+@EnableConfigurationProperties({CorsProperties.class, RateLimitProperties.class})
 public class SecurityConfig {
 
         @Bean
@@ -25,7 +32,8 @@ public class SecurityConfig {
 
         @Bean
         public SecurityFilterChain securityFilterChain(HttpSecurity http, UserDetailsService users,
-                        PasswordEncoder encoder, ObjectMapper mapper) {
+                        PasswordEncoder encoder, ObjectMapper mapper, CorsProperties cors,
+                        RateLimitProperties rateLimits) {
                 SecurityProblemSupport problems = new SecurityProblemSupport(mapper);
                 DaoAuthenticationProvider provider = new DaoAuthenticationProvider(users);
                 provider.setPasswordEncoder(encoder);
@@ -231,7 +239,32 @@ public class SecurityConfig {
                 // persistence,
                 // credential erasure, CSRF rotation and session-fixation protection.
                 http.addFilterBefore(new LoginValidationFilter(problems), UsernamePasswordAuthenticationFilter.class);
+                http.cors(c -> c.configurationSource(corsConfigurationSource(cors)));
+                // Rate limiting runs before CSRF and authentication, so throttled clients cost no BCrypt work.
+                http.addFilterAfter(new RateLimitFilter(rateLimits, problems, System::nanoTime),
+                                SecurityContextHolderFilter.class);
                 http.requestCache(cache -> cache.disable());
                 return http.build();
+        }
+
+        /**
+         * Exact-origin, credentialed CORS for the session cookie. With no configured origins no
+         * CORS headers are produced, so browsers keep enforcing the same-origin policy.
+         */
+        static CorsConfigurationSource corsConfigurationSource(CorsProperties cors) {
+                UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
+                if (cors.allowedOrigins().isEmpty()) {
+                        return source;
+                }
+                CorsConfiguration configuration = new CorsConfiguration();
+                configuration.setAllowedOrigins(cors.allowedOrigins());
+                configuration.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
+                configuration.setAllowedHeaders(List.of("Content-Type", "Accept", "X-CSRF-TOKEN",
+                                RequestCorrelationFilter.HEADER));
+                configuration.setExposedHeaders(List.of(RequestCorrelationFilter.HEADER, "Location", "Retry-After"));
+                configuration.setAllowCredentials(true);
+                configuration.setMaxAge(cors.maxAge());
+                source.registerCorsConfiguration("/api/**", configuration);
+                return source;
         }
 }
