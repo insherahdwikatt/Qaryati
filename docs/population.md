@@ -128,6 +128,22 @@ revisions, with approved-parent links; no revision is silently promoted as canon
 An approved correction to a rejected original has public supersedesId=null to avoid
 exposing a hidden predecessor. Private readers retain full lineage.
 
+## Governorate population summary (native SQL)
+
+GET `/api/v1/population-summaries/governorates` is public and returns one row per
+governorate: `villageCount`, `villagesWithApprovedPopulation`,
+`villagesWithCompetingClaims`, `latestPopulationLow`, `latestPopulationHigh`,
+`earliestReferenceYear` and `latestReferenceYear`.
+
+Only workflow-managed `APPROVED` claims count, and an approved claim that has an
+approved correction successor is replaced by that successor. Pending, rejected and
+legacy evidence is excluded. For each village the latest approved reference year is
+used. Consistent with ADR-005, competing approved claims for that year are **not**
+resolved into a winner: the low total sums each village's smallest claim and the high
+total its largest, and `villagesWithCompetingClaims` counts villages where they differ.
+Villages without a governorate are not included. The aggregate is the native query
+`PopulationRepository.summarizeByGovernorate` (CTE, `RANK()` window, `FILTER`).
+
 ## Permissions, state and visibility
 
 | Operation | Anonymous / roleless | CONTRIBUTOR | VERIFIER | ADMINISTRATOR |

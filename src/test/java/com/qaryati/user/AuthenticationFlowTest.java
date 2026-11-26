@@ -134,7 +134,8 @@ class AuthenticationFlowTest {
                 .andExpect(jsonPath("$.instance").value("/api/v1/auth/login"))
                 .andExpect(content().string(not(containsString(secret)))).andReturn();
         mvc.perform(get("/api/v1/auth/me").session(client.session())).andExpect(status().isUnauthorized());
-        return result.getResponse().getContentAsString();
+        // Only the per-request correlation ID may differ between otherwise identical failures.
+        return result.getResponse().getContentAsString().replaceAll("\"requestId\":\"[^\"]*\"", "\"requestId\":\"*\"");
     }
 
     @Test
@@ -264,7 +265,8 @@ class AuthenticationFlowTest {
     @Test
     void noPublicRegistrationAndCollectionsRemainPublic() throws Exception {
         mvc.perform(get("/api/v1/governorates")).andExpect(status().isOk()).andExpect(content().json("[]"));
-        mvc.perform(get("/api/v1/villages")).andExpect(status().isOk()).andExpect(content().json("[]"));
+        mvc.perform(get("/api/v1/villages")).andExpect(status().isOk())
+                .andExpect(jsonPath("$.content").isEmpty()).andExpect(jsonPath("$.totalElements").value(0));
         Client client = loggedIn();
         mvc.perform(post("/api/v1/auth/register").session(client.session()).header(client.header(), client.token()))
                 .andExpect(status().isForbidden());

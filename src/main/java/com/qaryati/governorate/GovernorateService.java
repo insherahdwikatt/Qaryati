@@ -1,5 +1,7 @@
 package com.qaryati.governorate;
 
+import com.qaryati.config.CacheConfig;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 import com.qaryati.shared.ResourceNotFoundException;
 import java.util.List;
@@ -13,8 +15,10 @@ public class GovernorateService {
         this.governorateRepository = governorateRepository;
     }
 
+    /** Cached: governorates have no write API, so entries refresh through the cache TTL. */
+    @Cacheable(CacheConfig.GOVERNORATES)
     public List<Governorate> getAllGovernorates() {
-        return governorateRepository.findAll();
+        return List.copyOf(governorateRepository.findAll());
     }
 
     /** Module entry point for resolving an optional village affiliation. */

@@ -34,8 +34,10 @@ A frontend is not required for the initial project scope. Clients will interact 
 
 Current implementation uses Java21, Spring Boot4.1.1 (pom.xml) and database-backed
 server sessions with CSRF (ADR-003). [Team handoff](team-handoff.md) distinguishes
-implemented APIs/evidence from the conceptual future modules below. OpenAPI/Swagger
-UI and k6 are planned choices, not currently implemented endpoints or reports.
+implemented APIs/evidence from the conceptual future modules below. As of 2026-11-26
+OpenAPI/Swagger UI (springdoc 3.2) is served at `/swagger-ui.html`, k6 scripts are in
+`perf/`, and Spring Cache uses Caffeine. Performance results are not yet recorded
+(see [performance.md](performance.md)).
 
 ## 3. High-level architecture
 
@@ -65,7 +67,31 @@ flowchart TD
     GEO --> PROVIDER[External Geo / Mapping API]
 ```
 
-The diagram shows logical responsibilities, not separate deployed services. All implemented application modules run within the same Spring Boot process. History/heritage, external geography/provider integration and Swagger UI in this conceptual diagram remain planned, not available runtime features.
+The diagram shows logical responsibilities, not separate deployed services. All implemented application modules run within the same Spring Boot process. History/heritage, the geography module with its external provider (OpenStreetMap Nominatim) and Swagger UI are now implemented.
+
+### 3.1 Request pipeline (implemented)
+
+```mermaid
+flowchart LR
+    C[Client] --> RC[RequestCorrelationFilter<br/>X-Request-Id → MDC]
+    RC --> CTX
+    subgraph SEC[Spring Security filter chain]
+        direction LR
+        CTX[Security context] --> RL[RateLimitFilter<br/>login / writes → 429]
+        RL --> CORS[CORS allow-list]
+        CORS --> CSRF[CSRF] --> LOGIN[Form login] --> AUTHZ[Route authorization]
+    end
+    AUTHZ --> MVC[Controllers]
+    MVC --> SVC[Services<br/>@PreAuthorize, @Transactional, @Cacheable]
+    SVC --> CACHE[(Caffeine)]
+    SVC --> DB[(PostgreSQL)]
+    SVC --> GEO[GeocodingProvider port]
+    GEO --> NOM[Nominatim adapter<br/>timeouts, retry, 1 req/s, cache]
+    NOM --> OSM[(nominatim.openstreetmap.org)]
+```
+
+Errors from filters (`SecurityProblemSupport`) and MVC (`ApiExceptionHandler`) share
+one RFC 9457 ProblemDetail format that includes `requestId`.
 
 ## 4. Internal module structure
 
@@ -149,6 +175,14 @@ These module boundaries are provisional and should be reviewed against the use c
 | Sources and Audit | Source metadata, provenance support, and audit records for important changes |
 
 Agriculture, economic activities, and facilities may initially belong to the Villages module or a separate Community Context module. The team must decide based on implementation complexity and module cohesion.
+
+Implemented packages (2026-11-26) under `com.qaryati`: `village`, `governorate`,
+`population`, `history`, `heritage`, `economy`, `facility`, `source`, `audit`, `user`,
+`geography`, `seed` (dev-only fixtures), `shared` and `config` (cross-cutting HTTP,
+security, logging, caching and OpenAPI). `geography` depends on `village` only through
+`VillageService` (`getVillage`, `applyCoordinates`); nothing depends on `geography`.
+The population summary is a read-only native report that joins governorates and
+villages; it does not write other modules' tables.
 
 ## 6. Module communication rules
 
@@ -271,7 +305,13 @@ The integration must:
 - Use caching where beneficial.
 - Validate returned information before it is accepted as village data.
 
-**Open decision:** Provider selection, exact timeout and retry values, cache policy, and the workflow for accepting externally retrieved coordinates.
+**Implemented (2026-11-26, [ADR-006](adr/ADR-006-external-geocoding.md)):** OpenStreetMap
+Nominatim behind the `GeocodingProvider` port; 2 s connect / 5 s read timeouts; at most
+3 attempts with exponential backoff for 5xx and I/O/timeouts only; 1 request/second
+limiter; 24 h Caffeine cache of successful lookups; coordinate-range and regional-bounds
+validation; 503 ProblemDetail on any provider failure. Administrators review suggestions
+and apply one by place ID; the provider's coordinates are written with an audit record.
+The provider choice and limits remain provisional pending team confirmation.
 
 ## 11. Error handling and observability
 
@@ -282,6 +322,18 @@ The implementation must define logging levels, environment-specific configuratio
 Logs must not expose passwords, tokens, or other sensitive information.
 
 The exact error schema and logging format will be documented with the API implementation.
+
+**Implemented (2026-11-26):**
+
+- Errors: RFC 9457 ProblemDetail (`type`, `title`, `status`, `detail`, `instance`,
+  `requestId`, optional `errors`) from both MVC advice and security filters; documented
+  in the OpenAPI `Problem` schema. 429 (rate limit) and 503 (geocoding) were added.
+- Correlation: `RequestCorrelationFilter` runs first, keeps a well-formed
+  `X-Request-Id` or generates a UUID, puts it in the MDC (`requestId`) and echoes it.
+- Logging: `[requestId]` in the console pattern (dev/test) and ECS JSON in prod; one
+  access line per request with method, path, status and duration only. Security debug,
+  SQL and bind-parameter logging are pinned to non-debug levels. Tests assert that
+  passwords, CSRF tokens, cookies and query values never appear in log output.
 
 ## 12. Testing strategy
 
@@ -310,6 +362,11 @@ The performance report must include average response time, p95 latency, throughp
 
 Potential optimizations such as indexes, query changes, or caching must be justified by measurements rather than assumptions.
 
+**Status (2026-11-26):** `perf/read-heavy.js` and `perf/write-oriented.js` implement the two
+scenarios against dev-only synthetic seed data (`QARYATI_SEED_ENABLED`, ~2000 villages).
+[performance.md](performance.md) is the report template; no measurements are recorded
+yet. Caching of governorates and village details exists but its benefit is unmeasured.
+
 ## 14. Deployment and configuration
 
 The application and PostgreSQL will run through Docker and Docker Compose for reproducible local startup.
@@ -319,6 +376,14 @@ Environment-specific values must be supplied through configuration rather than h
 The deployment documentation must describe required environment variables, database migrations, startup steps, and how to access the API documentation.
 
 Production hosting is outside the mandatory initial scope unless the team chooses to add it.
+
+**Implemented (2026-11-26):** `application.yaml` holds shared settings;
+`application-dev.yaml` (default), `application-test.yaml` (all tests) and
+`application-prod.yaml` hold environment-specific values, each read from `QARYATI_*`
+environment variables. Production requires the database settings with no defaults and
+defaults to secure cookies, JSON logs, health-only actuator exposure and no Swagger UI.
+CORS (exact credentialed origins) and rate limits (login per IP, writes per user) are
+configurable. The README lists every variable.
 
 ## 15. Architecture Decision Records
 
@@ -331,12 +396,12 @@ At least three ADRs are required by the assignment. Proposed records are:
 | ADR-003 | Database-backed session authentication (implemented in Phase 3) |
 | ADR-004 | Explicit provenance and transactional auditing (implemented in Phase 6) |
 | ADR-005 | Population review, revisions and competing evidence (implemented in Phase 7) |
-| ADR-006 (planned) | External geographic API provider and resilience strategy |
+| ADR-006 | External geocoding provider (Nominatim) and resilience strategy (implemented 2026-11-26) |
 
 Each ADR should record the context, considered alternatives, decision, consequences, and trade-offs.
 
-The external-provider ADR must wait until the team evaluates and selects that
-provider. ADR-003 records the authentication decision separately.
+ADR-006's provider choice and limits are provisional pending team confirmation.
+ADR-003 records the authentication decision separately.
 
 ## 16. Open architecture decisions
 

@@ -6,8 +6,6 @@ import jakarta.validation.constraints.Positive;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
-import java.util.List;
-
 @RestController
 @RequestMapping("/api/v1/villages")
 public class VillageController {
@@ -19,13 +17,18 @@ public class VillageController {
     }
 
     @GetMapping
-    public List<VillageResponse> getAllVillages() {
-        return villageService.getAllVillages();
+    public VillagePageResponse list(@Valid @ModelAttribute VillageListRequest request) {
+        return villageService.list(request);
     }
 
     @GetMapping("/search")
     public VillagePageResponse search(@Valid @ModelAttribute VillageSearchRequest request) {
         return villageService.search(request);
+    }
+
+    @GetMapping("/suggest")
+    public java.util.List<VillageSuggestionResponse> suggest(@Valid @ModelAttribute VillageSuggestRequest request) {
+        return villageService.suggest(request);
     }
 
     @GetMapping("/{id}")

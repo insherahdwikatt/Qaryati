@@ -273,10 +273,32 @@ class VillageManagementTest {
     }
 
     @Test
-    void offsetOverflowIs400AndCollectionNeverBecomesAPageObject() throws Exception {
+    void offsetOverflowIs400AndCollectionIsPaginatedWithoutFilters() throws Exception {
         assertProblem(get("/api/v1/villages/search").param("page", "2147483647").param("size", "100"), 400);
+        assertProblem(get("/api/v1/villages").param("page", "2147483647").param("size", "100"), 400);
+        fixture("قرية اختبار اصطناعية " + tag(), "collection-a", null);
+        fixture("قرية اختبار اصطناعية " + tag(), "collection-b", null);
+        long total = villages.count();
         mvc.perform(get("/api/v1/villages").param("page", "0").param("size", "1").param("q", "ignored"))
-                .andExpect(status().isOk()).andExpect(jsonPath("$").isArray());
+                .andExpect(status().isOk()).andExpect(jsonPath("$.content", hasSize(1)))
+                .andExpect(jsonPath("$.size").value(1)).andExpect(jsonPath("$.totalElements").value(total))
+                .andExpect(jsonPath("$.sort").value("id")).andExpect(jsonPath("$.direction").value("asc"));
+    }
+
+    @Test
+    void collectionSortsInTheDatabase() throws Exception {
+        fixture("قرية اختبار اصطناعية " + tag(), "collection-sort", null);
+        Object[] newest = villages.findAll(org.springframework.data.domain.Sort.by("id").descending()).stream()
+                .limit(3).map(v -> v.getId().intValue()).toArray();
+        mvc.perform(get("/api/v1/villages").param("sort", "id").param("direction", "desc").param("size", "3"))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.direction").value("desc"))
+                .andExpect(jsonPath("$.content[*].id", contains(newest)));
+    }
+
+    @ParameterizedTest
+    @CsvSource({"page,-1", "page,no", "size,0", "size,101", "sort,passwordHash", "direction,DESC"})
+    void invalidCollectionPaginationIs400(String field, String value) throws Exception {
+        assertProblem(get("/api/v1/villages").param(field, value), 400);
     }
 
     @ParameterizedTest
