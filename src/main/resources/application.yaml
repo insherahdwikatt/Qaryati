@@ -1,10 +1,12 @@
+# Shared settings for every profile. Environment-specific values live in
+# application-{dev,test,prod}.yaml and are supplied through environment variables.
+# Secrets (database password, provisioning password) are never given defaults here.
 spring:
   application:
     name: qaryati
-  datasource:
-    url: ${QARYATI_DB_URL:jdbc:postgresql://localhost:5432/qaryati}
-    username: ${QARYATI_DB_USERNAME:qaryati}
-    password: ${QARYATI_DB_PASSWORD:}
+  profiles:
+    # Local runs without SPRING_PROFILES_ACTIVE behave as before (development).
+    default: dev
   jpa:
     hibernate:
       ddl-auto: validate
@@ -15,13 +17,20 @@ management:
   endpoints:
     web:
       exposure:
-        include: health,info
+        include: ${QARYATI_ACTUATOR_EXPOSURE:health,info}
+  endpoint:
+    health:
+      show-details: ${QARYATI_HEALTH_DETAILS:never}
 
 server:
+  port: ${QARYATI_PORT:8080}
+  error:
+    include-stacktrace: never
+    include-message: never
   servlet:
     session:
-      timeout: 30m
+      timeout: ${QARYATI_SESSION_TIMEOUT:30m}
       cookie:
         http-only: true
-        same-site: lax
+        same-site: ${QARYATI_SESSION_COOKIE_SAME_SITE:lax}
         secure: ${QARYATI_SESSION_COOKIE_SECURE:false}

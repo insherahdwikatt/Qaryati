@@ -5,6 +5,7 @@ services:
     ports:
       - "8080:8080"
     environment:
+      SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE:-dev}
       SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/qaryati
       SPRING_DATASOURCE_USERNAME: qaryati
       QARYATI_DB_PASSWORD: ${QARYATI_DB_PASSWORD:?Set QARYATI_DB_PASSWORD}
