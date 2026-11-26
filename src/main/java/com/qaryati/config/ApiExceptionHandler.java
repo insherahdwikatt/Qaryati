@@ -5,6 +5,7 @@ import java.util.ArrayList;
 import java.util.List;
 import com.qaryati.shared.ResourceNotFoundException;
 import com.qaryati.shared.DataConflictException;
+import com.qaryati.shared.ServiceUnavailableException;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -35,6 +36,7 @@ public class ApiExceptionHandler extends ResponseEntityExceptionHandler {
             HttpHeaders headers, HttpStatusCode status, WebRequest request) {
         ProblemDetail problem = problem(status, request);
         if (ex instanceof DataConflictException conflict) problem.setDetail(conflict.getMessage());
+        if (ex instanceof ServiceUnavailableException unavailable) problem.setDetail(unavailable.getMessage());
         if (ex instanceof MethodArgumentNotValidException validation) {
             List<ValidationError> errors = new ArrayList<>();
             validation.getBindingResult().getFieldErrors().forEach(error ->
@@ -58,7 +60,10 @@ public class ApiExceptionHandler extends ResponseEntityExceptionHandler {
             problem.setProperty("errors", errors);
             problem.setDetail("Request validation failed.");
         }
-        if (status.is5xxServerError()) {
+        if (ex instanceof ServiceUnavailableException) {
+            // Expected dependency outage, already logged by the integration without provider details.
+            log.warn("External dependency unavailable: {}", ex.getMessage());
+        } else if (status.is5xxServerError()) {
             log.error("Unhandled server failure", ex);
         }
         // Keep Spring's protocol headers (Allow, Accept, etc.) and committed-response handling.
@@ -93,6 +98,13 @@ public class ApiExceptionHandler extends ResponseEntityExceptionHandler {
     @ExceptionHandler(ResourceNotFoundException.class)
     public ResponseEntity<Object> handleMissingResource(ResourceNotFoundException ex, WebRequest request) {
         return handleExceptionInternal(ex, null, new HttpHeaders(), HttpStatus.NOT_FOUND, request);
+    }
+
+    @ExceptionHandler(ServiceUnavailableException.class)
+    public ResponseEntity<Object> handleUnavailable(ServiceUnavailableException ex, WebRequest request) {
+        HttpHeaders headers = new HttpHeaders();
+        headers.set(HttpHeaders.RETRY_AFTER, "30");
+        return handleExceptionInternal(ex, null, headers, HttpStatus.SERVICE_UNAVAILABLE, request);
     }
 
     @ExceptionHandler(DataConflictException.class)

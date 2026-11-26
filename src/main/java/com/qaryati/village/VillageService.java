@@ -117,6 +117,32 @@ public class VillageService {
         return response;
     }
 
+    /**
+     * Port for the geography module: sets only the coordinates, recording where they came from
+     * (e.g. "nominatim:12345") in the same-transaction audit record. Unchanged coordinates are a
+     * no-op without an audit entry.
+     */
+    @CacheEvict(cacheNames = CacheConfig.VILLAGE_DETAILS, key = "#id")
+    @Transactional
+    @PreAuthorize("hasRole('ADMINISTRATOR')")
+    public VillageResponse applyCoordinates(Long id, java.math.BigDecimal latitude, java.math.BigDecimal longitude,
+            String coordinateSource) {
+        Village village = villageRepository.findLockedById(id)
+                .orElseThrow(ResourceNotFoundException::new);
+        var before = VillageResponse.from(village).auditValues();
+        village.setLatitude(latitude);
+        village.setLongitude(longitude);
+        var after = new java.util.LinkedHashMap<>(VillageResponse.from(village).auditValues());
+        if (before.equals(after)) {
+            return VillageResponse.from(village);
+        }
+        after.put("coordinateSource", coordinateSource);
+        village.markUpdated();
+        VillageResponse response = persist(village);
+        audit.record(AuditLog.Target.VILLAGE, id, AuditLog.Action.UPDATE, before, after);
+        return response;
+    }
+
     @CacheEvict(cacheNames = CacheConfig.VILLAGE_DETAILS, key = "#id")
     @Transactional
     @PreAuthorize("hasRole('ADMINISTRATOR')")
