@@ -75,7 +75,8 @@ All application API paths below use the `/api/v1` prefix.
 Village reading is public. Village creation, replacement, and deletion
 require an administrator. Deletion is blocked when dependent records exist.
 
-The village collection returns a JSON array. An empty database returns `[]`.
+The village collection is paginated and sortable (`page`, `size`, `sort`, `direction`)
+and returns the same page envelope as `/search`. An empty database returns an empty `content` array.
 
 ### Alternative Names
 
@@ -255,7 +256,7 @@ Open:
 
 http://localhost:8080/api/v1/villages
 
-An empty array (`[]`) means the village collection is empty.
+A page with an empty `content` array means the village collection is empty.
 
 ### Services
 
