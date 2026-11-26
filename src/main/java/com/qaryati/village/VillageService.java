@@ -13,7 +13,6 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.util.List;
 import java.util.Locale;
 import java.util.Set;
 
@@ -46,12 +45,10 @@ public class VillageService {
         this.audit = audit;
     }
 
+    /** Paginated, sorted collection without filters; delegates to the same database paging as search. */
     @Transactional(readOnly = true)
-    public List<VillageResponse> getAllVillages() {
-        return villageRepository.findAll()
-                .stream()
-                .map(VillageResponse::from)
-                .toList();
+    public VillagePageResponse list(VillageListRequest request) {
+        return search(request.unfiltered());
     }
 
     @Transactional(readOnly = true)

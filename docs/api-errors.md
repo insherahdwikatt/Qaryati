@@ -135,8 +135,9 @@ Verification on 2026-10-17 with Java 21.0.6:
    environment variable `baseUrl` to `http://localhost:8080`.
 2. Send `GET {{baseUrl}}/api/v1/governorates`, with no authentication and
    `Accept: application/json`. Expect 200 and an array (`[]` if the database is empty).
-3. Send the same GET for `/api/v1/villages`. Expect 200 and an array. Stored data
-   can make either response nonempty; do not delete records to reproduce `[]`.
+3. Send the same GET for `/api/v1/villages`. Expect 200 and a page object (since
+   2026-11-26 the collection is paginated; see [Village API](villages.md)). Stored data
+   can make either response nonempty; do not delete records to reproduce an empty result.
 4. Send `GET /api/v1/villages` with `Accept: application/xml`. Expect 406 with
    ProblemDetail, status 406 and instance `/api/v1/villages` (the framework can
    fall back to a problem media type for errors).
