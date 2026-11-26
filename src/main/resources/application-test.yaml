@@ -1,6 +1,11 @@
 # Automated tests (activated by src/test/resources/application.properties).
 # The datasource comes from Testcontainers @ServiceConnection, never from a
 # developer database, so no connection settings are defined here.
+spring:
+  cache:
+    # Tests read data changed directly through JDBC; CachingTest re-enables Caffeine.
+    type: none
+
 logging:
   level:
     com.qaryati: INFO

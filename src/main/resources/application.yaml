@@ -12,6 +12,12 @@ spring:
       ddl-auto: validate
   flyway:
     locations: classpath:db/migration
+  cache:
+    # Caffeine-backed Spring Cache for public reads (see CacheConfig). QARYATI_CACHE_TYPE=none disables it.
+    type: ${QARYATI_CACHE_TYPE:caffeine}
+    cache-names: governorates,villageDetails
+    caffeine:
+      spec: ${QARYATI_CACHE_SPEC:maximumSize=5000,expireAfterWrite=10m}
 
 management:
   endpoints:
