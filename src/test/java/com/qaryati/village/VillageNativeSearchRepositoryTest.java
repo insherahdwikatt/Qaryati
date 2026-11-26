@@ -71,6 +71,42 @@ class VillageNativeSearchRepositoryTest {
     }
 
     @Test
+    void prefixAlternativeBeatsSubstringPrimaryWithinOneVillage() {
+        String t = token();
+        long id = village("x " + t, null);
+        alias(id, t + " old");
+        List<VillageNameMatch> result = suggest(t, 10);
+        assertEquals(1, result.size());
+        assertEquals(t + " old", result.get(0).getMatchedName());
+        assertTrue(result.get(0).getAlternative());
+    }
+
+    @Test
+    void trigramIndexesExistAndServeSubstringMatches() {
+        List<String> indexes = jdbc.queryForList(
+                "SELECT indexname FROM pg_indexes WHERE indexname LIKE '%\\_trgm' ORDER BY indexname", String.class);
+        assertEquals(List.of("idx_village_names_name_trgm", "idx_villages_name_ar_trgm", "idx_villages_name_en_trgm"),
+                indexes);
+        // Small test tables favour sequential scans, so disable them to prove the indexes are usable.
+        String plan = jdbc.execute((java.sql.Connection c) -> {
+            boolean auto = c.getAutoCommit();
+            c.setAutoCommit(false);
+            try (var st = c.createStatement()) {
+                st.execute("SET LOCAL enable_seqscan = off");
+                var plain = new StringBuilder();
+                try (var rs = st.executeQuery("EXPLAIN SELECT id FROM villages WHERE name_en ILIKE '%abcdef%'")) {
+                    while (rs.next()) plain.append(rs.getString(1)).append('\n');
+                }
+                return plain.toString();
+            } finally {
+                c.rollback();
+                c.setAutoCommit(auto);
+            }
+        });
+        assertTrue(plan.contains("idx_villages_name_en_trgm"), plan);
+    }
+
+    @Test
     void wildcardsAreLiteral() {
         String t = token();
         long literal = village("100%_" + t, null);
