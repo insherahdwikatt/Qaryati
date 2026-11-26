@@ -19,6 +19,17 @@ spring:
     caffeine:
       spec: ${QARYATI_CACHE_SPEC:maximumSize=5000,expireAfterWrite=10m}
 
+springdoc:
+  api-docs:
+    enabled: ${QARYATI_API_DOCS_ENABLED:true}
+  swagger-ui:
+    enabled: ${QARYATI_API_DOCS_ENABLED:true}
+    path: /swagger-ui.html
+    tags-sorter: alpha
+    operations-sorter: alpha
+    # Send the session cookie on same-origin "Try it out" requests.
+    with-credentials: true
+
 management:
   endpoints:
     web:

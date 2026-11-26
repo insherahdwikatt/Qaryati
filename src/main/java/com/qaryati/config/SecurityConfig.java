@@ -213,6 +213,10 @@ public class SecurityConfig {
                                                 HttpMethod.POST,
                                                 "/api/v1/villages/{villageId}/facilities/{id}/review")
                                 .hasRole("ADMINISTRATOR")
+                                // OpenAPI description and Swagger UI (disabled in prod unless configured).
+                                .requestMatchers(HttpMethod.GET, "/v3/api-docs", "/v3/api-docs/**",
+                                                "/swagger-ui.html", "/swagger-ui/**")
+                                .permitAll()
                                 // External geocoding: administrator-only, it consumes a rate-limited provider.
                                 .requestMatchers(HttpMethod.GET, "/api/v1/villages/{villageId}/geocode")
                                 .hasRole("ADMINISTRATOR")
