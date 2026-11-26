@@ -1,0 +1,38 @@
+# Production-like deployments. Every connection value is required: the
+# application fails to start instead of silently using a development default.
+spring:
+  datasource:
+    url: ${QARYATI_DB_URL}
+    username: ${QARYATI_DB_USERNAME}
+    password: ${QARYATI_DB_PASSWORD}
+
+server:
+  # Behind a TLS-terminating proxy, honour X-Forwarded-* for scheme/host.
+  forward-headers-strategy: ${QARYATI_FORWARD_HEADERS_STRATEGY:native}
+  servlet:
+    session:
+      cookie:
+        secure: ${QARYATI_SESSION_COOKIE_SECURE:true}
+
+springdoc:
+  # Interactive API documentation is off in production unless explicitly enabled.
+  api-docs:
+    enabled: ${QARYATI_API_DOCS_ENABLED:false}
+  swagger-ui:
+    enabled: ${QARYATI_API_DOCS_ENABLED:false}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: ${QARYATI_ACTUATOR_EXPOSURE:health}
+
+logging:
+  structured:
+    format:
+      # JSON (Elastic Common Schema) for log shippers; MDC requestId is included.
+      # Set QARYATI_LOG_FORMAT=logstash or gelf to switch formats.
+      console: ${QARYATI_LOG_FORMAT:ecs}
+  level:
+    root: ${QARYATI_ROOT_LOG_LEVEL:INFO}
+    com.qaryati: ${QARYATI_LOG_LEVEL:INFO}

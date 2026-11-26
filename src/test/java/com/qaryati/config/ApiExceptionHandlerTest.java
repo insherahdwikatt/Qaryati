@@ -4,6 +4,7 @@ import com.qaryati.governorate.Governorate;
 import com.qaryati.governorate.GovernorateController;
 import com.qaryati.governorate.GovernorateService;
 import com.qaryati.village.VillageController;
+import com.qaryati.village.VillagePageResponse;
 import com.qaryati.village.VillageResponse;
 import com.qaryati.village.VillageService;
 import jakarta.validation.Valid;
@@ -24,6 +25,7 @@ import org.springframework.web.bind.annotation.*;
 
 import static org.hamcrest.Matchers.*;
 import static org.mockito.Mockito.when;
+import static org.mockito.ArgumentMatchers.any;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
@@ -39,25 +41,32 @@ class ApiExceptionHandlerTest {
     @MockitoBean VillageService villages;
     @MockitoBean org.springframework.security.core.userdetails.UserDetailsService users;
 
-    @ParameterizedTest
-    @ValueSource(strings = {"governorates", "villages"})
-    void emptyCollectionsStaySuccessful(String resource) throws Exception {
+    @Test
+    void emptyCollectionsStaySuccessful() throws Exception {
         when(governorates.getAllGovernorates()).thenReturn(List.of());
-        when(villages.getAllVillages()).thenReturn(List.of());
-        mvc.perform(get("/api/v1/" + resource)).andExpect(status().isOk())
+        when(villages.list(any())).thenReturn(page(List.of()));
+        mvc.perform(get("/api/v1/governorates")).andExpect(status().isOk())
                 .andExpect(content().json("[]"));
+        mvc.perform(get("/api/v1/villages")).andExpect(status().isOk())
+                .andExpect(jsonPath("$.content").isEmpty())
+                .andExpect(jsonPath("$.totalElements").value(0));
+    }
+
+    private static VillagePageResponse page(List<VillageResponse> content) {
+        return new VillagePageResponse(content, 0, 20, content.size(), content.isEmpty() ? 0 : 1,
+                true, true, "id", "asc");
     }
 
     @Test
     void populatedCollectionsKeepTheirContracts() throws Exception {
         when(governorates.getAllGovernorates()).thenReturn(List.of(new Governorate("Arabic", "English")));
-        when(villages.getAllVillages()).thenReturn(List.of(new VillageResponse(
-                1L, 2L, "Arabic", "English", null, null, null, null, null, null, null)));
+        when(villages.list(any())).thenReturn(page(List.of(new VillageResponse(
+                1L, 2L, "Arabic", "English", null, null, null, null, null, null, null))));
         mvc.perform(get("/api/v1/governorates")).andExpect(status().isOk())
                 .andExpect(jsonPath("$[0].nameAr").value("Arabic"));
         mvc.perform(get("/api/v1/villages")).andExpect(status().isOk())
-                .andExpect(jsonPath("$[0].id").value(1))
-                .andExpect(jsonPath("$[0].governorateId").value(2));
+                .andExpect(jsonPath("$.content[0].id").value(1))
+                .andExpect(jsonPath("$.content[0].governorateId").value(2));
     }
 
     @Test
@@ -111,6 +120,7 @@ class ApiExceptionHandlerTest {
 
     @Test
     void unacceptableResponseTypeIsProblemDetail() throws Exception {
+        when(villages.list(any())).thenReturn(page(List.of()));
         mvc.perform(get("/api/v1/villages").accept(MediaType.APPLICATION_XML))
                 .andExpect(status().isNotAcceptable())
                 .andExpect(content().contentTypeCompatibleWith("application/problem+json"))
@@ -132,13 +142,13 @@ class ApiExceptionHandlerTest {
 
     @Test
     void unexpectedFailureIsSanitized() throws Exception {
-        when(villages.getAllVillages()).thenThrow(new IllegalStateException("SQL password=secret-value"));
+        when(villages.list(any())).thenThrow(new IllegalStateException("SQL password=secret-value"));
         assertServerError();
     }
 
     @Test
     void unclassifiedDatabaseFailureIsNotAConflict() throws Exception {
-        when(villages.getAllVillages()).thenThrow(new DataIntegrityViolationException("SQL password=secret-value"));
+        when(villages.list(any())).thenThrow(new DataIntegrityViolationException("SQL password=secret-value"));
         assertServerError();
     }
 

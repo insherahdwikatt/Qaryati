@@ -5,6 +5,9 @@ import com.qaryati.audit.AuditService;
 import com.qaryati.governorate.GovernorateService;
 import com.qaryati.shared.ConstraintFailures;
 import com.qaryati.shared.ResourceNotFoundException;
+import com.qaryati.config.CacheConfig;
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
@@ -13,7 +16,6 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.util.List;
 import java.util.Locale;
 import java.util.Set;
 
@@ -46,14 +48,14 @@ public class VillageService {
         this.audit = audit;
     }
 
+    /** Paginated, sorted collection without filters; delegates to the same database paging as search. */
     @Transactional(readOnly = true)
-    public List<VillageResponse> getAllVillages() {
-        return villageRepository.findAll()
-                .stream()
-                .map(VillageResponse::from)
-                .toList();
+    public VillagePageResponse list(VillageListRequest request) {
+        return search(request.unfiltered());
     }
 
+    // Cached public read; a missing village throws and is therefore never cached.
+    @Cacheable(cacheNames = CacheConfig.VILLAGE_DETAILS, key = "#id")
     @Transactional(readOnly = true)
     public VillageResponse getVillage(Long id) {
         return VillageResponse.from(requireVillage(id));
@@ -84,6 +86,7 @@ public class VillageService {
         return response;
     }
 
+    @CacheEvict(cacheNames = CacheConfig.VILLAGE_DETAILS, key = "#id")
     @Transactional
     @PreAuthorize("hasRole('ADMINISTRATOR')")
     public VillageResponse replace(Long id, VillageRequest request) {
@@ -114,6 +117,33 @@ public class VillageService {
         return response;
     }
 
+    /**
+     * Port for the geography module: sets only the coordinates, recording where they came from
+     * (e.g. "nominatim:12345") in the same-transaction audit record. Unchanged coordinates are a
+     * no-op without an audit entry.
+     */
+    @CacheEvict(cacheNames = CacheConfig.VILLAGE_DETAILS, key = "#id")
+    @Transactional
+    @PreAuthorize("hasRole('ADMINISTRATOR')")
+    public VillageResponse applyCoordinates(Long id, java.math.BigDecimal latitude, java.math.BigDecimal longitude,
+            String coordinateSource) {
+        Village village = villageRepository.findLockedById(id)
+                .orElseThrow(ResourceNotFoundException::new);
+        var before = VillageResponse.from(village).auditValues();
+        village.setLatitude(latitude);
+        village.setLongitude(longitude);
+        var after = new java.util.LinkedHashMap<>(VillageResponse.from(village).auditValues());
+        if (before.equals(after)) {
+            return VillageResponse.from(village);
+        }
+        after.put("coordinateSource", coordinateSource);
+        village.markUpdated();
+        VillageResponse response = persist(village);
+        audit.record(AuditLog.Target.VILLAGE, id, AuditLog.Action.UPDATE, before, after);
+        return response;
+    }
+
+    @CacheEvict(cacheNames = CacheConfig.VILLAGE_DETAILS, key = "#id")
     @Transactional
     @PreAuthorize("hasRole('ADMINISTRATOR')")
     public void delete(Long id) {
@@ -217,6 +247,19 @@ public class VillageService {
                 request.sort(),
                 request.direction()
         );
+    }
+
+    /** Autocomplete over primary and alternative names using the native ILIKE query. */
+    @Transactional(readOnly = true)
+    public java.util.List<VillageSuggestionResponse> suggest(VillageSuggestRequest request) {
+        String text = likeEscape(request.q().strip());
+        return villageRepository.suggestByAnyName("%" + text + "%", text + "%", request.limit())
+                .stream().map(VillageSuggestionResponse::from).toList();
+    }
+
+    /** User text is matched literally: LIKE wildcards and the escape character are escaped. */
+    static String likeEscape(String text) {
+        return text.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_");
     }
 
     private Village requireVillage(Long id) {

@@ -20,3 +20,6 @@ Thumbs.db
 
 # Local database backups
 qaryati_backup.sql
+
+# k6 result exports
+perf/results/

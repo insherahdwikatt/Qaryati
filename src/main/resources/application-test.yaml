@@ -1,0 +1,26 @@
+# Automated tests (activated by src/test/resources/application.properties).
+# The datasource comes from Testcontainers @ServiceConnection, never from a
+# developer database, so no connection settings are defined here.
+spring:
+  cache:
+    # Tests read data changed directly through JDBC; CachingTest re-enables Caffeine.
+    type: none
+
+logging:
+  level:
+    com.qaryati: INFO
+    org.testcontainers: WARN
+    com.github.dockerjava: WARN
+
+QARYATI_PROVISION_ENABLED: false
+
+qaryati:
+  rate-limit:
+    # Suites log in many times from one address; HttpProtectionTest re-enables it.
+    enabled: false
+  geocoding:
+    # Tests mock the provider; never let a test reach the public Nominatim service.
+    base-url: http://127.0.0.1:9
+    connect-timeout: 200ms
+    read-timeout: 200ms
+    max-attempts: 1

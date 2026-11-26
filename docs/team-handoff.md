@@ -15,7 +15,7 @@ cannot be verified. Passing tests do not prove complete requirement compliance.
 | Module | Implemented now | Detailed reference / evidence |
 | --- | --- | --- |
 | Users/security | Persisted accounts/roles, BCrypt12, server sessions, CSRF, safe profile, opt-in new-account provisioning; route allowlist and method security | [Authentication](authentication.md), [authorization matrix](authorization.md), [SecurityConfig](../src/main/java/com/qaryati/config/SecurityConfig.java), [user package](../src/main/java/com/qaryati/user) |
-| Governorates/villages | Public governorate array; public village array/detail/paginated search; administrator create/replace/delete; dependency-safe deletion | [Village API](villages.md), [VillageController](../src/main/java/com/qaryati/village/VillageController.java), [VillageService](../src/main/java/com/qaryati/village/VillageService.java) |
+| Governorates/villages | Public governorate array; public paginated village collection/detail/search; administrator create/replace/delete; dependency-safe deletion | [Village API](villages.md), [VillageController](../src/main/java/com/qaryati/village/VillageController.java), [VillageService](../src/main/java/com/qaryati/village/VillageService.java) |
 | Sources/provenance | Administrator source CRUD/search; village-source links/citations; minimal C/V/A source-selection lookup | [Source guide](sources-provenance-audit.md), [SourceController](../src/main/java/com/qaryati/source/SourceController.java), [VillageSourceController](../src/main/java/com/qaryati/village/VillageSourceController.java), [SourceReferenceService](../src/main/java/com/qaryati/source/SourceReferenceService.java) |
 | Population | Per-record source, dated claims, ownership, review, correction revisions, approved public history and potential competing evidence | [Population guide](population.md), [PopulationController](../src/main/java/com/qaryati/population/PopulationController.java), [PopulationService](../src/main/java/com/qaryati/population/PopulationService.java), [ADR-005](adr/ADR-005-population-review-and-competing-evidence.md) |
 | Audit/errors | Atomic successful-change events; restricted paginated audit reads; safe ProblemDetail | [Audit guide](sources-provenance-audit.md), [AuditService](../src/main/java/com/qaryati/audit/AuditService.java), [error guide](api-errors.md), [ApiExceptionHandler](../src/main/java/com/qaryati/config/ApiExceptionHandler.java) |
@@ -58,7 +58,7 @@ for the same cookie session**, including login and logout.
 | GET /auth/me | Authenticated, any roles | No body | 200 {username,roles} | 401 |
 | POST /auth/logout | Public processing, current session + CSRF | No business body | 204; session invalidated, cookie expired | 403 CSRF |
 | GET /governorates | Public | No declared filters | 200 governorate array | 500 on infrastructure failure |
-| GET /villages | Public | No declared filters | 200 VillageResponse array, including [] | 500 on infrastructure failure |
+| GET /villages | Public | page, size, sort, direction (no filters) | 200 village page, empty content when none | 400 invalid paging; 500 on infrastructure failure |
 | GET /villages/search | Public | q, governorateId, paging/sort query | 200 village page | 400 invalid query |
 | GET /villages/{id} | Public | Positive id | 200 VillageResponse | 400 invalid id; 404 missing |
 | POST /villages | A | JSON VillageRequest | 201 VillageResponse + Location | 400 invalid fields; 401/403; 404 governorate |
@@ -130,7 +130,7 @@ credential policy is configured. This review does not change those settings.
 
 ## D. Frontend integration notes
 
-- GET /villages is the legacy array; /villages/search is a page. Sources and population
+- GET /villages and /villages/search both return pages (only /search filters). Sources and population
   lists are pages; village-source links are an array; conflicts wrap their page under
   alternatives. Do not assume one list envelope for all endpoints.
 - Village/source PUT and population PUT claim replace all mutable fields: omitted
@@ -245,8 +245,8 @@ include complete bodies; the essentials below do not require real village eviden
 1. As admin POST /villages with `{"nameAr":"قرية اختبار اصطناعية P8","nameEn":"Synthetic P8 village"}`
    ->201/Location; save villageId. POST /sources twice with
    `{"title":"Synthetic P8 A","sourceType":"report"}` and the same body with title
-   Synthetic P8 B ->201; save sourceA/sourceB. GET village array and search page to
-   confirm their differing envelopes.
+   Synthetic P8 B ->201; save sourceA/sourceB. GET village collection and search pages to
+   confirm their shared envelope.
 2. Admin PUT /villages/{villageId}/sources/{sourceA} with `{"citationDetails":"Synthetic page 4"}`
    ->201, repeat ->200; GET links ->array. This is village-level provenance only.
 3. Contributor GET /source-references?q=Synthetic ->minimal page; full /sources/{sourceA}

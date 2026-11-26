@@ -8,7 +8,7 @@ The platform manages village identity, geography, population, history,
 heritage, economic activities, public facilities, and their sources.
 
 The project also includes authentication, authorization, review workflows,
-and audit records. External geographic API integration remains planned.
+audit records, and an external geocoding integration (OpenStreetMap Nominatim).
 
 ## Team
 
@@ -28,7 +28,9 @@ and audit records. External geographic API integration remains planned.
 - Spring Security
 - Docker and Docker Compose
 - JUnit and Testcontainers
-- REST API
+- REST API with springdoc-openapi (Swagger UI)
+- Spring Cache with Caffeine
+- k6 for load testing
 
 ## Project Status
 
@@ -48,6 +50,18 @@ Implemented backend functionality includes:
 - Audit records for supported changes and review decisions.
 - Flyway database migrations through V7.
 - Docker Compose setup for Spring Boot and PostgreSQL.
+- Paginated and sortable village collection.
+- Native SQL queries: name suggestions across primary and alternative names,
+  and a governorate population summary.
+- `dev`, `test` and `prod` profiles with environment-based configuration.
+- Request correlation IDs (`X-Request-Id`), structured logging, and logs that
+  exclude passwords, tokens, cookies and query strings.
+- Configurable CORS and rate limiting for login and write requests (429 ProblemDetail).
+- Caffeine caching for governorates and village details.
+- External geocoding (OpenStreetMap Nominatim) with timeouts, limited retry,
+  rate limiting, caching and audited administrator apply (ADR-006).
+- OpenAPI description and Swagger UI documenting the session/CSRF flow and errors.
+- Development-only synthetic seed data and k6 load-test scripts.
 
 Verification on 2026-10-25:
 
@@ -57,8 +71,11 @@ Verification on 2026-10-25:
 - Existing local database migrated successfully from V3 through V7.
 - The public village collection responded successfully.
 
-External geographic API integration, performance measurements, and further
-documentation work remain outstanding. Test counts do not represent a
+Verification on 2026-11-26: 363 automated tests passed with zero failures,
+errors, or skips (`.\mvnw.cmd test`, Java 21, Docker Desktop).
+
+Performance measurements remain outstanding: [docs/performance.md](docs/performance.md)
+is a template until the k6 scenarios are run. Test counts do not represent a
 project completion percentage.
 
 ## API Overview
@@ -70,12 +87,27 @@ All application API paths below use the `/api/v1` prefix.
 - Governorates: `/api/v1/governorates`
 - Village collection: `/api/v1/villages`
 - Village search: `/api/v1/villages/search`
+- Village name suggestions: `/api/v1/villages/suggest?q=...` (primary and alternative names)
 - Village details: `/api/v1/villages/{id}`
+- Governorate population summary: `/api/v1/population-summaries/governorates`
+- Geocoding suggestions (administrator): `GET /api/v1/villages/{id}/geocode`
+- Apply a suggestion (administrator): `POST /api/v1/villages/{id}/geocode/apply`
 
 Village reading is public. Village creation, replacement, and deletion
 require an administrator. Deletion is blocked when dependent records exist.
 
-The village collection returns a JSON array. An empty database returns `[]`.
+The village collection is paginated and sortable (`page`, `size`, `sort`, `direction`)
+and returns the same page envelope as `/search`. An empty database returns an empty `content` array.
+
+Geocoding returns OpenStreetMap suggestions only; nothing changes until an
+administrator applies one by `placeId`. The provider's coordinates are then stored
+with an audit record naming the provider and place. If the provider is unavailable
+the endpoint returns 503 and the rest of the API is unaffected. See
+[ADR-006](docs/adr/ADR-006-external-geocoding.md).
+
+Interactive documentation: http://localhost:8080/swagger-ui.html (OpenAPI JSON at
+`/v3/api-docs`). It explains the CSRF → login → session-cookie flow and the
+error format. It is disabled in the `prod` profile unless `QARYATI_API_DOCS_ENABLED=true`.
 
 ### Alternative Names
 
@@ -255,7 +287,7 @@ Open:
 
 http://localhost:8080/api/v1/villages
 
-An empty array (`[]`) means the village collection is empty.
+A page with an empty `content` array means the village collection is empty.
 
 ### Services
 
@@ -290,6 +322,40 @@ docker compose up -d --build
 - Preserve database volumes when stopping or rebuilding the project.
 - Never commit `.env` files containing secrets or database passwords.
 - Do not delete database volumes to clean up tests or demonstrations.
+
+## Configuration and Profiles
+
+| Profile | Used for | Notes |
+| --- | --- | --- |
+| `dev` (default) | Local development and Compose | Database defaults to `localhost:5433` (Compose host port); CORS allows `localhost:3000` and `localhost:5173`; DEBUG logs for `com.qaryati` |
+| `test` | Automated tests (activated by `src/test/resources`) | Testcontainers database only; caching and rate limiting off (re-enabled in their own tests); geocoding never reaches the internet |
+| `prod` | Deployments | Database URL, username and password are required; secure cookies; JSON (ECS) logs; Swagger UI off |
+
+Select a profile with `SPRING_PROFILES_ACTIVE` (Compose passes it, default `dev`).
+All environment-specific settings are environment variables; none hold secrets in Git.
+
+| Variable | Default | Purpose |
+| --- | --- | --- |
+| `QARYATI_DB_URL`, `QARYATI_DB_USERNAME`, `QARYATI_DB_PASSWORD` | dev: `jdbc:postgresql://localhost:5433/qaryati`, `qaryati`, none | Database connection (required in `prod`) |
+| `QARYATI_SESSION_TIMEOUT`, `QARYATI_SESSION_COOKIE_SECURE` | `30m`, `false` (`true` in prod) | Session lifetime and Secure cookie flag |
+| `QARYATI_CORS_ALLOWED_ORIGINS` | none (dev: localhost:3000, 5173) | Comma-separated exact origins for credentialed browser calls |
+| `QARYATI_RATE_LIMIT_ENABLED` | `true` | Turn rate limiting on/off |
+| `QARYATI_RATE_LIMIT_LOGIN_CAPACITY` / `_PERIOD` | `10` / `1m` | Login attempts per client IP |
+| `QARYATI_RATE_LIMIT_WRITE_CAPACITY` / `_PERIOD` | `60` / `1m` | POST/PUT/DELETE per user (or IP when anonymous) |
+| `QARYATI_CACHE_TYPE`, `QARYATI_CACHE_SPEC` | `caffeine`, `maximumSize=5000,expireAfterWrite=10m` | Spring Cache provider and Caffeine spec |
+| `QARYATI_GEOCODING_ENABLED`, `QARYATI_GEOCODING_USER_AGENT`, `QARYATI_GEOCODING_CONTACT_EMAIL` | `true`, `Qaryati-geocoder/0.1`, none | Nominatim access; add operator contact details per its usage policy |
+| `QARYATI_GEOCODING_CONNECT_TIMEOUT`, `_READ_TIMEOUT`, `_MAX_ATTEMPTS` | `2s`, `5s`, `3` | Geocoding resilience settings (see ADR-006) |
+| `QARYATI_API_DOCS_ENABLED` | `true` (`false` in prod) | Swagger UI and `/v3/api-docs` |
+| `QARYATI_LOG_LEVEL`, `QARYATI_LOG_FORMAT` | dev `DEBUG` / prod `INFO`; prod `ecs` | Application log level; structured format in prod |
+| `QARYATI_SEED_ENABLED`, `QARYATI_SEED_VILLAGE_COUNT` | `false`, `2000` | Synthetic load-test data, `dev` profile only |
+
+Every response carries an `X-Request-Id` header (a well-formed client value is kept,
+otherwise one is generated). The same ID appears in every log line for that request
+and in error responses as `requestId`. Logs never include passwords, CSRF tokens,
+cookies, request bodies or query strings.
+
+Rate-limited requests return `429 Too Many Requests` as a ProblemDetail with a
+`Retry-After` header. Limits are held in memory per application instance.
 
 ## Authentication and Authorization
 
@@ -386,6 +452,9 @@ Replace `YOUR_BRANCH` with your actual branch name.
 - [Village API](docs/villages.md)
 - [Sources, provenance and auditing](docs/sources-provenance-audit.md)
 - [Population API](docs/population.md)
+- [Architecture](docs/architecture.md) and [database design and ERD](docs/database.md)
+- [Performance testing report (template)](docs/performance.md) and [k6 scripts](perf/README.md)
+- [ADR-006: External geocoding](docs/adr/ADR-006-external-geocoding.md)
 - [Team handoff](docs/team-handoff.md)
 
 Some linked guides describe earlier milestones and may not yet cover the
@@ -394,8 +463,10 @@ request/response classes, migrations, and tests.
 
 ## Remaining Work
 
-- External geographic API integration.
-- Performance testing, measurements, and documented findings.
+- Running the k6 scenarios and recording measurements, bottlenecks, and a
+  before/after improvement in [docs/performance.md](docs/performance.md).
+- Team confirmation of provisional choices: geocoding provider and limits,
+  rate-limit values, CORS origins, and administrator-only geocoding.
 - Expanded API examples and documentation for the newer modules.
 - Updated diagrams, team handoff, and requirement-by-requirement verification.
 - Further operational and security work identified during final review.

@@ -2,7 +2,7 @@
 # Qaryati — Database Design
 
 **Project:** Qaryati — Palestinian Villages Knowledge Platform  
-**Status:** Initial design draft for team review  
+**Status:** Initial design draft for team review; section 5 shows the implemented schema (V1–V7) and section 9 the implemented native queries (updated 2026-11-26)  
 **Database:** PostgreSQL  
 **Persistence:** Spring Data JPA / Hibernate, with selected native SQL queries  
 **Migration tool:** Flyway  
@@ -293,32 +293,195 @@ Stores important changes to protected information.
 
 **Design note:** `entity_type` and `entity_id` form a generic audit reference rather than a conventional foreign key. The team must define how much before/after information is retained and ensure sensitive values are not logged.
 
-## 5. Proposed ERD
+## 5. Implemented ERD (Flyway V1–V7)
 
-The following diagram shows the main relationships. It is a conceptual draft, not the final SQL schema.
+The diagram reflects the schema after migrations V1–V7 as implemented, replacing the
+earlier conceptual draft. Workflow columns are abbreviated as *review* = `version`,
+`workflow_managed`, `verification_status`, `reviewed_by`, `reviewed_at`,
+`decision_reason`. All foreign keys are non-cascading; deleting a referenced village,
+source or user is rejected while dependants exist.
+
+| Version | Change |
+| --- | --- |
+| V1 | Core tables, users/roles, audit_logs and initial indexes |
+| V2 | `village_sources` association (village-level provenance) |
+| V3 | Population review: review columns, comparison context, citation, revisions (`supersedes_id`), legacy quarantine |
+| V4 | History review columns, constraints and visibility index |
+| V5 | Heritage `created_by` plus review columns |
+| V6 | Economic activity `source_id`, `created_by`, timestamps plus review columns |
+| V7 | Facility `source_id`, `created_by`, timestamps plus review columns |
 
 ```mermaid
 erDiagram
-    GOVERNORATES ||--o{ VILLAGES : contains
-    VILLAGES ||--o{ VILLAGE_NAMES : has
+    GOVERNORATES ||--o{ VILLAGES : "contains (optional)"
+    VILLAGES ||--o{ VILLAGE_NAMES : "alternative names"
+    VILLAGES ||--o{ VILLAGE_NEIGHBORS : "village_id"
+    VILLAGES ||--o{ VILLAGE_NEIGHBORS : "neighbor_village_id"
+    VILLAGES ||--o{ VILLAGE_SOURCES : cites
+    SOURCES ||--o{ VILLAGE_SOURCES : "cited by"
     VILLAGES ||--o{ POPULATION_RECORDS : has
     SOURCES ||--o{ POPULATION_RECORDS : supports
+    POPULATION_RECORDS |o--o| POPULATION_RECORDS : "supersedes (correction)"
     VILLAGES ||--o{ HISTORY_ENTRIES : has
-    SOURCES o|--o{ HISTORY_ENTRIES : supports
+    SOURCES |o--o{ HISTORY_ENTRIES : supports
     VILLAGES ||--o{ HERITAGE_ITEMS : has
-    SOURCES o|--o{ HERITAGE_ITEMS : supports
+    SOURCES |o--o{ HERITAGE_ITEMS : supports
     VILLAGES ||--o{ ECONOMIC_ACTIVITIES : has
+    SOURCES |o--o{ ECONOMIC_ACTIVITIES : supports
     VILLAGES ||--o{ FACILITIES : has
-    VILLAGES ||--o{ VILLAGE_NEIGHBORS : village
-    VILLAGES ||--o{ VILLAGE_NEIGHBORS : neighbor
-    USERS ||--o{ POPULATION_RECORDS : creates
-    USERS ||--o{ HISTORY_ENTRIES : creates
-    USERS ||--o{ AUDIT_LOGS : performs
+    SOURCES |o--o{ FACILITIES : supports
     USERS ||--o{ USER_ROLES : has
-    ROLES ||--o{ USER_ROLES : assigned
+    ROLES ||--o{ USER_ROLES : "assigned in"
+    USERS |o--o{ POPULATION_RECORDS : "created_by / reviewed_by"
+    USERS |o--o{ HISTORY_ENTRIES : "created_by / reviewed_by"
+    USERS |o--o{ HERITAGE_ITEMS : "created_by / reviewed_by"
+    USERS |o--o{ ECONOMIC_ACTIVITIES : "created_by / reviewed_by"
+    USERS |o--o{ FACILITIES : "created_by / reviewed_by"
+    USERS |o--o{ AUDIT_LOGS : "actor_user_id"
+
+    GOVERNORATES {
+        bigint id PK
+        varchar name_ar "NOT NULL, nonblank"
+        varchar name_en
+        timestamptz created_at
+    }
+    VILLAGES {
+        bigint id PK
+        bigint governorate_id FK "nullable"
+        varchar name_ar "NOT NULL, nonblank"
+        varchar name_en
+        text name_origin
+        varchar local_affiliation
+        text location_description
+        numeric latitude "-90..90"
+        numeric longitude "-180..180"
+        numeric elevation_m
+        numeric land_area_km2 "> 0"
+        timestamptz created_at
+        timestamptz updated_at
+    }
+    VILLAGE_NAMES {
+        bigint id PK
+        bigint village_id FK
+        varchar name "UNIQUE(village_id, name, name_type)"
+        varchar language_code
+        varchar name_type
+        text notes
+    }
+    VILLAGE_NEIGHBORS {
+        bigint id PK
+        bigint village_id FK
+        bigint neighbor_village_id FK "<> village_id"
+        text relationship_description
+    }
+    SOURCES {
+        bigint id PK
+        varchar title "NOT NULL"
+        varchar source_type
+        varchar author_or_organization
+        text url
+        date publication_date
+        text citation_details
+        timestamptz created_at
+    }
+    VILLAGE_SOURCES {
+        bigint id PK
+        bigint village_id FK "UNIQUE(village_id, source_id)"
+        bigint source_id FK
+        text citation_details
+        timestamptz linked_at
+    }
+    POPULATION_RECORDS {
+        bigint id PK
+        bigint village_id FK
+        bigint source_id FK "NOT NULL"
+        bigint population_value ">= 0"
+        int reference_year
+        date reference_date
+        varchar comparison_context "V3"
+        text citation_details "V3"
+        bigint supersedes_id FK "V3, UNIQUE"
+        int revision "V3"
+        varchar legacy_verification_status "V3"
+        bigint created_by FK
+        string review "V3 workflow columns"
+    }
+    HISTORY_ENTRIES {
+        bigint id PK
+        bigint village_id FK
+        bigint source_id FK
+        varchar entry_type
+        varchar title
+        text description "NOT NULL"
+        date event_date
+        int event_year
+        bigint created_by FK
+        string review "V4 workflow columns"
+    }
+    HERITAGE_ITEMS {
+        bigint id PK
+        bigint village_id FK
+        bigint source_id FK
+        varchar name "NOT NULL"
+        varchar item_type
+        text description
+        numeric latitude
+        numeric longitude
+        bigint created_by FK "V5"
+        string review "V5 workflow columns"
+    }
+    ECONOMIC_ACTIVITIES {
+        bigint id PK
+        bigint village_id FK
+        bigint source_id FK "V6"
+        varchar activity_type
+        varchar name "NOT NULL"
+        text description
+        bigint created_by FK "V6"
+        string review "V6 workflow columns"
+    }
+    FACILITIES {
+        bigint id PK
+        bigint village_id FK
+        bigint source_id FK "V7"
+        varchar name "NOT NULL"
+        varchar facility_type
+        text description
+        numeric latitude
+        numeric longitude
+        bigint created_by FK "V7"
+        string review "V7 workflow columns"
+    }
+    USERS {
+        bigint id PK
+        varchar username "UNIQUE"
+        varchar email "UNIQUE"
+        varchar password_hash "BCrypt"
+        boolean enabled
+        timestamptz created_at
+    }
+    ROLES {
+        bigint id PK
+        varchar name "UNIQUE"
+    }
+    USER_ROLES {
+        bigint user_id PK, FK
+        bigint role_id PK, FK
+    }
+    AUDIT_LOGS {
+        bigint id PK
+        bigint actor_user_id FK
+        varchar entity_type "generic target, no FK"
+        bigint entity_id
+        varchar action
+        text change_summary "JSON"
+        timestamptz occurred_at
+    }
 ```
 
-The complete ERD will be updated after the team approves the source-association model, verification workflow, and final table constraints.
+Geocoded coordinates (ADR-006) need no schema change: the provider and place ID of
+applied coordinates are recorded in the village's `UPDATE` audit entry
+(`coordinateSource`). No migration was added after V7 for the work in November 2026.
 
 ## 6. Proposed indexes
 
@@ -354,15 +517,30 @@ The application will access the selected provider through a replaceable integrat
 
 **Open decision:** Whether to store provider-specific identifiers, response timestamps, and external lookup history in separate tables.
 
-## 9. Native SQL candidates
+**Implemented (2026-11-26, [ADR-006](adr/ADR-006-external-geocoding.md)):** no new tables.
+Suggestions are cached in memory only. When an administrator applies one, only
+`villages.latitude/longitude` change, and the provider and place ID (for example
+`nominatim:12345`) are recorded as `coordinateSource` in the same-transaction `UPDATE`
+audit entry together with the before/after coordinates and the acting user.
 
-Spring Data JPA / Hibernate will handle ordinary persistence operations. Selected native SQL queries may be used where they provide a clear benefit, such as:
+## 9. Native SQL queries
 
-- A documented search query across primary and alternative village names.
-- A geographic proximity query if supported by the chosen database strategy.
-- A reporting or aggregation query that is clearer or more efficient in SQL.
+Spring Data JPA / Hibernate handles ordinary persistence operations. Two application
+queries use `@Query(nativeQuery = true)` because PostgreSQL features make them clearer
+than JPQL/Criteria. Both use bound parameters only and are covered by repository tests
+on disposable PostgreSQL (`VillageNativeSearchRepositoryTest`,
+`PopulationSummaryRepositoryTest`).
 
-The team must choose actual native SQL examples during implementation and document why they were used.
+| Query | Endpoint | Why native |
+| --- | --- | --- |
+| `VillageRepository.suggestByAnyName` | `GET /api/v1/villages/suggest` | `ILIKE … ESCAPE` over `name_ar`, `name_en` and `village_names.name`, with a `JOIN LATERAL` subquery that picks one best match per village (prefix before substring, primary before alternative names). JPQL has no LATERAL join, so the equivalent would need duplicates removed in memory. |
+| `PopulationRepository.summarizeByGovernorate` | `GET /api/v1/population-summaries/governorates` | CTEs, a `RANK()` window per village, `COUNT(*) FILTER (…)` and grouped aggregates in one round trip. Counts only managed `APPROVED` claims without an approved successor and reports competing claims as a low/high range (ADR-005: no winner is chosen). |
+
+User text is matched literally: `%`, `_` and `\` are escaped before binding. The `%term%`
+patterns cannot use the B-tree name indexes; whether a `pg_trgm` GIN index is needed
+must be decided from load-test measurements ([performance.md](performance.md)).
+Earlier candidates not implemented: a geographic proximity query (no PostGIS; would
+need its own evaluation).
 
 ## 10. Decisions required before Flyway migrations
 

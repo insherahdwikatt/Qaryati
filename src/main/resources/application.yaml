@@ -1,27 +1,90 @@
+# Shared settings for every profile. Environment-specific values live in
+# application-{dev,test,prod}.yaml and are supplied through environment variables.
+# Secrets (database password, provisioning password) are never given defaults here.
 spring:
   application:
     name: qaryati
-  datasource:
-    url: ${QARYATI_DB_URL:jdbc:postgresql://localhost:5432/qaryati}
-    username: ${QARYATI_DB_USERNAME:qaryati}
-    password: ${QARYATI_DB_PASSWORD:}
+  profiles:
+    # Local runs without SPRING_PROFILES_ACTIVE behave as before (development).
+    default: dev
   jpa:
     hibernate:
       ddl-auto: validate
   flyway:
     locations: classpath:db/migration
+  cache:
+    # Caffeine-backed Spring Cache for public reads (see CacheConfig). QARYATI_CACHE_TYPE=none disables it.
+    type: ${QARYATI_CACHE_TYPE:caffeine}
+    cache-names: governorates,villageDetails
+    caffeine:
+      spec: ${QARYATI_CACHE_SPEC:maximumSize=5000,expireAfterWrite=10m}
+
+springdoc:
+  api-docs:
+    enabled: ${QARYATI_API_DOCS_ENABLED:true}
+  swagger-ui:
+    enabled: ${QARYATI_API_DOCS_ENABLED:true}
+    path: /swagger-ui.html
+    tags-sorter: alpha
+    operations-sorter: alpha
+    # Send the session cookie on same-origin "Try it out" requests.
+    with-credentials: true
 
 management:
   endpoints:
     web:
       exposure:
-        include: health,info
+        include: ${QARYATI_ACTUATOR_EXPOSURE:health,info}
+  endpoint:
+    health:
+      show-details: ${QARYATI_HEALTH_DETAILS:never}
 
 server:
+  port: ${QARYATI_PORT:8080}
+  error:
+    include-stacktrace: never
+    include-message: never
   servlet:
     session:
-      timeout: 30m
+      timeout: ${QARYATI_SESSION_TIMEOUT:30m}
       cookie:
         http-only: true
-        same-site: lax
+        same-site: ${QARYATI_SESSION_COOKIE_SAME_SITE:lax}
         secure: ${QARYATI_SESSION_COOKIE_SECURE:false}
+
+logging:
+  pattern:
+    # Adds the X-Request-Id correlation ID (MDC key requestId) to every log line.
+    correlation: "[%X{requestId:-}] "
+  level:
+    # Never raise these to DEBUG/TRACE outside a local investigation: security debug
+    # output and JDBC bind logging can expose credentials, tokens and personal data.
+    org.springframework.security: INFO
+    org.hibernate.SQL: WARN
+    org.hibernate.orm.jdbc.bind: WARN
+
+qaryati:
+  cors:
+    # Comma-separated exact browser origins allowed to send credentialed requests.
+    # Empty means no cross-origin access.
+    allowed-origins: ${QARYATI_CORS_ALLOWED_ORIGINS:}
+    max-age: ${QARYATI_CORS_MAX_AGE:1h}
+  rate-limit:
+    enabled: ${QARYATI_RATE_LIMIT_ENABLED:true}
+    login-capacity: ${QARYATI_RATE_LIMIT_LOGIN_CAPACITY:10}
+    login-period: ${QARYATI_RATE_LIMIT_LOGIN_PERIOD:1m}
+    write-capacity: ${QARYATI_RATE_LIMIT_WRITE_CAPACITY:60}
+    write-period: ${QARYATI_RATE_LIMIT_WRITE_PERIOD:1m}
+  geocoding:
+    # OpenStreetMap Nominatim; see docs/adr/ADR-006-external-geocoding.md.
+    enabled: ${QARYATI_GEOCODING_ENABLED:true}
+    base-url: ${QARYATI_GEOCODING_BASE_URL:https://nominatim.openstreetmap.org}
+    # Nominatim's policy requires an identifying User-Agent; operators should add contact details.
+    user-agent: ${QARYATI_GEOCODING_USER_AGENT:Qaryati-geocoder/0.1}
+    contact-email: ${QARYATI_GEOCODING_CONTACT_EMAIL:}
+    connect-timeout: ${QARYATI_GEOCODING_CONNECT_TIMEOUT:2s}
+    read-timeout: ${QARYATI_GEOCODING_READ_TIMEOUT:5s}
+    max-attempts: ${QARYATI_GEOCODING_MAX_ATTEMPTS:3}
+    initial-backoff: ${QARYATI_GEOCODING_INITIAL_BACKOFF:500ms}
+    min-interval: ${QARYATI_GEOCODING_MIN_INTERVAL:1s}
+    cache-ttl: ${QARYATI_GEOCODING_CACHE_TTL:24h}

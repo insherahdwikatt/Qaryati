@@ -1,0 +1,20 @@
+# Local development. Defaults match compose.yaml's host port (5433) so a host
+# `spring-boot:run` reaches the Compose database without extra variables.
+# The password still comes only from QARYATI_DB_PASSWORD.
+spring:
+  datasource:
+    url: ${QARYATI_DB_URL:jdbc:postgresql://localhost:5433/qaryati}
+    username: ${QARYATI_DB_USERNAME:qaryati}
+    password: ${QARYATI_DB_PASSWORD:}
+
+logging:
+  level:
+    com.qaryati: ${QARYATI_LOG_LEVEL:DEBUG}
+
+qaryati:
+  cors:
+    allowed-origins: ${QARYATI_CORS_ALLOWED_ORIGINS:http://localhost:3000,http://localhost:5173}
+  seed:
+    # Synthetic load-test data (~2000 villages). Off unless explicitly enabled; dev profile only.
+    enabled: ${QARYATI_SEED_ENABLED:false}
+    village-count: ${QARYATI_SEED_VILLAGE_COUNT:2000}

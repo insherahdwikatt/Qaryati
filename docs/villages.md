@@ -8,17 +8,18 @@ information about a Palestinian village. Nothing is seeded into development data
 
 | Method/path | Success | Permission |
 | --- | --- | --- |
-| GET `/api/v1/villages` | 200 JSON array (existing contract) | Public |
+| GET `/api/v1/villages` | 200 pagination DTO (page, size, sort, direction) | Public |
 | GET `/api/v1/villages/search` | 200 explicit pagination DTO | Public |
 | GET `/api/v1/villages/{id}` | 200 VillageResponse | Public |
 | POST `/api/v1/villages` | 201 VillageResponse, Location header | ADMINISTRATOR + CSRF |
 | PUT `/api/v1/villages/{id}` | 200 VillageResponse | ADMINISTRATOR + CSRF |
 | DELETE `/api/v1/villages/{id}` | 204, no body | ADMINISTRATOR + CSRF |
 
-The collection route always returns an array; query parameters do not switch its
-shape or implement filters there. Existing consumers in README, API-error docs,
-and tests expect that array; no frontend consumer exists in this repository.
-Use `/search` for all filtering and pagination. The literal `/search` mapping is
+The collection route returns the same `VillagePageResponse` envelope as `/search`
+(changed from a plain JSON array on 2026-11-26). It accepts only `page`, `size`,
+`sort` and `direction`, with the same defaults, bounds and allowlist as `/search`
+below; it does not filter, and unrelated query parameters such as `q` are ignored.
+Use `/search` for filtering by name or governorate. The literal `/search` mapping is
 selected before the ID mapping. No PATCH route is introduced. Existing governorate
 GET behavior remains unchanged; no governorate CRUD is added.
 
@@ -136,7 +137,19 @@ returns a DTO shaped like this (illustrative content shortened here):
 
 No matches returns 200 with empty content, totalElements=0 and totalPages=0.
 An out-of-range page returns empty content while preserving the real totals.
-The legacy collection returns `[]` when empty, never 404.
+An empty collection returns 200 with empty `content`, never 404.
+
+### Name suggestions (native SQL)
+
+GET `/api/v1/villages/suggest?q=...&limit=10` is a public autocomplete over the
+primary Arabic/English names **and** alternative names in `village_names`. It returns
+an array of `{id, governorateId, nameAr, nameEn, matchedName, alternativeName}`; each
+village appears once, with the best matching name (prefix matches before substring
+matches, primary names before alternatives). `q` is required (1–100 characters after
+validation, matched literally, case-insensitively with `ILIKE`); `limit` is 1–20,
+default 10. It is implemented by the native query `VillageRepository.suggestByAnyName`,
+which uses a `JOIN LATERAL` ranking subquery that JPQL cannot express; see
+[database.md](database.md#9-native-sql-queries).
 
 ## Write policy and enforcement
 
@@ -233,8 +246,8 @@ Use a unique marker instead of P5-DEMO if running repeatedly.
    elevation and area are now null, demonstrating replacement semantics.
 8. GET `/api/v1/villages/search?q=P5-DEMO&page=0&size=20&sort=nameAr&direction=asc`:
    200, content containing the created ID and matching metadata. This is public;
-   a separate empty cookie jar can retrieve it too. GET `/api/v1/villages` still
-   returns an array. To filter, append governorateId only if your village was
+   a separate empty cookie jar can retrieve it too. GET `/api/v1/villages` returns
+   the same page envelope without filters. To filter, append governorateId only if your village was
    assigned an actual existing governorate (the PUT above cleared it).
 9. DELETE `/api/v1/villages/{{villageId}}` with cookie/token: 204 if no children
    were added. GET the ID afterward: 404. If existing data has dependents, DELETE
