@@ -45,3 +45,16 @@ logging:
     org.springframework.security: INFO
     org.hibernate.SQL: WARN
     org.hibernate.orm.jdbc.bind: WARN
+
+qaryati:
+  cors:
+    # Comma-separated exact browser origins allowed to send credentialed requests.
+    # Empty means no cross-origin access.
+    allowed-origins: ${QARYATI_CORS_ALLOWED_ORIGINS:}
+    max-age: ${QARYATI_CORS_MAX_AGE:1h}
+  rate-limit:
+    enabled: ${QARYATI_RATE_LIMIT_ENABLED:true}
+    login-capacity: ${QARYATI_RATE_LIMIT_LOGIN_CAPACITY:10}
+    login-period: ${QARYATI_RATE_LIMIT_LOGIN_PERIOD:1m}
+    write-capacity: ${QARYATI_RATE_LIMIT_WRITE_CAPACITY:60}
+    write-period: ${QARYATI_RATE_LIMIT_WRITE_PERIOD:1m}

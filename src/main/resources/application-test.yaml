@@ -8,3 +8,8 @@ logging:
     com.github.dockerjava: WARN
 
 QARYATI_PROVISION_ENABLED: false
+
+qaryati:
+  rate-limit:
+    # Suites log in many times from one address; HttpProtectionTest re-enables it.
+    enabled: false

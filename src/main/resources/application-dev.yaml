@@ -10,3 +10,7 @@ spring:
 logging:
   level:
     com.qaryati: ${QARYATI_LOG_LEVEL:DEBUG}
+
+qaryati:
+  cors:
+    allowed-origins: ${QARYATI_CORS_ALLOWED_ORIGINS:http://localhost:3000,http://localhost:5173}
