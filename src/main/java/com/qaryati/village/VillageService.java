@@ -5,6 +5,9 @@ import com.qaryati.audit.AuditService;
 import com.qaryati.governorate.GovernorateService;
 import com.qaryati.shared.ConstraintFailures;
 import com.qaryati.shared.ResourceNotFoundException;
+import com.qaryati.config.CacheConfig;
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
@@ -51,6 +54,8 @@ public class VillageService {
         return search(request.unfiltered());
     }
 
+    // Cached public read; a missing village throws and is therefore never cached.
+    @Cacheable(cacheNames = CacheConfig.VILLAGE_DETAILS, key = "#id")
     @Transactional(readOnly = true)
     public VillageResponse getVillage(Long id) {
         return VillageResponse.from(requireVillage(id));
@@ -81,6 +86,7 @@ public class VillageService {
         return response;
     }
 
+    @CacheEvict(cacheNames = CacheConfig.VILLAGE_DETAILS, key = "#id")
     @Transactional
     @PreAuthorize("hasRole('ADMINISTRATOR')")
     public VillageResponse replace(Long id, VillageRequest request) {
@@ -111,6 +117,7 @@ public class VillageService {
         return response;
     }
 
+    @CacheEvict(cacheNames = CacheConfig.VILLAGE_DETAILS, key = "#id")
     @Transactional
     @PreAuthorize("hasRole('ADMINISTRATOR')")
     public void delete(Long id) {
