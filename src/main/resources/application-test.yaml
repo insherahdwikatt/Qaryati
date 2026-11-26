@@ -1,0 +1,10 @@
+# Automated tests (activated by src/test/resources/application.properties).
+# The datasource comes from Testcontainers @ServiceConnection, never from a
+# developer database, so no connection settings are defined here.
+logging:
+  level:
+    com.qaryati: INFO
+    org.testcontainers: WARN
+    com.github.dockerjava: WARN
+
+QARYATI_PROVISION_ENABLED: false
