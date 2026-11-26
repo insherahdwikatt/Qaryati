@@ -10,7 +10,7 @@ Scripts, data preparation and run commands: [perf/README.md](../perf/README.md).
 | Item | Value |
 | --- | --- |
 | Date of run | 2026-11-26 |
-| Git commit (`git rev-parse --short HEAD`) | Baseline: `eeb6e0f` |
+| Git commit (`git rev-parse --short HEAD`) | Baseline: `eeb6e0f`; after change: `405fcb9` |
 | Machine (CPU, cores, RAM, OS) | Intel Core i7-11370H (4 cores / 8 threads), 19.8 GB RAM, Windows 11 Pro |
 | Docker Desktop resources (CPUs / memory) | 8 CPUs / 9.6 GiB (Docker Engine 29.9.3) |
 | Java / Spring Boot / PostgreSQL | 21.0.13 / 4.1.1 / 17.12 |
@@ -45,27 +45,51 @@ in `eeb6e0f` with `noCookiesReset: true`) and that run measured nothing useful.
 
 | Metric | Baseline | After change |
 | --- | --- | --- |
-| VUs / duration | 20 VUs, 30 s ramp + 2 m steady + 15 s ramp-down | TBD |
-| Throughput (req/s) | 100.3 | TBD |
-| Error rate | 0.00 % (0 / 16649) | TBD |
-| Search avg / p95 (ms) | 7.72 / 14.62 | TBD |
-| Suggest avg / p95 (ms) | 11.26 / 19.26 | TBD |
-| Collection avg / p95 (ms) | 3.54 / 5.00 | TBD |
-| Details avg / p95 (ms) | 1.36 / 2.16 | TBD |
-| All requests avg / p95 (ms) | 4.43 / 12.99 | TBD |
-| Thresholds passed? | Yes | TBD |
+| VUs / duration | 20 VUs, 30 s ramp + 2 m steady + 15 s ramp-down | same |
+| Throughput (req/s) | 100.3 | 100.3 |
+| Error rate | 0.00 % (0 / 16649) | 0.00 % (0 / 16649) |
+| Search avg / p95 (ms) | 7.72 / 14.62 | 11.27 / 18.01 (unchanged code; see 3.3) |
+| Suggest avg / p95 (ms) | 11.26 / 19.26 | **4.55 / 8.42** |
+| Collection avg / p95 (ms) | 3.54 / 5.00 | 4.76 / 8.59 (unchanged code; see 3.3) |
+| Details avg / p95 (ms) | 1.36 / 2.16 | 1.91 / 3.35 (unchanged code; see 3.3) |
+| All requests avg / p95 (ms) | 4.43 / 12.99 | 4.38 / 13.39 |
+| Thresholds passed? | Yes | Yes |
 
 ### 3.2 Write-oriented
 
 | Metric | Baseline | After change |
 | --- | --- | --- |
-| VUs / duration | 5 VUs constant, 2 m | TBD |
-| Throughput (req/s) | 9.89 | TBD |
-| Error rate (and status codes seen) | 0.00 % (1180 × 201, 20 × 200 for CSRF/login) | TBD |
-| Population create avg / p95 (ms) | 12.19 / 18.84 | TBD |
-| History create avg / p95 (ms) | 9.39 / 15.98 | TBD |
-| All requests avg / p95 (ms) | 12.23 / 18.08 | TBD |
-| Thresholds passed? | Yes | TBD |
+| VUs / duration | 5 VUs constant, 2 m | same |
+| Throughput (req/s) | 9.89 | 9.74 |
+| Error rate (and status codes seen) | 0.00 % (1180 × 201, 20 × 200 for CSRF/login) | 0.00 % (1160 × 201, 20 × 200 for CSRF/login) |
+| Population create avg / p95 (ms) | 12.19 / 18.84 | 17.61 / 23.86 (unchanged code; see 3.3) |
+| History create avg / p95 (ms) | 9.39 / 15.98 | 12.68 / 23.19 (unchanged code; see 3.3) |
+| All requests avg / p95 (ms) | 12.23 / 18.08 | 17.61 / 24.63 |
+| Thresholds passed? | Yes | Yes |
+
+### 3.3 Same-conditions check (old vs new code, back to back)
+
+Every endpoint, including those the change does not touch, was 30–45 % slower in the
+"after" runs than in the morning baseline, and a second "after" read run reproduced it
+(search 11.85 / 19.72 ms, suggest 4.85 / 9.13 ms). To separate host drift from a
+regression, the pre-change code (`7fb4e8f`) was rebuilt and run against the **same**
+database right after the "after" runs (V8 indexes present; the old query cannot use
+them, see 4.2). Same scenarios, same settings, same warm-up run first.
+
+| Endpoint avg / p95 (ms) | Old code, same conditions | New code (after change) |
+| --- | --- | --- |
+| Suggest | 16.59 / 32.25 | **4.55 / 8.42** |
+| Search | 11.73 / 19.51 | 11.27 / 18.01 |
+| Collection | 4.71 / 7.53 | 4.76 / 8.59 |
+| Details | 1.82 / 2.88 | 1.91 / 3.35 |
+| Read throughput (req/s) / errors | 99.2 / 0 % | 100.3 / 0 % |
+| Population create | 18.10 / 27.96 | 17.61 / 23.86 |
+| History create | 12.91 / 25.93 | 12.68 / 23.19 |
+| Write throughput (req/s) / errors | 9.74 / 0 % | 9.74 / 0 % |
+
+The untouched endpoints match within run-to-run noise, so their slowdown versus the
+baseline column is environmental (k6 and both containers share one laptop), not caused
+by the change. Suggest is the only endpoint that moved.
 
 ## 4. Bottleneck analysis
 
