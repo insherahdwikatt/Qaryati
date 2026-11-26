@@ -16,29 +16,35 @@ public interface VillageRepository extends JpaRepository<Village, Long>, JpaSpec
 
     /**
      * Native SQL: case-insensitive ILIKE across name_ar, name_en and every alternative name.
-     * A LATERAL subquery picks one best match per village (prefix before substring, primary
-     * names before alternatives), so a village is never duplicated. JPQL cannot express the
-     * per-row LATERAL ranking. Callers pass already-escaped LIKE patterns (escape char '\').
+     * Matching names are found first (one ILIKE per column, each servable by the pg_trgm GIN
+     * indexes from V8), then DISTINCT ON keeps one best match per village (prefix before
+     * substring, primary names before alternatives), so a village is never duplicated.
+     * Cost follows the number of matches rather than the number of villages; see
+     * docs/performance.md. Callers pass already-escaped LIKE patterns (escape char '\').
      */
     @Query(nativeQuery = true, value = """
+            WITH candidates AS (
+                SELECT v.id AS village_id, v.name_ar AS name, FALSE AS alternative
+                FROM villages v WHERE v.name_ar ILIKE :contains ESCAPE '\\'
+                UNION ALL
+                SELECT v.id, v.name_en, FALSE
+                FROM villages v WHERE v.name_en ILIKE :contains ESCAPE '\\'
+                UNION ALL
+                SELECT n.village_id, n.name, TRUE
+                FROM village_names n WHERE n.name ILIKE :contains ESCAPE '\\'
+            ), best AS (
+                SELECT DISTINCT ON (c.village_id)
+                       c.village_id, c.name, c.alternative,
+                       (c.name ILIKE :prefix ESCAPE '\\') AS prefix_match
+                FROM candidates c
+                ORDER BY c.village_id, (c.name ILIKE :prefix ESCAPE '\\') DESC, c.alternative, c.name
+            )
             SELECT v.id AS "id", v.governorate_id AS "governorateId",
                    v.name_ar AS "nameAr", v.name_en AS "nameEn",
-                   m.name AS "matchedName", m.alternative AS "alternative"
-            FROM villages v
-            JOIN LATERAL (
-                SELECT c.name, c.alternative
-                FROM (
-                    SELECT v.name_ar AS name, FALSE AS alternative
-                    UNION ALL
-                    SELECT v.name_en, FALSE WHERE v.name_en IS NOT NULL
-                    UNION ALL
-                    SELECT n.name, TRUE FROM village_names n WHERE n.village_id = v.id
-                ) c
-                WHERE c.name ILIKE :contains ESCAPE '\\'
-                ORDER BY (c.name ILIKE :prefix ESCAPE '\\') DESC, c.alternative, c.name
-                LIMIT 1
-            ) m ON TRUE
-            ORDER BY (m.name ILIKE :prefix ESCAPE '\\') DESC, v.name_ar, v.id
+                   b.name AS "matchedName", b.alternative AS "alternative"
+            FROM best b
+            JOIN villages v ON v.id = b.village_id
+            ORDER BY b.prefix_match DESC, v.name_ar, v.id
             LIMIT :limit
             """)
     List<VillageNameMatch> suggestByAnyName(String contains, String prefix, int limit);
