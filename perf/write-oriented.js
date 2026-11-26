@@ -28,6 +28,9 @@ export const options = {
     checks: ['rate>0.99'],
   },
   summaryTrendStats: ['avg', 'min', 'med', 'p(90)', 'p(95)', 'p(99)', 'max'],
+  // Keep JSESSIONID across iterations: k6 resets each VU's cookie jar per iteration by
+  // default, which drops the session and makes every write after the first fail CSRF (403).
+  noCookiesReset: true,
 };
 
 export function setup() {

@@ -2,7 +2,7 @@
 # Qaryati — Database Design
 
 **Project:** Qaryati — Palestinian Villages Knowledge Platform  
-**Status:** Initial design draft for team review; section 5 shows the implemented schema (V1–V7) and section 9 the implemented native queries (updated 2026-11-26)  
+**Status:** Initial design draft for team review; section 5 shows the implemented schema (V1–V8) and section 9 the implemented native queries (updated 2026-11-26)  
 **Database:** PostgreSQL  
 **Persistence:** Spring Data JPA / Hibernate, with selected native SQL queries  
 **Migration tool:** Flyway  
@@ -293,9 +293,9 @@ Stores important changes to protected information.
 
 **Design note:** `entity_type` and `entity_id` form a generic audit reference rather than a conventional foreign key. The team must define how much before/after information is retained and ensure sensitive values are not logged.
 
-## 5. Implemented ERD (Flyway V1–V7)
+## 5. Implemented ERD (Flyway V1–V8)
 
-The diagram reflects the schema after migrations V1–V7 as implemented, replacing the
+The diagram reflects the schema after migrations V1–V8 as implemented, replacing the
 earlier conceptual draft. Workflow columns are abbreviated as *review* = `version`,
 `workflow_managed`, `verification_status`, `reviewed_by`, `reviewed_at`,
 `decision_reason`. All foreign keys are non-cascading; deleting a referenced village,
@@ -310,6 +310,7 @@ source or user is rejected while dependants exist.
 | V5 | Heritage `created_by` plus review columns |
 | V6 | Economic activity `source_id`, `created_by`, timestamps plus review columns |
 | V7 | Facility `source_id`, `created_by`, timestamps plus review columns |
+| V8 | `pg_trgm` extension and GIN trigram indexes on `villages.name_ar`, `villages.name_en`, `village_names.name` (substring name suggest; see [performance.md](performance.md)) |
 
 ```mermaid
 erDiagram
@@ -481,7 +482,7 @@ erDiagram
 
 Geocoded coordinates (ADR-006) need no schema change: the provider and place ID of
 applied coordinates are recorded in the village's `UPDATE` audit entry
-(`coordinateSource`). No migration was added after V7 for the work in November 2026.
+(`coordinateSource`); no migration was needed for it. V8 only adds indexes.
 
 ## 6. Proposed indexes
 
@@ -533,12 +534,12 @@ on disposable PostgreSQL (`VillageNativeSearchRepositoryTest`,
 
 | Query | Endpoint | Why native |
 | --- | --- | --- |
-| `VillageRepository.suggestByAnyName` | `GET /api/v1/villages/suggest` | `ILIKE … ESCAPE` over `name_ar`, `name_en` and `village_names.name`, with a `JOIN LATERAL` subquery that picks one best match per village (prefix before substring, primary before alternative names). JPQL has no LATERAL join, so the equivalent would need duplicates removed in memory. |
+| `VillageRepository.suggestByAnyName` | `GET /api/v1/villages/suggest` | `ILIKE … ESCAPE` over `name_ar`, `name_en` and `village_names.name`, matching names first (one `ILIKE` per column, servable by the V8 trigram indexes), then `DISTINCT ON (village_id)` keeps one best match per village (prefix before substring, primary before alternative names). JPQL has no `DISTINCT ON`, so the equivalent would need duplicates removed in memory. |
 | `PopulationRepository.summarizeByGovernorate` | `GET /api/v1/population-summaries/governorates` | CTEs, a `RANK()` window per village, `COUNT(*) FILTER (…)` and grouped aggregates in one round trip. Counts only managed `APPROVED` claims without an approved successor and reports competing claims as a low/high range (ADR-005: no winner is chosen). |
 
 User text is matched literally: `%`, `_` and `\` are escaped before binding. The `%term%`
-patterns cannot use the B-tree name indexes; whether a `pg_trgm` GIN index is needed
-must be decided from load-test measurements ([performance.md](performance.md)).
+patterns cannot use the B-tree name indexes; V8 adds `pg_trgm` GIN indexes for the suggest
+query, motivated and measured in [performance.md](performance.md). `/villages/search` (Criteria API) is not yet index-assisted.
 Earlier candidates not implemented: a geographic proximity query (no PostGIS; would
 need its own evaluation).
 
