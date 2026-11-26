@@ -1,7 +1,7 @@
 # Qaryati — Performance testing report
 
-**Status:** Template. No measurements have been recorded yet. Fill in every
-`TBD` from real k6 runs; do not estimate or copy numbers from other projects.
+**Status:** Baseline recorded 2026-11-26. All numbers below come from real k6 runs
+on the environment in section 1; nothing is estimated.
 
 Scripts, data preparation and run commands: [perf/README.md](../perf/README.md).
 
@@ -9,15 +9,15 @@ Scripts, data preparation and run commands: [perf/README.md](../perf/README.md).
 
 | Item | Value |
 | --- | --- |
-| Date of run | TBD |
-| Git commit (`git rev-parse --short HEAD`) | TBD |
-| Machine (CPU, cores, RAM, OS) | TBD |
-| Docker Desktop resources (CPUs / memory) | TBD |
-| Java / Spring Boot / PostgreSQL | 21 / 4.1.1 / 17 |
-| How the app ran (Compose or `spring-boot:run`) | TBD |
-| Profile and relevant settings (cache, rate limits, pool size) | `dev`, `QARYATI_CACHE_TYPE=TBD`, `QARYATI_RATE_LIMIT_*=TBD` |
-| Seed data | TBD villages (`SEED-Village-*`), TBD alternative names, other rows: TBD |
-| k6 version | TBD |
+| Date of run | 2026-11-26 |
+| Git commit (`git rev-parse --short HEAD`) | Baseline: `eeb6e0f` |
+| Machine (CPU, cores, RAM, OS) | Intel Core i7-11370H (4 cores / 8 threads), 19.8 GB RAM, Windows 11 Pro |
+| Docker Desktop resources (CPUs / memory) | 8 CPUs / 9.6 GiB (Docker Engine 29.9.3) |
+| Java / Spring Boot / PostgreSQL | 21.0.13 / 4.1.1 / 17.12 |
+| How the app ran (Compose or `spring-boot:run`) | `docker compose up -d --build` (app + postgres containers) |
+| Profile and relevant settings (cache, rate limits, pool size) | `dev`, `QARYATI_CACHE_TYPE=caffeine` (default), `QARYATI_RATE_LIMIT_WRITE_CAPACITY=100000`, `QARYATI_RATE_LIMIT_LOGIN_CAPACITY=1000`, Hikari default pool (10) |
+| Seed data | 2000 villages (`SEED-Village-*`), 666 alternative names, 16 governorates, 1 source; write runs add pending population/history rows (595 of each after the baseline) |
+| k6 version | v2.4.0 (windows/amd64), run on the same machine as the containers |
 
 Run k6 on the same machine as the application only if that is documented here;
 it competes for CPU and skews latency.
@@ -34,29 +34,38 @@ it competes for CPU and skews latency.
 Copy values from the k6 end-of-test summary (or `--summary-export` JSON).
 Throughput = `http_reqs` rate. Error rate = `http_req_failed` rate.
 
+The k6 summary only breaks out endpoints that have a threshold, so per-endpoint
+avg/p95 values were computed from the raw `--out csv=perf/results/<run>.csv` samples
+of the same run (they match the summary where both exist, e.g. search p95 14.61 vs
+14.62 ms). A first write-oriented run was discarded: k6 resets each VU's cookie jar
+every iteration, so all writes after the first iteration failed CSRF with 403 (fixed
+in `eeb6e0f` with `noCookiesReset: true`) and that run measured nothing useful.
+
 ### 3.1 Read-heavy
 
 | Metric | Baseline | After change |
 | --- | --- | --- |
-| VUs / duration | TBD | TBD |
-| Throughput (req/s) | TBD | TBD |
-| Error rate | TBD | TBD |
-| Search avg / p95 (ms) | TBD | TBD |
-| Suggest avg / p95 (ms) | TBD | TBD |
-| Collection avg / p95 (ms) | TBD | TBD |
-| Details avg / p95 (ms) | TBD | TBD |
-| Thresholds passed? | TBD | TBD |
+| VUs / duration | 20 VUs, 30 s ramp + 2 m steady + 15 s ramp-down | TBD |
+| Throughput (req/s) | 100.3 | TBD |
+| Error rate | 0.00 % (0 / 16649) | TBD |
+| Search avg / p95 (ms) | 7.72 / 14.62 | TBD |
+| Suggest avg / p95 (ms) | 11.26 / 19.26 | TBD |
+| Collection avg / p95 (ms) | 3.54 / 5.00 | TBD |
+| Details avg / p95 (ms) | 1.36 / 2.16 | TBD |
+| All requests avg / p95 (ms) | 4.43 / 12.99 | TBD |
+| Thresholds passed? | Yes | TBD |
 
 ### 3.2 Write-oriented
 
 | Metric | Baseline | After change |
 | --- | --- | --- |
-| VUs / duration | TBD | TBD |
-| Throughput (req/s) | TBD | TBD |
-| Error rate (and status codes seen) | TBD | TBD |
-| Population create avg / p95 (ms) | TBD | TBD |
-| History create avg / p95 (ms) | TBD | TBD |
-| Thresholds passed? | TBD | TBD |
+| VUs / duration | 5 VUs constant, 2 m | TBD |
+| Throughput (req/s) | 9.89 | TBD |
+| Error rate (and status codes seen) | 0.00 % (1180 × 201, 20 × 200 for CSRF/login) | TBD |
+| Population create avg / p95 (ms) | 12.19 / 18.84 | TBD |
+| History create avg / p95 (ms) | 9.39 / 15.98 | TBD |
+| All requests avg / p95 (ms) | 12.23 / 18.08 | TBD |
+| Thresholds passed? | Yes | TBD |
 
 ## 4. Bottleneck analysis
 
