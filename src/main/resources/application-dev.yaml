@@ -14,3 +14,7 @@ logging:
 qaryati:
   cors:
     allowed-origins: ${QARYATI_CORS_ALLOWED_ORIGINS:http://localhost:3000,http://localhost:5173}
+  seed:
+    # Synthetic load-test data (~2000 villages). Off unless explicitly enabled; dev profile only.
+    enabled: ${QARYATI_SEED_ENABLED:false}
+    village-count: ${QARYATI_SEED_VILLAGE_COUNT:2000}
