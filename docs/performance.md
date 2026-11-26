@@ -69,27 +69,62 @@ in `eeb6e0f` with `noCookiesReset: true`) and that run measured nothing useful.
 
 ## 4. Bottleneck analysis
 
-Record evidence, not assumptions:
+### 4.1 Evidence
 
-- Slowest endpoint(s) and their p95: TBD
-- `EXPLAIN (ANALYZE, BUFFERS)` of the slowest query, captured from the same data set:
+- **Slowest endpoint:** `GET /villages/suggest`, avg 11.26 ms / p95 19.26 ms in the
+  read-heavy baseline. It is slower than search (7.72 / 14.62 ms) even though it
+  returns at most 10 rows and has no count query. Writes (p95 ≤ 18.84 ms) are well
+  inside their 800 ms target and show no bottleneck at 5 VUs.
+- **Slowest logged requests** (`com.qaryati.access`, by `X-Request-Id`): apart from a
+  single 249 ms search that was the first request after container start (JIT and pool
+  warm-up, request `40edc34d-…`), the five slowest reads were all suggest calls
+  (39–54 ms, e.g. `dacec41e-6838-4e4c-a7c0-efdd4e46e067`).
+- **Resources** (`docker stats`, sampled every 5 s during a 1-minute read-heavy run at
+  20 VUs on the baseline code): `qaryati-db` 29–61 % CPU, `qaryati-app` 18–24 % CPU,
+  app memory steady at ~546 MiB, database ~69 MiB. The database is the busier side.
+  Hikari saturation and GC were not instrumented (no metrics endpoint exposed in `dev`).
+- **Query plan** of the native `suggestByAnyName` query, parameters as sent by k6
+  (`q=SEED-Alt-05`, limit 10), on the seeded data set:
 
-  ```sql
-  -- TBD: paste the plan here
+  ```text
+  Limit (actual time=7.295..7.298 rows=10 loops=1)
+    Buffers: shared hit=4727
+    ->  Sort  Sort Key: (name_ar ~~* 'SEED-Alt-05%') DESC, v.name_ar, v.id   (top-N heapsort)
+          ->  Nested Loop (actual time=1.814..7.211 rows=33 loops=1)
+                ->  Seq Scan on villages v (actual rows=2000 loops=1)  Buffers: shared hit=50
+                ->  Limit (actual rows=0 loops=2000)                    Buffers: shared hit=4666
+                      ->  Sort  Sort Key: (name ~~* 'SEED-Alt-05%') DESC, alternative, name
+                            ->  Append (loops=2000)
+                                  ->  Result  One-Time Filter: (v.name_ar ~~* '%SEED-Alt-05%')
+                                  ->  Result  One-Time Filter: (v.name_en IS NOT NULL AND v.name_en ~~* '%SEED-Alt-05%')
+                                  ->  Index Only Scan using idx_village_names_village_id_name on village_names n
+                                        Index Cond: (village_id = v.id)
+                                        Filter: (name ~~* '%SEED-Alt-05%')   Heap Fetches: 666
+  Planning Time: 0.784 ms
+  Execution Time: 7.373 ms
   ```
 
-- Application/database resource usage during the run (`docker stats`, Hikari pool
-  saturation, GC): TBD
-- Correlated log lines (by `X-Request-Id`) for slow or failed requests: TBD
+### 4.2 Root cause
 
-Candidate areas to check first (unverified hypotheses until measured):
+The query is driven from `villages`: it reads **every** village (2000) and, per
+village, runs the `LATERAL` subquery: two `ILIKE '%term%'` checks on the primary names
+plus an index probe into `village_names` — 2000 loops and 4727 buffer hits to return
+33 matching villages. Cost therefore grows linearly with the number of villages,
+not with the number of matches.
 
-- `/villages/search` and `/villages/suggest` use `%term%` patterns, which B-tree
-  indexes on `name_ar`/`name_en` cannot serve; a `pg_trgm` GIN index is a possible
-  improvement.
-- Village details are cached (Caffeine); compare runs with
-  `QARYATI_CACHE_TYPE=none` and `caffeine` to quantify it.
-- Write latency includes the audit insert and row locks in the same transaction.
+Two facts make indexes useless for it as written:
+
+1. `ILIKE '%term%'` has a leading wildcard, which the existing B-tree indexes on
+   `name_ar`, `name_en` and `(village_id, name)` cannot serve.
+2. Even with trigram indexes (checked inside a rolled-back transaction: `pg_trgm` +
+   GIN `gin_trgm_ops` on all three name columns), the plan is **unchanged** — still a
+   seq scan of `villages` with 2000 LATERAL loops and 4721 buffers — because the
+   match filter lives inside the per-row LATERAL subquery, so the planner has no
+   predicate on `villages` it could push into an index scan.
+
+`/villages/search` has the same leading-wildcard pattern (Criteria API
+`lower(col) LIKE '%term%' OR EXISTS (…)`) and is the next candidate; it was left
+unchanged so that only one change is measured.
 
 ## 5. Improvement (before/after)
 
