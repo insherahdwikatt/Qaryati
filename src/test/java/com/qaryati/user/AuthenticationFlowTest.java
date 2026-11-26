@@ -134,7 +134,8 @@ class AuthenticationFlowTest {
                 .andExpect(jsonPath("$.instance").value("/api/v1/auth/login"))
                 .andExpect(content().string(not(containsString(secret)))).andReturn();
         mvc.perform(get("/api/v1/auth/me").session(client.session())).andExpect(status().isUnauthorized());
-        return result.getResponse().getContentAsString();
+        // Only the per-request correlation ID may differ between otherwise identical failures.
+        return result.getResponse().getContentAsString().replaceAll("\"requestId\":\"[^\"]*\"", "\"requestId\":\"*\"");
     }
 
     @Test

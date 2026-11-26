@@ -34,3 +34,14 @@ server:
         http-only: true
         same-site: ${QARYATI_SESSION_COOKIE_SAME_SITE:lax}
         secure: ${QARYATI_SESSION_COOKIE_SECURE:false}
+
+logging:
+  pattern:
+    # Adds the X-Request-Id correlation ID (MDC key requestId) to every log line.
+    correlation: "[%X{requestId:-}] "
+  level:
+    # Never raise these to DEBUG/TRACE outside a local investigation: security debug
+    # output and JDBC bind logging can expose credentials, tokens and personal data.
+    org.springframework.security: INFO
+    org.hibernate.SQL: WARN
+    org.hibernate.orm.jdbc.bind: WARN

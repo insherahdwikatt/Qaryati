@@ -21,6 +21,11 @@ management:
         include: ${QARYATI_ACTUATOR_EXPOSURE:health}
 
 logging:
+  structured:
+    format:
+      # JSON (Elastic Common Schema) for log shippers; MDC requestId is included.
+      # Set QARYATI_LOG_FORMAT=logstash or gelf to switch formats.
+      console: ${QARYATI_LOG_FORMAT:ecs}
   level:
     root: ${QARYATI_ROOT_LOG_LEVEL:INFO}
     com.qaryati: ${QARYATI_LOG_LEVEL:INFO}
