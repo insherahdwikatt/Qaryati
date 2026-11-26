@@ -14,6 +14,13 @@ server:
       cookie:
         secure: ${QARYATI_SESSION_COOKIE_SECURE:true}
 
+springdoc:
+  # Interactive API documentation is off in production unless explicitly enabled.
+  api-docs:
+    enabled: ${QARYATI_API_DOCS_ENABLED:false}
+  swagger-ui:
+    enabled: ${QARYATI_API_DOCS_ENABLED:false}
+
 management:
   endpoints:
     web:
