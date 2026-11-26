@@ -26,6 +26,11 @@ public class VillageController {
         return villageService.search(request);
     }
 
+    @GetMapping("/suggest")
+    public java.util.List<VillageSuggestionResponse> suggest(@Valid @ModelAttribute VillageSuggestRequest request) {
+        return villageService.suggest(request);
+    }
+
     @GetMapping("/{id}")
     public VillageResponse get(@PathVariable @Positive Long id) {
         return villageService.getVillage(id);

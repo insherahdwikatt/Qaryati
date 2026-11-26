@@ -139,6 +139,18 @@ No matches returns 200 with empty content, totalElements=0 and totalPages=0.
 An out-of-range page returns empty content while preserving the real totals.
 An empty collection returns 200 with empty `content`, never 404.
 
+### Name suggestions (native SQL)
+
+GET `/api/v1/villages/suggest?q=...&limit=10` is a public autocomplete over the
+primary Arabic/English names **and** alternative names in `village_names`. It returns
+an array of `{id, governorateId, nameAr, nameEn, matchedName, alternativeName}`; each
+village appears once, with the best matching name (prefix matches before substring
+matches, primary names before alternatives). `q` is required (1–100 characters after
+validation, matched literally, case-insensitively with `ILIKE`); `limit` is 1–20,
+default 10. It is implemented by the native query `VillageRepository.suggestByAnyName`,
+which uses a `JOIN LATERAL` ranking subquery that JPQL cannot express; see
+[database.md](database.md#9-native-sql-queries).
+
 ## Write policy and enforcement
 
 Draft use cases list contributors/verifiers/admins as proposed actors, but
