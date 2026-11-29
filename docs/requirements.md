@@ -1,8 +1,8 @@
 # Qaryati — Software Requirements Specification
 
-**Course:** Advanced Software Engineering, Fall 2026  
-**Status:** Initial baseline for team review  
-**Basis:** *Qaryati – Palestinian Villages Knowledge Platform*, course assignment  
+**Course:** Advanced Software Engineering, Fall 2026
+**Status:** Assignment baseline with current implementation notes
+**Basis:** *Qaryati – Palestinian Villages Knowledge Platform*, course assignment
 **Technology decision:** Java 21, Spring Boot, PostgreSQL; Modular Monolith with layered modules.
 
 ## 1. Purpose and scope
@@ -111,7 +111,7 @@ The sections below distinguish **assignment requirements** from **team-selected 
 | Database | PostgreSQL |
 | Persistence | Spring Data JPA / Hibernate + selected raw SQL |
 | Migrations | Flyway |
-| Security | Spring Security sessions (Phase 3, ADR-003); business-role permissions deferred to Phase 4 |
+| Security | Spring Security sessions (ADR-003); implemented operation, ownership and review permissions |
 | API documentation | OpenAPI / Swagger UI as an agreed equivalent, subject to any required course approval |
 | Tests | JUnit + Spring Boot Test; Testcontainers where useful |
 | Load testing | k6 |
@@ -119,11 +119,11 @@ The sections below distinguish **assignment requirements** from **team-selected 
 | Collaboration | GitHub feature branches + Pull Requests |
 | Architecture | Modular Monolith with layered organization inside each module |
 
-**Provisional modules:** Villages & Search; Population; History & Heritage; Geography & External Integration; Users & Permissions; Sources & Audit. Final boundaries depend on the use cases and ERD.
+**Implemented modules:** governorate, village, population, history, heritage, economy, facility, source, audit, user and geography; starter/seed handle explicit curated imports and synthetic fixtures. See [architecture](architecture.md) for actual boundaries and layering exceptions.
 
 ## 7. Open design decisions
 
-The team must still define and justify exact user roles and verification workflow; conflict/incomplete-data policy; endpoint/DTO/error contracts; authentication and token/session lifecycle; external API provider and resilience settings; module dependencies; transaction boundaries; indexes and caching; logging and testing strategy; and deployment configuration. Do not treat these as finalized requirements until documented.
+Roles/review, conflict policy, DTO/errors, sessions, Nominatim resilience, dependencies, transactions, indexes/caching and logging are implemented team decisions, documented in the [handoff](team-handoff.md) and six ADRs. Population reviewers are VERIFIER/ADMINISTRATOR; other reviewed modules require ADMINISTRATOR. Self-review is forbidden. These policies are not instructor-mandated grants. Remaining decisions concern deployment settings, user administration and submission acceptance; exact generated OpenAPI contracts need checking. The original assignment/rubric was not independently available for this review.
 
 ## 8. Optional scope
 
@@ -140,7 +140,7 @@ A frontend, cloud deployment, and extra features may be considered after mandato
 | REST API | Versioned endpoints, validation/error tests, API documentation |
 | Architecture | Diagram, boundaries, at least three ADRs |
 | Deployment | Reproducible Docker startup instructions |
-| Performance | Read/write scenarios, metrics, bottleneck analysis, before/after comparison |
+| Performance | [Recorded read/write runs and before/after analysis](performance.md); raw exports unavailable for independent verification here |
 | Team process | Feature branches, focused commits, reviewed PRs |
 
 **Source:** *Qaryati – Palestinian Villages Knowledge Platform*, Advanced Software Engineering Course Project, Fall 2026, Dr. Amjad AbuHassan. This document organizes the assignment into a working baseline; the original specification remains authoritative.
