@@ -178,8 +178,11 @@ unchanged so that only one change is measured.
 - `/villages/search` (now the slowest read at p95 ≈ 18–20 ms) still uses
   `lower(col) LIKE '%term%' OR EXISTS (…)` and gets no index help; it is the next
   candidate, measured separately.
-- Raw k6 exports for every run are in `perf/results/` (git-ignored):
-  `baseline-*`, `after-*`, `recheck-baseline-*`.
+- The report records raw exports under `perf/results/` (Git-ignored), named
+  `baseline-*`, `after-*`, `recheck-baseline-*`. They were unavailable during the
+  documentation review; these recorded results were not independently reproduced
+  or re-derived. Retain CSV samples, summary JSON, logs, settings, versions and
+  commit IDs outside Git so teammates can audit the reported comparisons.
 
 ## 6. Cleaning up synthetic data
 

@@ -1,0 +1,20 @@
+# Only used with the explicit starter command. No normal app startup import hook.
+services:
+  starter:
+    build: .
+    profiles: [starter]
+    entrypoint: [java, -Dloader.main=com.qaryati.starter.StarterDataCommand, -cp, /app/app.jar, org.springframework.boot.loader.launch.PropertiesLauncher]
+    environment:
+      SPRING_PROFILES_ACTIVE: dev
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/qaryati
+      SPRING_DATASOURCE_USERNAME: qaryati
+      QARYATI_DB_PASSWORD: ${QARYATI_DB_PASSWORD:?Set the existing local QARYATI_DB_PASSWORD}
+      QARYATI_STARTER_ENABLED: 'true'
+      QARYATI_STARTER_USERNAME: ${QARYATI_STARTER_USERNAME:?Set an existing administrator username}
+      QARYATI_STARTER_PASSWORD: ${QARYATI_STARTER_PASSWORD:?Set that administrator password locally}
+      QARYATI_PROVISION_ENABLED: 'false'
+      QARYATI_SEED_ENABLED: 'false'
+      QARYATI_GEOCODING_ENABLED: 'false'
+    depends_on:
+      postgres:
+        condition: service_healthy

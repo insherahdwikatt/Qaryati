@@ -1,11 +1,11 @@
 
 # Qaryati — Database Design
 
-**Project:** Qaryati — Palestinian Villages Knowledge Platform  
-**Status:** Initial design draft for team review; section 5 shows the implemented schema (V1–V8) and section 9 the implemented native queries (updated 2026-11-26)  
-**Database:** PostgreSQL  
-**Persistence:** Spring Data JPA / Hibernate, with selected native SQL queries  
-**Migration tool:** Flyway  
+**Project:** Qaryati — Palestinian Villages Knowledge Platform
+**Status:** Initial design draft for team review; section 5 shows the implemented schema (V1–V8) and section 9 the implemented native queries (updated 2026-11-26)
+**Database:** PostgreSQL
+**Persistence:** Spring Data JPA / Hibernate, with selected native SQL queries
+**Migration tool:** Flyway
 **Basis:** `docs/requirements.md` and `docs/use-cases.md`
 
 ## 1. Purpose
@@ -28,9 +28,9 @@ successor per original. New workflow checks and reviewer/self-reference FKs pres
 attribution/evidence. See the implemented ERD in the population guide; the conceptual
 draft below remains historical baseline, not a revised instructor specification.
 
-This document proposes the relational database design for Qaryati. The database must support structured village information, historical population records, geography, heritage, agriculture, public facilities, data sources, user permissions, and audit history.
+This document records the implemented relational design and its historical conceptual baseline. The database must support structured village information, historical population records, geography, heritage, agriculture, public facilities, data sources, user permissions, and audit history.
 
-The design prioritizes data integrity, traceability, and maintainability. It is a draft: the team must approve the final entities, constraints, and workflows before implementation.
+The design prioritizes integrity, traceability and maintainability. Section 3 preserves the original conceptual proposal; section 5 and migrations are authoritative for the implemented schema. Proposed fields/policies below are not new instructor requirements.
 
 ## 2. Design principles
 
@@ -498,25 +498,25 @@ Initial index candidates based on the documented use cases:
 | `heritage_items` | `village_id`, `item_type` | Filter village heritage |
 | `audit_logs` | `entity_type`, `entity_id`, `occurred_at` | Retrieve audit history |
 
-**Performance note:** These are candidates, not proven optimizations. The team must inspect actual query plans and load-test results before claiming performance improvements. Text-search strategy and geographic distance queries require separate evaluation.
+**Performance note:** This historical candidate list is not a list of measured gains. V8 and the suggest query rewrite have recorded plans and k6 comparisons in [performance.md](performance.md); the small fixture did not select the GIN indexes. Raw exports were unavailable for independent reanalysis here. Larger-scale index selection, search optimization and distance queries require separate evaluation.
 
 ## 7. Transactions and data integrity
 
-- Creating or updating a record and writing its required audit entry should succeed or fail together.
-- Verification-status changes and their audit entries should be handled within an appropriate transaction.
+- Implemented service writes and their required audit entries succeed or fail in the same transaction.
+- Review transitions and audit records share the service transaction.
 - Foreign keys must prevent references to nonexistent villages, sources, and users.
 - Deletion rules must preserve required historical and audit evidence.
 - Application-level validation must complement database constraints.
 
-**Open decision:** Whether protected records are soft-deleted, archived, or physically removed, and which roles may perform each operation.
+**Current policy:** Village/source deletion is physical, administrator-only and blocked by dependent foreign keys. Reviewed content has no delete endpoint; population corrections preserve lineage. There is no general soft-delete/archive API.
 
 ## 8. External geographic integration
 
 External API responses must not be treated as automatically verified village data.
 
-The application will access the selected provider through a replaceable integration interface. The team must define how coordinates and provider metadata are reviewed, cached, and persisted.
+The application accesses Nominatim through a replaceable port/adapter. Administrators choose suggestions explicitly; success caching, pacing, bounded retries and timeout handling are implemented.
 
-**Open decision:** Whether to store provider-specific identifiers, response timestamps, and external lookup history in separate tables.
+**Current policy:** No separate lookup-history table is implemented; applied provider/place provenance is in the audit entry.
 
 **Implemented (2026-11-26, [ADR-006](adr/ADR-006-external-geocoding.md)):** no new tables.
 Suggestions are cached in memory only. When an administrator applies one, only
