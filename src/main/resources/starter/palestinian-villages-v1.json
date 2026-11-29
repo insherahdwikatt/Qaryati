@@ -1,0 +1,559 @@
+{
+  "datasetKey": "palestinian-villages-v1",
+  "curatedOn": "2026-11-29",
+  "governorates": [
+    {
+      "key": "bethlehem",
+      "nameAr": "بيت لحم",
+      "nameEn": "Bethlehem",
+      "aliases": [
+        "Bethlehem Governorate",
+        "Beit Lahm",
+        "محافظة بيت لحم"
+      ]
+    },
+    {
+      "key": "ramallah",
+      "nameAr": "رام الله والبيرة",
+      "nameEn": "Ramallah and Al-Bireh",
+      "aliases": [
+        "Ramallah & Al-Bireh",
+        "Ramallah and Al Bireh",
+        "Ramallah and Al-Bireh Governorate",
+        "Ramallah",
+        "محافظة رام الله والبيرة",
+        "رام الله و البيرة"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "key": "battir-location",
+      "title": "Battir Village Profile",
+      "organization": "Bethlehem Gate / Bethlehem Chamber of Commerce and Industry",
+      "url": "https://www.bethlehem.ps/en/Article/75/Battir-Village-Profile",
+      "publicationDate": null,
+      "publicationYear": null,
+      "accessedOn": "2026-11-29",
+      "section": "Opening location paragraph",
+      "retrievalNote": null
+    },
+    {
+      "key": "artas-profile",
+      "title": "Artas Village Profile",
+      "organization": "Applied Research Institute–Jerusalem (ARIJ)",
+      "url": "https://www.palestineremembered.com/images/V2/Books/Arij/Bethlehem/Artas/en/Artas-vp-en.pdf",
+      "publicationDate": null,
+      "publicationYear": 2010,
+      "accessedOn": "2026-11-29",
+      "section": "Printed p.4 Location and Physical Characteristics; p.7 Population",
+      "retrievalNote": "ARIJ-authored report consulted through the Palestine Remembered PDF mirror; cover year is not a known publication day."
+    },
+    {
+      "key": "nahhalin-profile",
+      "title": "Nahhalin Village Profile",
+      "organization": "Applied Research Institute–Jerusalem (ARIJ)",
+      "url": "https://www.palestineremembered.com/images/V2/Books/Arij/Bethlehem/Nahhalin/en/Nahhalin-vp-en.pdf",
+      "publicationDate": null,
+      "publicationYear": 2010,
+      "accessedOn": "2026-11-29",
+      "section": "Printed p.4 Location and Physical Characteristics; p.7 Population",
+      "retrievalNote": "ARIJ-authored report consulted through the Palestine Remembered PDF mirror; cover year is not a known publication day."
+    },
+    {
+      "key": "husan-profile",
+      "title": "Husan Village Profile",
+      "organization": "Applied Research Institute–Jerusalem (ARIJ)",
+      "url": "https://www.palestineremembered.com/images/V2/Books/Arij/Bethlehem/Husan/en/Husan-vp-en.pdf",
+      "publicationDate": null,
+      "publicationYear": 2010,
+      "accessedOn": "2026-11-29",
+      "section": "Printed p.4 Location and Physical Characteristics; p.7 Population",
+      "retrievalNote": "ARIJ-authored report consulted through the Palestine Remembered PDF mirror; cover year is not a known publication day."
+    },
+    {
+      "key": "wadi-location",
+      "title": "Settlement expansion and loss of Wadi Fukin’s land",
+      "organization": "Applied Research Institute–Jerusalem (ARIJ) / POICA",
+      "url": "https://poica.org/2005/05/settlement-expansion-and-loss-of-wadi-fukins-land/",
+      "publicationDate": null,
+      "publicationYear": null,
+      "accessedOn": "2026-11-29",
+      "section": "Background, first paragraph; publication date omitted: URL says May 2005, displayed heading says 9 March 2017",
+      "retrievalNote": null
+    },
+    {
+      "key": "bethlehem-villages",
+      "title": "Villages",
+      "organization": "Bethlehem Municipality",
+      "url": "https://bethlehem-city.org/ar/archive-content-1475",
+      "publicationDate": "2015-03-30",
+      "publicationYear": null,
+      "accessedOn": "2026-11-29",
+      "section": "Al-Walaja section; only location and administrative affiliation used",
+      "retrievalNote": null
+    },
+    {
+      "key": "ein-qiniya-profile",
+      "title": "'Ein Qiniya Village Profile",
+      "organization": "Applied Research Institute–Jerusalem (ARIJ)",
+      "url": "https://www.palestineremembered.com/images/V2/Books/Arij/Ramallah/Ayn-Kinya/en/Ayn-Kinya-vpen.pdf",
+      "publicationDate": null,
+      "publicationYear": 2012,
+      "accessedOn": "2026-11-29",
+      "section": "Printed p.4 Location and Physical Characteristics",
+      "retrievalNote": "ARIJ-authored report consulted through the Palestine Remembered PDF mirror; cover year is not a known publication day."
+    },
+    {
+      "key": "aboud-profile",
+      "title": "‘Abud Village Profile",
+      "organization": "Applied Research Institute–Jerusalem (ARIJ)",
+      "url": "https://www.palestineremembered.com/images/V2/Books/Arij/Ramallah/Abud/en/Abud_vp_en.pdf",
+      "publicationDate": null,
+      "publicationYear": 2012,
+      "accessedOn": "2026-11-29",
+      "section": "Printed p.5 Location and physical characteristics; p.7 Demography and Population",
+      "retrievalNote": "ARIJ-authored report consulted through the Palestine Remembered PDF mirror; cover year is not a known publication day."
+    },
+    {
+      "key": "dura-profile",
+      "title": "Dura el Qar’ Village Profile",
+      "organization": "Applied Research Institute–Jerusalem (ARIJ)",
+      "url": "https://www.palestineremembered.com/images/V2/Books/Arij/Ramallah/Dura-al-Qari/en/Dura-al-Qari-vp-en.pdf",
+      "publicationDate": null,
+      "publicationYear": 2012,
+      "accessedOn": "2026-11-29",
+      "section": "Printed p.4 Location and Physical Characteristics",
+      "retrievalNote": "ARIJ-authored report consulted through the Palestine Remembered PDF mirror; cover year is not a known publication day."
+    },
+    {
+      "key": "ras-karkar-profile",
+      "title": "Ras Karkar Village Profile",
+      "organization": "Applied Research Institute–Jerusalem (ARIJ)",
+      "url": "https://www.palestineremembered.com/images/V2/Books/Arij/Ramallah/Ras-Karkar/en/Ras-Karkar-vp-en.pdf",
+      "publicationDate": null,
+      "publicationYear": 2012,
+      "accessedOn": "2026-11-29",
+      "section": "Printed p.4 Location and Physical Characteristics",
+      "retrievalNote": "ARIJ-authored report consulted through the Palestine Remembered PDF mirror; cover year is not a known publication day."
+    },
+    {
+      "key": "unesco-battir",
+      "title": "Palestine: Land of Olives and Vines – Cultural Landscape of Southern Jerusalem, Battir",
+      "organization": "UNESCO World Heritage Centre",
+      "url": "https://whc.unesco.org/en/list/1492/",
+      "publicationDate": null,
+      "publicationYear": null,
+      "accessedOn": "2026-11-29",
+      "section": "Description; Outstanding Universal Value, Brief synthesis and Integrity",
+      "retrievalNote": null
+    },
+    {
+      "key": "cec-governorates",
+      "title": "Cabinet Resolution No. (123/18) of 2021, concerning the Local Councils Elections",
+      "organization": "Palestinian Central Elections Commission",
+      "url": "https://www.elections.ps/tabid/1253/language/en-US/Default.aspx",
+      "publicationDate": null,
+      "publicationYear": 2021,
+      "accessedOn": "2026-11-29",
+      "section": "Local-authority table: Ramallah & Al-Bireh rows for ‘Abud, Dura al Qar’, ‘Ein Qiniya and Ras Karkar; indexed table corroboration",
+      "retrievalNote": null
+    }
+  ],
+  "villages": [
+    {
+      "key": "battir",
+      "nameAr": "بتير",
+      "nameEn": "Battir",
+      "aliases": [
+        "Battier",
+        "بتّير"
+      ],
+      "governorate": "bethlehem",
+      "locationDescription": "Village in Bethlehem Governorate, near Bethlehem city.",
+      "latitude": null,
+      "longitude": null,
+      "elevationM": null,
+      "landAreaKm2": null,
+      "nameOrigin": null,
+      "localAffiliation": null,
+      "evidence": [
+        {
+          "source": "battir-location",
+          "section": "Opening location paragraph",
+          "fields": [
+            "nameAr",
+            "nameEn",
+            "governorate",
+            "locationDescription"
+          ]
+        },
+        {
+          "source": "unesco-battir",
+          "section": "Description and Outstanding Universal Value; cultural landscape, not a village-centre coordinate",
+          "fields": [
+            "heritage"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "artas",
+      "nameAr": "أرطاس",
+      "nameEn": "Artas",
+      "aliases": [
+        "Artās",
+        "ارطاس"
+      ],
+      "governorate": "bethlehem",
+      "locationDescription": "Village southwest of Bethlehem city in Bethlehem Governorate.",
+      "latitude": null,
+      "longitude": null,
+      "elevationM": null,
+      "landAreaKm2": null,
+      "nameOrigin": null,
+      "localAffiliation": null,
+      "evidence": [
+        {
+          "source": "artas-profile",
+          "section": "Printed p.4, Location and Physical Characteristics",
+          "fields": [
+            "nameAr",
+            "nameEn",
+            "governorate",
+            "locationDescription"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "nahhalin",
+      "nameAr": "نحالين",
+      "nameEn": "Nahhalin",
+      "aliases": [
+        "Nahalin",
+        "Nahaline"
+      ],
+      "governorate": "bethlehem",
+      "locationDescription": "Village southwest of Bethlehem city in Bethlehem Governorate.",
+      "latitude": null,
+      "longitude": null,
+      "elevationM": null,
+      "landAreaKm2": null,
+      "nameOrigin": null,
+      "localAffiliation": null,
+      "evidence": [
+        {
+          "source": "nahhalin-profile",
+          "section": "Printed p.4, Location and Physical Characteristics",
+          "fields": [
+            "nameAr",
+            "nameEn",
+            "governorate",
+            "locationDescription"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "husan",
+      "nameAr": "حوسان",
+      "nameEn": "Husan",
+      "aliases": [
+        "Hussan"
+      ],
+      "governorate": "bethlehem",
+      "locationDescription": "Village west of Bethlehem city in Bethlehem Governorate.",
+      "latitude": null,
+      "longitude": null,
+      "elevationM": null,
+      "landAreaKm2": null,
+      "nameOrigin": null,
+      "localAffiliation": null,
+      "evidence": [
+        {
+          "source": "husan-profile",
+          "section": "Printed p.4, Location and Physical Characteristics",
+          "fields": [
+            "nameAr",
+            "nameEn",
+            "governorate",
+            "locationDescription"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "wadi-fukin",
+      "nameAr": "وادي فوكين",
+      "nameEn": "Wadi Fukin",
+      "aliases": [
+        "Wadi Foukin",
+        "Wadi Fukine",
+        "وادي فوقين"
+      ],
+      "governorate": "bethlehem",
+      "locationDescription": "Village west of Bethlehem city in Bethlehem Governorate.",
+      "latitude": null,
+      "longitude": null,
+      "elevationM": null,
+      "landAreaKm2": null,
+      "nameOrigin": null,
+      "localAffiliation": null,
+      "evidence": [
+        {
+          "source": "wadi-location",
+          "section": "Background, first paragraph",
+          "fields": [
+            "nameAr",
+            "nameEn",
+            "governorate",
+            "locationDescription"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "al-walaja",
+      "nameAr": "الولجة",
+      "nameEn": "Al-Walaja",
+      "aliases": [
+        "Al Walaja",
+        "al-Walajah"
+      ],
+      "governorate": "bethlehem",
+      "locationDescription": "Village northwest of Bethlehem city, in the western part of Bethlehem Governorate.",
+      "latitude": null,
+      "longitude": null,
+      "elevationM": null,
+      "landAreaKm2": null,
+      "nameOrigin": null,
+      "localAffiliation": null,
+      "evidence": [
+        {
+          "source": "bethlehem-villages",
+          "section": "Al-Walaja section, opening location paragraph",
+          "fields": [
+            "nameAr",
+            "nameEn",
+            "governorate",
+            "locationDescription"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "ein-qiniya",
+      "nameAr": "عين قينيا",
+      "nameEn": "Ein Qiniya",
+      "aliases": [
+        "'Ein Qiniya",
+        "Ayn Kiniya",
+        "Ayn Kinya",
+        "Ein Qinya"
+      ],
+      "governorate": "ramallah",
+      "locationDescription": "Village west of Ramallah city in Ramallah and Al-Bireh Governorate.",
+      "latitude": null,
+      "longitude": null,
+      "elevationM": null,
+      "landAreaKm2": null,
+      "nameOrigin": null,
+      "localAffiliation": null,
+      "evidence": [
+        {
+          "source": "ein-qiniya-profile",
+          "section": "Printed p.4, Location and Physical Characteristics",
+          "fields": [
+            "nameAr",
+            "nameEn",
+            "governorate",
+            "locationDescription"
+          ]
+        },
+        {
+          "source": "cec-governorates",
+          "section": "Ramallah & Al-Bireh locality row: Ein Qiniya",
+          "fields": [
+            "governorate"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "aboud",
+      "nameAr": "عابود",
+      "nameEn": "Aboud",
+      "aliases": [
+        "'Abud",
+        "Abud"
+      ],
+      "governorate": "ramallah",
+      "locationDescription": "Village northwest of Ramallah city in Ramallah and Al-Bireh Governorate.",
+      "latitude": null,
+      "longitude": null,
+      "elevationM": null,
+      "landAreaKm2": null,
+      "nameOrigin": null,
+      "localAffiliation": null,
+      "evidence": [
+        {
+          "source": "aboud-profile",
+          "section": "Printed p.5, Location and physical characteristics",
+          "fields": [
+            "nameAr",
+            "nameEn",
+            "governorate",
+            "locationDescription"
+          ]
+        },
+        {
+          "source": "cec-governorates",
+          "section": "Ramallah & Al-Bireh locality row: Aboud",
+          "fields": [
+            "governorate"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "dura-al-qari",
+      "nameAr": "دورا القرع",
+      "nameEn": "Dura Al-Qari’",
+      "aliases": [
+        "Dura al Qar'",
+        "Dura el Qar’",
+        "Dura al-Qari"
+      ],
+      "governorate": "ramallah",
+      "locationDescription": "Village northeast of Ramallah city in Ramallah and Al-Bireh Governorate.",
+      "latitude": null,
+      "longitude": null,
+      "elevationM": null,
+      "landAreaKm2": null,
+      "nameOrigin": null,
+      "localAffiliation": null,
+      "evidence": [
+        {
+          "source": "dura-profile",
+          "section": "Printed p.4, Location and Physical Characteristics",
+          "fields": [
+            "nameAr",
+            "nameEn",
+            "governorate",
+            "locationDescription"
+          ]
+        },
+        {
+          "source": "cec-governorates",
+          "section": "Ramallah & Al-Bireh locality row: Dura Al-Qari’",
+          "fields": [
+            "governorate"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "ras-karkar",
+      "nameAr": "رأس كركر",
+      "nameEn": "Ras Karkar",
+      "aliases": [
+        "راس كركر"
+      ],
+      "governorate": "ramallah",
+      "locationDescription": "Village west of Ramallah city in Ramallah and Al-Bireh Governorate.",
+      "latitude": null,
+      "longitude": null,
+      "elevationM": null,
+      "landAreaKm2": null,
+      "nameOrigin": null,
+      "localAffiliation": null,
+      "evidence": [
+        {
+          "source": "ras-karkar-profile",
+          "section": "Printed p.4, Location and Physical Characteristics",
+          "fields": [
+            "nameAr",
+            "nameEn",
+            "governorate",
+            "locationDescription"
+          ]
+        },
+        {
+          "source": "cec-governorates",
+          "section": "Ramallah & Al-Bireh locality row: Ras Karkar",
+          "fields": [
+            "governorate"
+          ]
+        }
+      ]
+    }
+  ],
+  "populations": [
+    {
+      "key": "artas-2007",
+      "village": "artas",
+      "source": "artas-profile",
+      "populationValue": 3663,
+      "referenceYear": 2007,
+      "comparisonContext": "PCBS 2007 census population; locality boundary as reported in ARIJ profile",
+      "section": "Printed p.7, Population",
+      "notes": "Historical 2007 census figure attributed to PCBS by the cited ARIJ profile; not a current count or a projection. Primary PCBS census table was not independently retrieved."
+    },
+    {
+      "key": "nahhalin-2007",
+      "village": "nahhalin",
+      "source": "nahhalin-profile",
+      "populationValue": 6827,
+      "referenceYear": 2007,
+      "comparisonContext": "PCBS 2007 census population; locality boundary as reported in ARIJ profile",
+      "section": "Printed p.7, Population",
+      "notes": "Historical 2007 census figure attributed to PCBS by the cited ARIJ profile; not a current count or a projection. Primary PCBS census table was not independently retrieved."
+    },
+    {
+      "key": "husan-2007",
+      "village": "husan",
+      "source": "husan-profile",
+      "populationValue": 5551,
+      "referenceYear": 2007,
+      "comparisonContext": "PCBS 2007 census population; locality boundary as reported in ARIJ profile",
+      "section": "Printed p.7, Population",
+      "notes": "Historical 2007 census figure attributed to PCBS by the cited ARIJ profile; not a current count or a projection. Primary PCBS census table was not independently retrieved."
+    },
+    {
+      "key": "aboud-2007",
+      "village": "aboud",
+      "source": "aboud-profile",
+      "populationValue": 1959,
+      "referenceYear": 2007,
+      "comparisonContext": "PCBS 2007 census population; locality boundary as reported in ARIJ profile",
+      "section": "Printed p.7, Demography and Population",
+      "notes": "Historical 2007 census figure attributed to PCBS by the cited ARIJ profile; not a current count or a projection. Primary PCBS census table was not independently retrieved."
+    }
+  ],
+  "heritage": [
+    {
+      "key": "battir-terraces",
+      "village": "battir",
+      "source": "unesco-battir",
+      "name": "Battir cultural landscape: terraces and irrigation",
+      "itemType": "cultural_landscape",
+      "description": "Stone agricultural terraces and spring-fed irrigation channels form part of the cultural landscape near Battir; UNESCO describes a traditional system for sharing irrigation water among village families.",
+      "section": "Description; Outstanding Universal Value, Brief synthesis and Integrity",
+      "latitude": null,
+      "longitude": null
+    }
+  ],
+  "gaps": [
+    "All village-centre coordinates are null: the consulted sources identify location/boundaries but no independently verified centre point; UNESCO property coordinates and map grid ticks are not substituted.",
+    "Area, elevation, name origin and local affiliation are omitted rather than mixing incompatible historical measures or competing etymologies.",
+    "Only four explicitly year-labelled PCBS 2007 counts reported by ARIJ are included; no projection or undated population is imported.",
+    "The Bethlehem municipality Husan paragraph gives two distances (7 and 9 km); ARIJ gives 6.5 km. Distances are deliberately omitted from concise directional descriptions.",
+    "Battir population values differ among sources and vintages; no Battir population claim is selected.",
+    "Battir direction differs: Bethlehem Gate says northwest while the municipality archive says southwest. Its imported location therefore states only Bethlehem Governorate and proximity to Bethlehem, without selecting a direction or distance.",
+    "Ramallah tourism site was not directly retrievable (403/cache miss); its undated 2200 for Aboud is not imported. ARIJ records 1959 for 2007 and different straight-line versus travel distances are not conflated.",
+    "ARIJ PDF metadata for several Ramallah reports says Al Khadr Town Profile; actual cover/body village titles were checked instead.",
+    "POICA Wadi Fukin URL and displayed publication date disagree; publicationDate remains null.",
+    "Arabic/English display names follow the requested conventional spellings; aliases support common transcription/diacritic variants, not distinct localities."
+  ]
+}

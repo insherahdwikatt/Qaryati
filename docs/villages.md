@@ -2,7 +2,7 @@
 
 This implements core village identity/geography, public details and search, and
 authorized writes. Examples below are **synthetic test data**, not factual
-information about a Palestinian village. Nothing is seeded into development data.
+information about a Palestinian village. These examples do not trigger an import.
 
 ## Routes and compatibility
 
@@ -62,8 +62,8 @@ not silently trimmed, transliterated or normalized. Whitespace-only nameAr is
 rejected. V1 uses unbounded VARCHAR/TEXT, so no arbitrary string-length cap is
 added. No precision/scale rounding or truncation is introduced. Village names
 are **not globally unique**: the same Arabic/English name may be stored on
-different IDs. The unique alternative-name constraint belongs to a deferred
-feature and is not applied to village identity.
+different IDs. Alternative names have their own implemented duplicate constraint; it is not
+applied to primary village identity.
 
 Unknown JSON fields (including id, roles, verificationStatus, createdAt and
 updatedAt) are rejected with 400 rather than bound to entities. Malformed JSON
@@ -98,7 +98,7 @@ GET `/api/v1/villages/search` accepts:
 
 | Parameter | Default | Rules |
 | --- | --- | --- |
-| q | No name filter | Case-insensitive contains search across nameAr OR nameEn only; leading/trailing search whitespace stripped; blank means no name filter |
+| q | No name filter | Case-insensitive contains search across primary nameAr/nameEn and alternative names; leading/trailing search whitespace stripped; blank means no name filter |
 | governorateId | No affiliation filter | Positive ID, combined with q using AND; an unknown filter ID produces an empty result, not a missing-reference error |
 | page | 0 | Zero-based integer, minimum 0 |
 | size | 20 | Integer 1–100; implementation API bound, not an instructor-mandated value |
@@ -114,8 +114,8 @@ Search is implemented with JPA Specifications and bound values, not SQL string
 concatenation or in-memory filtering. `%`, `_` and backslash are escaped and
 treated **literally**, not as client-defined LIKE patterns. Case folding uses
 database lower() with a Locale.ROOT-folded input; there is no accent, Arabic
-spelling/diacritic or transliteration normalization. Alternative-name and neighbor
-tables are not searched. Blank q with a governorate still applies the filter.
+spelling/diacritic or transliteration normalization. Alternative names are included through an EXISTS predicate; neighbor relationships
+are not searched. Blank q with a governorate still applies the filter.
 
 Sorting and paging happen in PostgreSQL. For name sorting, ascending id is always
 the unique secondary tie-breaker, even when the primary direction is desc.
@@ -148,7 +148,7 @@ village appears once, with the best matching name (prefix matches before substri
 matches, primary names before alternatives). `q` is required (1–100 characters after
 validation, matched literally, case-insensitively with `ILIKE`); `limit` is 1–20,
 default 10. It is implemented by the native query `VillageRepository.suggestByAnyName`,
-which uses a `JOIN LATERAL` ranking subquery that JPQL cannot express; see
+which matches names first and uses PostgreSQL `DISTINCT ON` to select the best match per village; see
 [database.md](database.md#9-native-sql-queries).
 
 ## Write policy and enforcement
@@ -193,13 +193,14 @@ rollback. The response is:
 Create and PUT also flush inside their transaction. A governorate missing at
 lookup, or removed before persistence triggers its identified FK, maps to 404.
 Other database errors are not automatically reclassified. The ordinary persistence
-path uses JPA; native SQL appears only in isolated test fixtures for unimplemented
-dependent models. Phase 6 records same-transaction CREATE/UPDATE/DELETE history
+write path uses JPA; native SQL is also implemented for name suggestions and
+approved population summaries. Phase 6 records same-transaction CREATE/UPDATE/DELETE history
 and retains it after deletion, using V1's generic target references without a
 target FK. No audit records are deleted. See [Source/provenance/audit](sources-provenance-audit.md).
 
 V1 is unchanged. Phase 5 needed no new index/migration; Phase 6 adds only V2 for
-source associations. No substring-search performance improvement is claimed.
+source associations. V8 and the suggest query rewrite have measured results in [performance.md](performance.md);
+search itself remains unchanged.
 Phase 6 now locks village update/delete rows to capture consistent audit states.
 No optimistic version/ETag is added; serialized authorized replacements still
 apply the caller's complete replacement representation.
@@ -266,17 +267,17 @@ Use a unique marker instead of P5-DEMO if running repeatedly.
 
 | Source | Evidence / boundary |
 | --- | --- |
-| requirements.md FR-01, FR-02; use-cases UC-01/02 | Core identity/geographic DTOs, details, names search, governorate filter and database pagination/sorting; alternative names and composite related-resource details deferred |
+| requirements.md FR-01, FR-02; use-cases UC-01/02 | Core identity/geographic DTOs, details, names search, governorate filter and database pagination/sorting; alternative names and directed neighbors implemented; composite details remain separate endpoints |
 | requirements.md API-01 | Versioned routes, validation, stable response DTOs, statuses/Location and manual API examples |
-| requirements.md FR-07; authorization.md | Request and service authorization; ADMINISTRATOR fallback is explicitly provisional, not an approved instructor policy; audit/review remain deferred |
+| requirements.md FR-07; authorization.md | Request and service authorization; ADMINISTRATOR fallback is explicitly provisional, not an approved instructor policy; transactional auditing and separate content review are implemented |
 | requirements.md DATA-01, NFR-01; ADR-002 | Service transactions, ORM Specifications, FK-preserving deletion and governorate module entry point; no checkbox-only native SQL or schema changes |
 | requirements.md NFR-03 | Real-session/persisted-role integration tests and isolated PostgreSQL fixtures |
 | V1 migration; database.md village constraints | Nonblank name, nullable governorate, coordinate/area ranges and all dependency FK constraints |
 
 The original instructor specification/rubric is unavailable; full compliance
 cannot be independently verified. Requirements documents are not rewritten to
-fit this implementation. The core details DTO does not claim to include deferred
-population, heritage, neighbor, source or audit data.
+fit this implementation. The core details DTO does not embed population, heritage, neighbor, source or audit
+data; these implemented resources have separate endpoints.
 
 With Java 21 and Docker Desktop running:
 
@@ -331,15 +332,9 @@ Changed-file manifest:
 - Updated documentation: README.md, docs/authorization.md, docs/authentication.md,
   docs/api-errors.md and docs/architecture.md. No requirements or migrations changed.
 
-Deferred: final contributor/verifier write grants, ownership/review/conflicting
-information policy, population/history/heritage/community APIs,
-alternative-name/neighbor CRUD or search, external integration, frontend,
-performance measurement, and automatic session authority refresh. No standalone
-new architecture ADR is needed for this incremental application-module work.
-Phase 6 implements source/provenance APIs and current village auditing separately
-in ADR-004; these are no longer deferred. Field-level provenance and auditing
-future operations remain distinct later work.
-Phase 7 now implements the separate [population API](population.md), including
-record evidence/review/conflicts and auditing; population is no longer deferred.
-Village CRUD permissions and core response contracts remain unchanged. Population
-dependencies, including reviewed/rejected/legacy evidence, block village deletion.
+Current limits: broader village write grants remain a team decision; there is no
+composite details response or immediate session-authority refresh. Names/neighbors,
+reviewed population/history/heritage/economy/facilities, external geocoding and
+performance measurements are implemented; see [handoff](team-handoff.md). Field-level
+provenance and automatic conflict resolution are not claimed. Frontend is optional.
+Population evidence and other dependent rows continue to block village deletion.
