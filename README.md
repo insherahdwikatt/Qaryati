@@ -48,7 +48,7 @@ Implemented backend functionality includes:
 - Database-backed session authentication and CSRF protection.
 - Explicit route authorization and method-level permission checks.
 - Audit records for supported changes and review decisions.
-- Flyway database migrations through V7.
+- Flyway database migrations through V8.
 - Docker Compose setup for Spring Boot and PostgreSQL.
 - Paginated and sortable village collection.
 - Native SQL queries: name suggestions across primary and alternative names,
@@ -74,9 +74,17 @@ Verification on 2026-10-25:
 Verification on 2026-11-26: 363 automated tests passed with zero failures,
 errors, or skips (`.\mvnw.cmd test`, Java 21, Docker Desktop).
 
-Performance measurements remain outstanding: [docs/performance.md](docs/performance.md)
-is a template until the k6 scenarios are run. Test counts do not represent a
-project completion percentage.
+The [performance report](docs/performance.md) records k6 runs on 2026-11-26:
+about 100 read requests/s and 9.7 write requests/s with zero reported errors.
+Suggest p95 fell from 19.26 to 8.42 ms; the back-to-back comparison was 32.25
+to 8.42 ms. These synthetic laptop runs include think time, host drift and query
+plan caveats; they are not capacity estimates. Raw exports are Git-ignored and
+were unavailable during this documentation review; results were not reproduced.
+
+Previous verification on 2026-11-29 recorded a successful package run with
+**379 tests**, zero failures/errors/skips, and JAR creation. See the
+[starter-data verification record](docs/starter-data.md). This was a previous run,
+not a newly executed check. Test counts are not a completion percentage.
 
 ## API Overview
 
@@ -329,7 +337,7 @@ docker compose up -d --build
 | --- | --- | --- |
 | `dev` (default) | Local development and Compose | Database defaults to `localhost:5433` (Compose host port); CORS allows `localhost:3000` and `localhost:5173`; DEBUG logs for `com.qaryati` |
 | `test` | Automated tests (activated by `src/test/resources`) | Testcontainers database only; caching and rate limiting off (re-enabled in their own tests); geocoding never reaches the internet |
-| `prod` | Deployments | Database URL, username and password are required; secure cookies; JSON (ECS) logs; Swagger UI off |
+| `prod` | Deployments | Database URL, username and password are required; secure-cookie default true (Compose overrides it unless explicitly set); JSON (ECS) logs; Swagger UI off |
 
 Select a profile with `SPRING_PROFILES_ACTIVE` (Compose passes it, default `dev`).
 All environment-specific settings are environment variables; none hold secrets in Git.
@@ -374,13 +382,14 @@ the current security configuration and services. Unmatched routes are denied.
 
 | Version | Purpose |
 | --- | --- |
-| V1 | Initial schema |
-| V2 | Provenance and audit changes |
-| V3 | Population workflow and legacy handling |
-| V4 | History review workflow |
-| V5 | Heritage review workflow |
-| V6 | Economic activity sources and review workflow |
-| V7 | Facility sources and review workflow |
+| V1 | Initial schema (`V1__initial_schema.sql`) |
+| V2 | Village-source association table (`V2__village_sources.sql`) |
+| V3 | Population workflow and legacy handling (`V3__population_review.sql`) |
+| V4 | History review workflow (`V4__history_review.sql`) |
+| V5 | Heritage review workflow (`V5__heritage_review.sql`) |
+| V6 | Economic activity sources and review (`V6__economic_activity_review.sql`) |
+| V7 | Facility sources and review (`V7__facility_review.sql`) |
+| V8 | Village-name trigram indexes (`V8__village_name_trigram_indexes.sql`) |
 
 Applied migration files must not be edited. Add a new migration for later
 schema changes.
@@ -446,6 +455,22 @@ Replace `YOUR_BRANCH` with your actual branch name.
 
 ## Documentation
 
+For a small **real curated Palestinian village dataset**, separate from synthetic
+performance fixtures, see [Starter data](docs/starter-data.md). It includes an
+explicit local Docker import command, verified references, safe reruns and the
+existing separate-reviewer workflow. It is never imported on normal app startup.
+
+After the guide's environment and existing-administrator prerequisites, run:
+
+```powershell
+docker compose -f compose.yaml -f compose.starter.yaml --profile starter run --build --rm starter
+```
+
+Imported reviewable claims start `PENDING`. Another eligible local account must
+review them; local approvals are not distributed through Git. Coordinates and
+several optional fields remain null; starter data is not complete module content.
+Synthetic `SEED-` performance fixtures are separate from curated real facts.
+
 - [API errors and validation](docs/api-errors.md)
 - [Authentication](docs/authentication.md)
 - [Authorization](docs/authorization.md)
@@ -453,9 +478,10 @@ Replace `YOUR_BRANCH` with your actual branch name.
 - [Sources, provenance and auditing](docs/sources-provenance-audit.md)
 - [Population API](docs/population.md)
 - [Architecture](docs/architecture.md) and [database design and ERD](docs/database.md)
-- [Performance testing report (template)](docs/performance.md) and [k6 scripts](perf/README.md)
+- [Performance testing report](docs/performance.md) and [k6 scripts](perf/README.md)
 - [ADR-006: External geocoding](docs/adr/ADR-006-external-geocoding.md)
 - [Team handoff](docs/team-handoff.md)
+- [Curated starter data and import](docs/starter-data.md)
 
 Some linked guides describe earlier milestones and may not yet cover the
 new content modules. Use this README alongside the current controllers,
@@ -463,13 +489,24 @@ request/response classes, migrations, and tests.
 
 ## Remaining Work
 
-- Running the k6 scenarios and recording measurements, bottlenecks, and a
-  before/after improvement in [docs/performance.md](docs/performance.md).
+- Retain raw k6 samples, summary JSON, logs, versions and run settings outside Git.
+  Independently reproduce results when needed; larger-scale index behavior and
+  search optimization remain unmeasured work.
 - Team confirmation of provisional choices: geocoding provider and limits,
   rate-limit values, CORS origins, and administrator-only geocoding.
 - Expanded API examples and documentation for the newer modules.
-- Updated diagrams, team handoff, and requirement-by-requirement verification.
+- Check exact generated OpenAPI statuses, schemas and protected GET permissions
+  against runtime behavior; these were not verified during this review.
+- Complete missing sourced coordinates and optional content with separate review.
+- Confirm instructor acceptance and team-process evidence against the original
+  specification. Frontend/cloud deployment remain optional; user administration
+  and immediate session-authority refresh are not implemented.
 - Further operational and security work identified during final review.
 
 Remaining work should be assigned across the team before claiming overall
 project completion.
+
+Compose currently passes `QARYATI_SESSION_COOKIE_SECURE=false` by default,
+overriding the prod profile's `true` default. An HTTPS deployment must explicitly
+set it to `true` and verify TLS/proxy configuration and trusted forwarded headers.
+Selecting `prod` alone is insufficient.

@@ -8,7 +8,7 @@ adds restricted source/provenance operations and audit reads; see
 [population review and approved-only public history](population.md), with the
 explicit provisional permissions below. See also [Village API](villages.md).
 
-The working tree was clean on branch Raya at inspection. No schema or account
+The Phase 4 inspection recorded a clean working tree on Raya. No schema or account
 data changes were required for Phase 4. Phase 6 adds only the V2 association schema,
 not account changes. The original instructor specification/rubric is not
 available; full compliance cannot be verified against that original source.
@@ -19,7 +19,7 @@ available; full compliance cannot be verified against that original source.
   requires appropriate statuses and structured errors; NFR-01/02/03 cover module
   boundaries, security and tests. It does not assign every role to every action.
 - `use-cases.md` actors, UC-01/02/06 and cross-cutting rules describe public
-  reading; UC-03 through UC-11 describe proposed actors for future operations.
+  reading; UC-03 through UC-11 describe proposed actors, not current operation grants.
   That document explicitly leaves final roles, ownership and transitions open.
 - `database.md` sections 4.1–4.3, the V1 migration, AccountProvisioner and
   DatabaseUserDetailsService define the existing identity/role implementation.
@@ -51,7 +51,7 @@ its own profile and the previously authenticated infrastructure reads.
 | Operation | Anonymous | C | V | A | Authenticated, no roles | Conditions/source |
 | --- | --- | --- | --- | --- | --- | --- |
 | GET `/api/v1/governorates` | Allowed, 200 | Allowed | Allowed | Allowed | Allowed | Existing public contract; UC-01 / authentication.md |
-| GET `/api/v1/villages` | Allowed, 200 | Allowed | Allowed | Allowed | Allowed | Existing public contract; UC-01; empty array remains successful |
+| GET `/api/v1/villages` | Allowed, 200 | Allowed | Allowed | Allowed | Allowed | Paginated envelope; empty content remains successful |
 | GET `/api/v1/villages/search` | Allowed, 200 | Allowed | Allowed | Allowed | Allowed | Implemented database search/filter/page/sort; UC-01 / API-01 |
 | GET `/api/v1/villages/{id}` | Allowed | Allowed | Allowed | Allowed | Allowed | Implemented core details; 200 or 404; UC-02 / FR-01/02 |
 | POST `/api/v1/villages` | 401* | 403* | 403* | Allowed, 201 | 403* | ADMINISTRATOR fallback requiring policy confirmation; Phase 5 instruction |
@@ -86,9 +86,8 @@ login permit-all matchers does not block those POSTs.
 Unmatched paths include GET `/api/v1/unknown`, GET `/api/v1/villages/1/extra`,
 POST `/api/v1/villages/1/archive`, POST `/api/v1/auth/register`, `/actuator` discovery,
 `/actuator/env`, nested health paths and paths adjacent to the allowlisted ones.
-ADMINISTRATOR has no bypass. HEAD/OPTIONS and other methods are not implicitly
-authorized by a GET rule; any future protocol/CORS requirement needs an explicit
-policy. No wildcard API or Actuator grants are used.
+ADMINISTRATOR has no bypass. HEAD and other methods are not implicitly authorized by a GET rule; configured
+CORS preflights are handled separately by the CORS filter. No wildcard API or Actuator grants are used.
 
 Servlet ERROR dispatches can render the container's existing error handler.
 This trusted server dispatch type cannot be set by a network client. Direct
@@ -102,29 +101,36 @@ is incorrectly assigned an end-user role guard that would break startup/login.
 They remain outside the request matrix; provisioning is disabled by default and
 cannot alter existing users.
 
-## Future permissions: proposed only, not implemented
+## Current related-module permissions
 
-Every operation below is **deferred**. “Proposed” records an actor in the draft
-use cases, not an approved grant. Unspecified sensitive permissions remain denied
-until reviewed. No API/service operation is created to demonstrate these rows.
+These are implemented team policies, not instructor-prescribed role grants.
 
-| Planned operation | Anonymous | CONTRIBUTOR | VERIFIER | ADMINISTRATOR | Ownership/state gaps | Source |
-| --- | --- | --- | --- | --- | --- | --- |
-| Composite related-resource details | Proposed public | Proposed public | Proposed public | Proposed public | Core village details and separate population history exist; broader composition deferred | UC-02 |
-| History/heritage writes | Denied | Proposed actor | Proposed actor | Unspecified; deny | Verification/conflict policy unresolved | UC-07 |
-| Agriculture/facility writes | Denied | Proposed actor | Unspecified; deny | Proposed actor | Final operation permissions unresolved | UC-08 |
-| External geographic lookup | Denied unless future policy explicitly permits | Unresolved | Unresolved | Unresolved | User versus internal trigger and persistence workflow unresolved | UC-09 |
-| Verify/reject other content submissions | Denied | Unspecified; deny | Proposed actor | Proposed actor | Population has its own explicit Phase 7 state machine; other modules deferred | UC-10 |
-| Manage user roles | Denied | Denied | Denied | Proposed actor | Assignment restrictions and administrative boundaries unresolved | UC-11 |
+| Operation | Current rule |
+| --- | --- |
+| Alternative names and directed neighbors | Public GET; ADMINISTRATOR writes |
+| History, heritage, economy, facilities | Public visibility-filtered GET; any authenticated persisted actor creates and updates own PENDING records |
+| Review those four content modules | ADMINISTRATOR only; no self-review |
+| Population create/update/correct | CONTRIBUTOR or ADMINISTRATOR; ownership/state checks apply |
+| Population review/private reviewer visibility | VERIFIER or ADMINISTRATOR; no self-review |
+| Geocode lookup/apply | ADMINISTRATOR |
+| Source and village-source reads/writes, audit query | ADMINISTRATOR |
+| Minimal source-reference lookup | CONTRIBUTOR, VERIFIER or ADMINISTRATOR |
+| Manage users/roles through HTTP | Not implemented |
+| Composite village response containing related modules | Not implemented; use separate resource endpoints |
 
-Village create/update/delete now exist under the restrictive fallback above.
-The proposed contributor/verifier actors in UC-03/04 do not override that fallback;
-broader grants, ownership, deletion retention and review-state policy require
-confirmation. Names are not made globally unique. No ownership or record-state authorization checks are claimed for nonexistent
-operations. The only current identity condition is `/me` returning the principal
-selected by Spring Security, not a client-supplied user ID. Phase 6 additionally
-uses the stable account ID in the session principal for audit attribution; it
-does not trust actor fields or re-resolve a potentially reused login name.
+Population filtering uses `status`; other reviewed content uses `verificationStatus`.
+For the four content modules, ADMINISTRATOR sees private records; other actors see
+approved plus their own content. VERIFIER alone is not a reviewer there. Population
+has correction lineage; those four modules have no correction/delete endpoint.
+
+OpenAPI/Swagger GET routes are public when enabled. Generated protected GET security
+metadata still needs checking against SecurityConfig; documentation availability
+does not make protected application reads public. Actuator info is exposed by
+default in dev, but prod exposes only health. Exact-origin credentialed CORS is
+implemented; allowed preflight requests are handled by the CORS filter.
+
+The explicit [starter importer](starter-data.md) authenticates an existing enabled
+administrator and creates PENDING claims. Local approvals are not distributed by Git.
 
 ## Enforcement and future module integration
 
@@ -260,13 +266,10 @@ an existing contributor's roles. The isolated role probes still have no business
 meaning; production role grants are the explicit operation matrix above, including
 the separate provisional Phase 7 ownership and review rules.
 
-## Deferred work
+## Remaining policy and operational work
 
-Final broader business-role grants, ownership, self-review/state restrictions, role
-administration and immediate session revocation remain unresolved until their
-features and policies exist. Population now has the explicitly provisional Phase 7
-ownership/state/self-review rules above; this does not grant writes to other modules.
-Broader source visibility, review for other content, additional audit coverage/retention,
-frontend work, new auth mechanisms and permissive CORS are outside this phase.
-The current applicable authorization work is implemented; future business
-authorization is not claimed complete.
+Broader village write grants, source visibility, audit retention and user/role
+administration remain team decisions. Immediate session-authority refresh is not
+implemented. Ownership, state restrictions and no-self-review are implemented for
+population and the four reviewed-content modules; their reviewer grants differ
+as documented above. Frontend and cloud deployment remain optional scope.
