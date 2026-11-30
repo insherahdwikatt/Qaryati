@@ -13,6 +13,7 @@ account are replaced. Do not send Basic credentials: retain the session cookie.
 | POST `/api/v1/auth/login` | CSRF token + cookie; form-urlencoded `username`, `password` | 200 `{username, roles}` and authenticated session |
 | GET `/api/v1/auth/me` | Authenticated session | 200 `{username, roles}` |
 | POST `/api/v1/auth/logout` | CSRF token + cookie | 204, session invalidated, cookie expired |
+| POST `/api/v1/auth/register` | Public with valid CSRF token; JSON username and password | 201 `{username, roles}` |
 
 GET `/api/v1/governorates` and GET `/api/v1/villages` remain public and return
 their existing JSON arrays. Phase 4 explicitly permits authenticated GETs to
@@ -24,7 +25,7 @@ writes with CSRF, under a documented provisional fallback; see [Village API](vil
 Phase 6 adds administrator-only source/provenance operations and audit reads;
 the session principal now retains a stable persisted account ID for attribution.
 Authentication, CSRF and the existing profile response fields remain unchanged.
-No registration, user-admin or role-management route has been added. Login and logout are handled
+Public user registration is supported through POST /api/v1/auth/register. Newly registered users receive the CONTRIBUTOR role. Public user-administration and role-management routes are not supported. Login and logout are handled
 by Spring Security filters, not business controllers. GET on a login path is not
 an HTML login page.
 
@@ -240,3 +241,87 @@ or rate limiter. Use HTTPS and set QARYATI_SESSION_COOKIE_SECURE=true for deploy
 do not log authentication request bodies, CSRF tokens or session cookies. Avoid
 Spring Security TRACE, Hibernate bind-value logging and HTTP body tracing for
 credential traffic. Multi-instance session storage is not implemented.
+
+## Public User Registration
+
+Endpoint: `POST /api/v1/auth/register`
+
+Content-Type: `application/json`
+
+### Request Example
+
+    {
+        "username": "new-contributor",
+        "password": "ExamplePassword123!"
+    }
+
+### Successful Response (201 Created)
+
+    {
+        "username": "new-contributor",
+        "roles": ["CONTRIBUTOR"]
+    }
+
+Registration creates an enabled user account but does
+not automatically authenticate the user. The user must
+log in through the existing authentication endpoint.
+
+### Validation Rules
+
+- Username length: 3–50 characters.
+- Usernames support letters, numbers, dots, underscores
+  and hyphens.
+- Password length: 8–72 characters, with a maximum
+  of 72 UTF-8 bytes.
+- Duplicate usernames are rejected.
+- Unsupported request fields are rejected.
+
+### Error Responses
+
+| Status | Reason |
+| --- | --- |
+| 400 | Invalid input or unsupported fields |
+| 403 | Missing or invalid CSRF token |
+| 409 | Username or data conflict |
+| 415 | Unsupported content type |
+| 429 | Rate limit exceeded |
+
+### Security Decisions
+
+- Passwords are hashed using BCrypt.
+- Passwords and hashes are never returned.
+- Registration assigns only the CONTRIBUTOR role.
+- Clients cannot assign administrative privileges.
+- CSRF protection remains enabled.
+- Registration shares the login rate-limit bucket.
+- Account creation runs inside a database transaction.
+- Authentication responses use Cache-Control: no-store.
+
+### Architecture
+
+Registration follows the existing layered architecture:
+
+- RegistrationController handles HTTP requests and responses.
+- RegistrationRequest defines the input contract and validation.
+- RegistrationService handles business rules and transactions.
+- Repositories handle persistence.
+
+This separation improves cohesion, maintainability and
+testability while preserving the existing API contract.
+
+### Integration Testing
+
+RegistrationApiTest covers six scenarios:
+
+1. Successful registration, password hashing and login.
+2. Duplicate username rejection.
+3. Short password rejection.
+4. Privilege escalation prevention.
+5. CSRF protection.
+6. BCrypt UTF-8 byte-limit validation.
+
+Tests use an isolated PostgreSQL Testcontainer.
+
+Run the tests using:
+
+    .\mvnw.cmd "-Dtest=RegistrationApiTest" test
