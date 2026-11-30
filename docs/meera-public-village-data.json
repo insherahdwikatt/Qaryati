@@ -1,0 +1,729 @@
+﻿{
+    "exportedAt":  "2026-11-30",
+    "governorates":  [
+                         {
+                             "value":  [
+                                           {
+                                               "nameAr":  "Ø¨ÙØª ÙØ­Ù\u0085",
+                                               "nameEn":  "Bethlehem",
+                                               "createdAt":  "2026-11-30T16:26:37.689825Z",
+                                               "id":  1
+                                           },
+                                           {
+                                               "nameAr":  "Ø±Ø§Ù\u0085 Ø§ÙÙÙ ÙØ§ÙØ¨ÙØ±Ø©",
+                                               "nameEn":  "Ramallah and Al-Bireh",
+                                               "createdAt":  "2026-11-30T16:26:37.689825Z",
+                                               "id":  2
+                                           }
+                                       ],
+                             "Count":  2
+                         }
+                     ],
+    "villages":  [
+                     {
+                         "history-entries":  [
+                                                 {
+                                                     "id":  1,
+                                                     "villageId":  1,
+                                                     "source":  {
+                                                                    "id":  11,
+                                                                    "title":  "Palestine: Land of Olives and Vines â Cultural Landscape of Southern Jerusalem, Battir",
+                                                                    "sourceType":  "website",
+                                                                    "publicationDate":  null
+                                                                },
+                                                     "entryType":  "Cultural history",
+                                                     "title":  "Ø¥Ø¯Ø±Ø§Ø¬ Ø¨ØªÙØ± Ø¹ÙÙ ÙØ§Ø¦Ù\u0085Ø© Ø§ÙØªØ±Ø§Ø« Ø§ÙØ¹Ø§ÙÙ\u0085Ù",
+                                                     "description":  "Ø£Ø¯Ø±Ø¬Øª Ø§ÙÙÙÙØ³ÙÙ Ø§ÙÙ\u0085Ø´ÙØ¯ Ø§ÙØ«ÙØ§ÙÙ Ø§ÙØ²Ø±Ø§Ø¹Ù ÙÙ Ù\u0085ÙØ·ÙØ© Ø¨ØªÙØ± Ø¹ÙÙ ÙØ§Ø¦Ù\u0085Ø© Ø§ÙØªØ±Ø§Ø« Ø§ÙØ¹Ø§ÙÙ\u0085Ù Ø¹Ø§Ù\u0085 2014.",
+                                                     "eventDate":  null,
+                                                     "eventYear":  2014,
+                                                     "verificationStatus":  "APPROVED",
+                                                     "version":  1,
+                                                     "createdAt":  "2026-11-30T17:18:35.027093Z",
+                                                     "updatedAt":  "2026-11-30T17:37:42.796534Z",
+                                                     "createdBy":  null,
+                                                     "reviewedBy":  null,
+                                                     "reviewedAt":  null,
+                                                     "decisionReason":  null
+                                                 }
+                                             ],
+                         "village":  {
+                                         "id":  1,
+                                         "governorateId":  1,
+                                         "nameAr":  "Ø¨ØªÙØ±",
+                                         "nameEn":  "Battir",
+                                         "nameOrigin":  "ÙÙÙØ§Ù Ø¥ÙÙØ§ Ù\u0085Ø´ØªÙØ© Ù\u0085Ù Ø§ÙÙÙÙ\u0085Ø© Ø§ÙÙÙÙÙÙÙØ© Ø¨Ø§ØªØ§Ø±Ø§Ø Ø£Ù Ù\u0085Ù Ø¨ÙØª Ø§ÙØ·ÙØ±",
+                                         "localAffiliation":  "Ø¨ÙØ¯ÙØ© Ø¨ØªÙØ±",
+                                         "locationDescription":  "ØªÙØ¹ Ø´Ù\u0085Ø§Ù ØºØ±Ø¨ Ù\u0085Ø¯ÙÙØ© Ø¨ÙØª ÙØ­Ù\u0085Ø ÙØªØªÙ\u0085ÙØ² Ø¨Ø§ÙÙ\u0085Ø¯Ø±Ø¬Ø§Øª Ø§ÙØ²Ø±Ø§Ø¹ÙØ© Ø§ÙØ­Ø¬Ø±ÙØ© ÙÙÙØ§Ø¨ÙØ¹ Ø§ÙÙ\u0085ÙØ§Ù Ø§ÙØ·Ø¨ÙØ¹ÙØ© ÙØ£ÙØ¸Ù\u0085Ø© Ø§ÙØ±Ù Ø§ÙØªÙÙÙØ¯ÙØ©Ø ÙÙØ¯ Ø£Ø¯Ø±Ø¬ Ù\u0085Ø´ÙØ¯ÙØ§ Ø§ÙØ«ÙØ§ÙÙ Ø¶Ù\u0085Ù ÙØ§Ø¦Ù\u0085Ø© Ø§ÙØªØ±Ø§Ø« Ø§ÙØ¹Ø§ÙÙ\u0085Ù ÙÙÙÙÙØ³ÙÙ Ø¹Ø§Ù\u0085 2014.",
+                                         "latitude":  31.71945,
+                                         "longitude":  35.14103,
+                                         "elevationM":  632,
+                                         "landAreaKm2":  6.681
+                                     },
+                         "population-records":  [
+                                                    {
+                                                        "id":  5,
+                                                        "villageId":  1,
+                                                        "populationValue":  4696,
+                                                        "referenceYear":  2017,
+                                                        "referenceDate":  null,
+                                                        "comparisonContext":  "Total population of the PCBS locality, both sexes, including census undercount estimates.",
+                                                        "citationDetails":  "PCBS 2017 census, printed page 53.",
+                                                        "source":  {
+                                                                       "id":  13,
+                                                                       "title":  "PHC 2017: Main Indicators by Locality Type",
+                                                                       "sourceType":  "report",
+                                                                       "publicationDate":  null
+                                                                   },
+                                                        "status":  "APPROVED",
+                                                        "revision":  0,
+                                                        "supersedesId":  null
+                                                    }
+                                                ],
+                         "facilities":  [
+
+                                        ],
+                         "heritage-items":  [
+                                                {
+                                                    "id":  1,
+                                                    "villageId":  1,
+                                                    "source":  {
+                                                                   "id":  11,
+                                                                   "title":  "Palestine: Land of Olives and Vines â Cultural Landscape of Southern Jerusalem, Battir",
+                                                                   "sourceType":  "website",
+                                                                   "publicationDate":  null
+                                                               },
+                                                    "name":  "Battir cultural landscape: terraces and irrigation",
+                                                    "itemType":  "cultural_landscape",
+                                                    "description":  "Stone agricultural terraces and spring-fed irrigation channels form part of the cultural landscape near Battir; UNESCO describes a traditional system for sharing irrigation water among village families. [Description; Outstanding Universal Value, Brief synthesis and Integrity; accessed 2026-11-29]",
+                                                    "latitude":  null,
+                                                    "longitude":  null,
+                                                    "verificationStatus":  "APPROVED",
+                                                    "version":  1,
+                                                    "createdAt":  "2026-11-30T16:26:37.689825Z",
+                                                    "updatedAt":  "2026-11-30T17:37:48.596322Z",
+                                                    "createdBy":  null,
+                                                    "reviewedBy":  null,
+                                                    "reviewedAt":  null,
+                                                    "decisionReason":  null
+                                                }
+                                            ],
+                         "economic-activities":  [
+                                                     {
+                                                         "id":  1,
+                                                         "villageId":  1,
+                                                         "source":  {
+                                                                        "id":  13,
+                                                                        "title":  "PHC 2017: Main Indicators by Locality Type",
+                                                                        "sourceType":  "report",
+                                                                        "publicationDate":  null
+                                                                    },
+                                                         "name":  "Ø§ÙÙ\u0085ÙØ´Ø¢Øª Ø§ÙØ§ÙØªØµØ§Ø¯ÙØ© - ØªØ¹Ø¯Ø§Ø¯ 2017",
+                                                         "activityType":  "Economic statistics",
+                                                         "description":  "Ø¨ÙØº Ø¹Ø¯Ø¯ Ø§ÙÙ\u0085ÙØ´Ø¢Øª Ø§ÙØ¹Ø§Ù\u0085ÙØ© Ø§ÙÙ\u0085Ø´Ù\u0085ÙÙØ© Ø¨ØªØ¹Ø¯Ø§Ø¯ 2017 ÙÙ ÙØ°Ø§ Ø§ÙØªØ¬Ù\u0085Ø¹ 96 Ù\u0085ÙØ´Ø£Ø©Ø Ø¨Ù\u0085Ø§ ÙØ´Ù\u0085Ù Ø§ÙÙØ·Ø§Ø¹ Ø§ÙØ®Ø§Øµ ÙØ§ÙØ£ÙÙÙ ÙØ§ÙØ´Ø±ÙØ§Øª Ø§ÙØ­ÙÙÙ\u0085ÙØ©. Ø§ÙØ¹Ø¯Ø¯ ØªØ§Ø±ÙØ®Ù ÙÙÙØ³ ØªÙØ¯ÙØ±Ø§ Ø­Ø§ÙÙØ§.",
+                                                         "verificationStatus":  "APPROVED",
+                                                         "version":  1,
+                                                         "createdAt":  "2026-11-30T17:18:33.358988Z",
+                                                         "updatedAt":  "2026-11-30T17:37:54.202668Z",
+                                                         "createdBy":  null,
+                                                         "reviewedBy":  null,
+                                                         "reviewedAt":  null,
+                                                         "decisionReason":  null
+                                                     },
+                                                     {
+                                                         "id":  11,
+                                                         "villageId":  1,
+                                                         "source":  {
+                                                                        "id":  11,
+                                                                        "title":  "Palestine: Land of Olives and Vines â Cultural Landscape of Southern Jerusalem, Battir",
+                                                                        "sourceType":  "website",
+                                                                        "publicationDate":  null
+                                                                    },
+                                                         "name":  "Ø§ÙØ²Ø±Ø§Ø¹Ø© Ø§ÙØªÙÙÙØ¯ÙØ©",
+                                                         "activityType":  "Agriculture",
+                                                         "description":  "ØªØªÙ\u0085ÙØ² Ø§ÙÙ\u0085ÙØ·ÙØ© Ø¨Ø²Ø±Ø§Ø¹Ø© Ø§ÙØ²ÙØªÙÙ ÙØ§ÙØ¹ÙØ¨ ÙØ§ÙØ®Ø¶Ø±Ø§ÙØ§Øª ÙÙ Ø§ÙÙ\u0085Ø¯Ø±Ø¬Ø§Øª Ø§ÙØ²Ø±Ø§Ø¹ÙØ©.",
+                                                         "verificationStatus":  "APPROVED",
+                                                         "version":  1,
+                                                         "createdAt":  "2026-11-30T17:18:35.134762Z",
+                                                         "updatedAt":  "2026-11-30T17:37:58.005396Z",
+                                                         "createdBy":  null,
+                                                         "reviewedBy":  null,
+                                                         "reviewedAt":  null,
+                                                         "decisionReason":  null
+                                                     }
+                                                 ]
+                     },
+                     {
+                         "history-entries":  [
+                                                 {
+                                                     "id":  2,
+                                                     "villageId":  2,
+                                                     "source":  {
+                                                                    "id":  6,
+                                                                    "title":  "Villages",
+                                                                    "sourceType":  "website",
+                                                                    "publicationDate":  "2015-03-30"
+                                                                },
+                                                     "entryType":  "Historical event",
+                                                     "title":  "Ø¥ÙØ´Ø§Ø¡ Ø¯ÙØ± Ø§ÙØ¬ÙØ© Ø§ÙÙ\u0085ÙÙÙØ©",
+                                                     "description":  "Ø£ÙØ´Ø¦ Ø§ÙØ¯ÙØ± Ø¹Ø§Ù\u0085 1901 Ø¨Ø¥Ø´Ø±Ø§Ù Ø±Ø¦ÙØ³ Ø£Ø³Ø§ÙÙØ© Ù\u0085ÙÙØªÙÙÙØ¯ÙÙ.",
+                                                     "eventDate":  null,
+                                                     "eventYear":  1901,
+                                                     "verificationStatus":  "APPROVED",
+                                                     "version":  1,
+                                                     "createdAt":  "2026-11-30T17:18:35.350038Z",
+                                                     "updatedAt":  "2026-11-30T17:35:45.158079Z",
+                                                     "createdBy":  null,
+                                                     "reviewedBy":  null,
+                                                     "reviewedAt":  null,
+                                                     "decisionReason":  null
+                                                 }
+                                             ],
+                         "village":  {
+                                         "id":  2,
+                                         "governorateId":  1,
+                                         "nameAr":  "Ø£Ø±Ø·Ø§Ø³",
+                                         "nameEn":  "Artas",
+                                         "nameOrigin":  "ÙÙÙ\u0085Ø© ÙØ§ØªÙÙÙØ© ØªØ¹ÙÙ Ø§ÙØ¨Ø³ØªØ§Ù Ø£Ù Ø§ÙØ¬ÙØ©",
+                                         "localAffiliation":  "Ù\u0085Ø¬ÙØ³ ÙØ±ÙÙ Ø£Ø±Ø·Ø§Ø³",
+                                         "locationDescription":  "ØªÙØ¹ Ø¬ÙÙØ¨ ØºØ±Ø¨ Ù\u0085Ø¯ÙÙØ© Ø¨ÙØª ÙØ­Ù\u0085 ÙÙ ÙØ§Ø¯Ù Ø®ØµØ¨ Ø¨ÙÙ Ø§ÙØ¬Ø¨Ø§ÙØ ÙØªØªÙ\u0085ÙØ² Ø¨ÙÙØ±Ø© Ù\u0085ØµØ§Ø¯Ø± Ø§ÙÙ\u0085ÙØ§Ù ÙØ§ÙØ£Ø±Ø§Ø¶Ù Ø§ÙØ²Ø±Ø§Ø¹ÙØ©Ø ÙØªØ¶Ù\u0085 Ø¨Ø±Ù Ø³ÙÙÙ\u0085Ø§Ù ÙØ¯ÙØ± Ø§ÙØ¬ÙØ© Ø§ÙÙ\u0085ÙÙÙØ©.",
+                                         "latitude":  31.69055,
+                                         "longitude":  35.18747,
+                                         "elevationM":  732,
+                                         "landAreaKm2":  4.275
+                                     },
+                         "population-records":  [
+                                                    {
+                                                        "id":  1,
+                                                        "villageId":  2,
+                                                        "populationValue":  3663,
+                                                        "referenceYear":  2007,
+                                                        "referenceDate":  null,
+                                                        "comparisonContext":  "PCBS 2007 census population; locality boundary as reported in ARIJ profile",
+                                                        "citationDetails":  "Printed p.7, Population; accessed 2026-11-29",
+                                                        "source":  {
+                                                                       "id":  2,
+                                                                       "title":  "Artas Village Profile",
+                                                                       "sourceType":  "report",
+                                                                       "publicationDate":  null
+                                                                   },
+                                                        "status":  "APPROVED",
+                                                        "revision":  0,
+                                                        "supersedesId":  null
+                                                    },
+                                                    {
+                                                        "id":  6,
+                                                        "villageId":  2,
+                                                        "populationValue":  5745,
+                                                        "referenceYear":  2017,
+                                                        "referenceDate":  null,
+                                                        "comparisonContext":  "Total population of the PCBS locality, both sexes, including census undercount estimates.",
+                                                        "citationDetails":  "PCBS 2017 census, printed page 53.",
+                                                        "source":  {
+                                                                       "id":  13,
+                                                                       "title":  "PHC 2017: Main Indicators by Locality Type",
+                                                                       "sourceType":  "report",
+                                                                       "publicationDate":  null
+                                                                   },
+                                                        "status":  "APPROVED",
+                                                        "revision":  0,
+                                                        "supersedesId":  null
+                                                    }
+                                                ],
+                         "facilities":  [
+
+                                        ],
+                         "heritage-items":  [
+                                                {
+                                                    "id":  2,
+                                                    "villageId":  2,
+                                                    "source":  {
+                                                                   "id":  6,
+                                                                   "title":  "Villages",
+                                                                   "sourceType":  "website",
+                                                                   "publicationDate":  "2015-03-30"
+                                                               },
+                                                    "name":  "Ø¯ÙØ± Ø§ÙØ¬ÙØ© Ø§ÙÙ\u0085ÙÙÙØ©",
+                                                    "itemType":  "Religious heritage",
+                                                    "description":  "Ø¯ÙØ± ØªØ§Ø±ÙØ®Ù ÙÙØ¹ Ù\u0085ÙØ§Ø¨Ù Ø§ÙÙØ±ÙØ© ÙÙØ¹ÙØ¯ Ø¥ÙØ´Ø§Ø¤Ù Ø¥ÙÙ Ø¹Ø§Ù\u0085 1901.",
+                                                    "latitude":  null,
+                                                    "longitude":  null,
+                                                    "verificationStatus":  "APPROVED",
+                                                    "version":  1,
+                                                    "createdAt":  "2026-11-30T17:18:35.249531Z",
+                                                    "updatedAt":  "2026-11-30T17:35:55.82908Z",
+                                                    "createdBy":  null,
+                                                    "reviewedBy":  null,
+                                                    "reviewedAt":  null,
+                                                    "decisionReason":  null
+                                                },
+                                                {
+                                                    "id":  3,
+                                                    "villageId":  2,
+                                                    "source":  {
+                                                                   "id":  6,
+                                                                   "title":  "Villages",
+                                                                   "sourceType":  "website",
+                                                                   "publicationDate":  "2015-03-30"
+                                                               },
+                                                    "name":  "Ù\u0085ÙØ±Ø¬Ø§Ù Ø§ÙØ®Ø³",
+                                                    "itemType":  "Intangible heritage",
+                                                    "description":  "Ù\u0085ÙØ±Ø¬Ø§Ù ØªØ±Ø§Ø«Ù ÙØ«ÙØ§ÙÙ ÙØ±ØªØ¨Ø· Ø¨Ø§ÙÙÙÙØ© Ø§ÙØ²Ø±Ø§Ø¹ÙØ© ÙÙÙØ±ÙØ©Ø ÙÙ\u0085Ø§ ÙØ±Ø¯ ÙÙ Ø£Ø±Ø´ÙÙ Ø¨ÙØ¯ÙØ© Ø¨ÙØª ÙØ­Ù\u0085.",
+                                                    "latitude":  null,
+                                                    "longitude":  null,
+                                                    "verificationStatus":  "APPROVED",
+                                                    "version":  1,
+                                                    "createdAt":  "2026-11-30T17:18:35.446465Z",
+                                                    "updatedAt":  "2026-11-30T17:35:59.97352Z",
+                                                    "createdBy":  null,
+                                                    "reviewedBy":  null,
+                                                    "reviewedAt":  null,
+                                                    "decisionReason":  null
+                                                }
+                                            ],
+                         "economic-activities":  [
+                                                     {
+                                                         "id":  2,
+                                                         "villageId":  2,
+                                                         "source":  {
+                                                                        "id":  13,
+                                                                        "title":  "PHC 2017: Main Indicators by Locality Type",
+                                                                        "sourceType":  "report",
+                                                                        "publicationDate":  null
+                                                                    },
+                                                         "name":  "Ø§ÙÙ\u0085ÙØ´Ø¢Øª Ø§ÙØ§ÙØªØµØ§Ø¯ÙØ© - ØªØ¹Ø¯Ø§Ø¯ 2017",
+                                                         "activityType":  "Economic statistics",
+                                                         "description":  "Ø¨ÙØº Ø¹Ø¯Ø¯ Ø§ÙÙ\u0085ÙØ´Ø¢Øª Ø§ÙØ¹Ø§Ù\u0085ÙØ© Ø§ÙÙ\u0085Ø´Ù\u0085ÙÙØ© Ø¨ØªØ¹Ø¯Ø§Ø¯ 2017 ÙÙ ÙØ°Ø§ Ø§ÙØªØ¬Ù\u0085Ø¹ 63 Ù\u0085ÙØ´Ø£Ø©Ø Ø¨Ù\u0085Ø§ ÙØ´Ù\u0085Ù Ø§ÙÙØ·Ø§Ø¹ Ø§ÙØ®Ø§Øµ ÙØ§ÙØ£ÙÙÙ ÙØ§ÙØ´Ø±ÙØ§Øª Ø§ÙØ­ÙÙÙ\u0085ÙØ©. Ø§ÙØ¹Ø¯Ø¯ ØªØ§Ø±ÙØ®Ù ÙÙÙØ³ ØªÙØ¯ÙØ±Ø§ Ø­Ø§ÙÙØ§.",
+                                                         "verificationStatus":  "APPROVED",
+                                                         "version":  1,
+                                                         "createdAt":  "2026-11-30T17:18:33.534567Z",
+                                                         "updatedAt":  "2026-11-30T17:36:07.255369Z",
+                                                         "createdBy":  null,
+                                                         "reviewedBy":  null,
+                                                         "reviewedAt":  null,
+                                                         "decisionReason":  null
+                                                     },
+                                                     {
+                                                         "id":  12,
+                                                         "villageId":  2,
+                                                         "source":  {
+                                                                        "id":  6,
+                                                                        "title":  "Villages",
+                                                                        "sourceType":  "website",
+                                                                        "publicationDate":  "2015-03-30"
+                                                                    },
+                                                         "name":  "Ø§ÙØ²Ø±Ø§Ø¹Ø© ÙÙ ÙØ§Ø¯Ù Ø£Ø±Ø·Ø§Ø³",
+                                                         "activityType":  "Agriculture",
+                                                         "description":  "ØªØªÙ\u0085ÙØ² Ø£Ø±Ø·Ø§Ø³ Ø¨ÙØ§Ø¯ Ø²Ø±Ø§Ø¹Ù Ø®ØµØ¨ ÙØ§Ø±ØªØ¨Ø§Ø· Ø­ÙØ§ØªÙØ§ Ø§ÙÙ\u0085Ø­ÙÙØ© Ø¨Ø§ÙÙØ´Ø§Ø· Ø§ÙØ²Ø±Ø§Ø¹Ù.",
+                                                         "verificationStatus":  "APPROVED",
+                                                         "version":  1,
+                                                         "createdAt":  "2026-11-30T17:18:35.54181Z",
+                                                         "updatedAt":  "2026-11-30T17:36:11.306699Z",
+                                                         "createdBy":  null,
+                                                         "reviewedBy":  null,
+                                                         "reviewedAt":  null,
+                                                         "decisionReason":  null
+                                                     }
+                                                 ]
+                     },
+                     {
+                         "history-entries":  [
+
+                                             ],
+                         "village":  {
+                                         "id":  3,
+                                         "governorateId":  1,
+                                         "nameAr":  "ÙØ­Ø§ÙÙÙ",
+                                         "nameEn":  "Nahhalin",
+                                         "nameOrigin":  null,
+                                         "localAffiliation":  "Ø¨ÙØ¯ÙØ© ÙØ­Ø§ÙÙÙ",
+                                         "locationDescription":  "Village southwest of Bethlehem city in Bethlehem Governorate.",
+                                         "latitude":  31.68559,
+                                         "longitude":  35.12081,
+                                         "elevationM":  683,
+                                         "landAreaKm2":  18.858
+                                     },
+                         "population-records":  [
+
+                                                ],
+                         "facilities":  [
+
+                                        ],
+                         "heritage-items":  [
+
+                                            ],
+                         "economic-activities":  [
+
+                                                 ]
+                     },
+                     {
+                         "history-entries":  [
+                                                 {
+                                                     "id":  4,
+                                                     "villageId":  4,
+                                                     "source":  {
+                                                                    "id":  6,
+                                                                    "title":  "Villages",
+                                                                    "sourceType":  "website",
+                                                                    "publicationDate":  "2015-03-30"
+                                                                },
+                                                     "entryType":  "Archaeology",
+                                                     "title":  "Ø§ÙØ¢Ø«Ø§Ø± Ø§ÙØªØ§Ø±ÙØ®ÙØ© ÙÙ Ø­ÙØ³Ø§Ù",
+                                                     "description":  "ØªÙØ¬Ø¯ Ø¢Ø«Ø§Ø± ÙÙ Ø§ÙÙØ±ÙØ© ØªØ¹ÙØ¯ Ø¥ÙÙ Ø§ÙØ¹ØµØ± Ø§ÙØ­Ø¯ÙØ¯Ù ÙÙØªØ±Ø§Øª ØªØ§Ø±ÙØ®ÙØ© ÙØ§Ø­ÙØ© ÙØµÙÙØ§ Ø¥ÙÙ Ø§ÙØ¹ØµÙØ± Ø§ÙÙØ³Ø·Ù.",
+                                                     "eventDate":  null,
+                                                     "eventYear":  null,
+                                                     "verificationStatus":  "APPROVED",
+                                                     "version":  1,
+                                                     "createdAt":  "2026-11-30T17:18:35.954051Z",
+                                                     "updatedAt":  "2026-11-30T17:38:22.08853Z",
+                                                     "createdBy":  null,
+                                                     "reviewedBy":  null,
+                                                     "reviewedAt":  null,
+                                                     "decisionReason":  null
+                                                 }
+                                             ],
+                         "village":  {
+                                         "id":  4,
+                                         "governorateId":  1,
+                                         "nameAr":  "Ø­ÙØ³Ø§Ù",
+                                         "nameEn":  "Husan",
+                                         "nameOrigin":  null,
+                                         "localAffiliation":  "Ù\u0085Ø¬ÙØ³ ÙØ±ÙÙ Ø­ÙØ³Ø§Ù",
+                                         "locationDescription":  "ØªÙØ¹ ØºØ±Ø¨ Ù\u0085Ø¯ÙÙØ© Ø¨ÙØª ÙØ­Ù\u0085 ÙÙ Ù\u0085ÙØ·ÙØ© Ø¬Ø¨ÙÙØ© ÙØªØ±Ø§ÙØ­ Ø§Ø±ØªÙØ§Ø¹ÙØ§ Ø¨ÙÙ 750 Ù900 Ù\u0085ØªØ± ÙÙÙ Ø³Ø·Ø­ Ø§ÙØ¨Ø­Ø±Ø ÙØªØ´ØªÙØ± Ø¨Ø§ÙÙÙØ§Ø¨ÙØ¹ Ø§ÙØ·Ø¨ÙØ¹ÙØ© ÙØ§ÙÙ\u0085Ø¯Ø±Ø¬Ø§Øª Ø§ÙØ²Ø±Ø§Ø¹ÙØ©Ø ÙÙ\u0085Ù Ø£Ø¨Ø±Ø² Ù\u0085Ø¹Ø§ÙÙ\u0085ÙØ§ Ø¹ÙÙ Ø§ÙÙÙÙØ©.",
+                                         "latitude":  31.70802,
+                                         "longitude":  35.13561,
+                                         "elevationM":  809,
+                                         "landAreaKm2":  7.36
+                                     },
+                         "population-records":  [
+                                                    {
+                                                        "id":  3,
+                                                        "villageId":  4,
+                                                        "populationValue":  5551,
+                                                        "referenceYear":  2007,
+                                                        "referenceDate":  null,
+                                                        "comparisonContext":  "PCBS 2007 census population; locality boundary as reported in ARIJ profile",
+                                                        "citationDetails":  "Printed p.7, Population; accessed 2026-11-29",
+                                                        "source":  {
+                                                                       "id":  4,
+                                                                       "title":  "Husan Village Profile",
+                                                                       "sourceType":  "report",
+                                                                       "publicationDate":  null
+                                                                   },
+                                                        "status":  "APPROVED",
+                                                        "revision":  0,
+                                                        "supersedesId":  null
+                                                    }
+                                                ],
+                         "facilities":  [
+
+                                        ],
+                         "heritage-items":  [
+                                                {
+                                                    "id":  4,
+                                                    "villageId":  4,
+                                                    "source":  {
+                                                                   "id":  6,
+                                                                   "title":  "Villages",
+                                                                   "sourceType":  "website",
+                                                                   "publicationDate":  "2015-03-30"
+                                                               },
+                                                    "name":  "Ø®Ø±Ø¨Ø© Ø§ÙØ´ÙÙ ÙØ£Ù\u0085 Ø§ÙÙÙØ¹Ø©",
+                                                    "itemType":  "Archaeological site",
+                                                    "description":  "Ù\u0085ÙØ§ÙØ¹ Ø£Ø«Ø±ÙØ© ØªÙØ¹ ÙÙ Ù\u0085Ø­ÙØ· ÙØ±ÙØ© Ø­ÙØ³Ø§ÙØ ÙØ±Ø¯ Ø°ÙØ±ÙØ§ ÙÙ Ø£Ø±Ø´ÙÙ Ø¨ÙØ¯ÙØ© Ø¨ÙØª ÙØ­Ù\u0085.",
+                                                    "latitude":  null,
+                                                    "longitude":  null,
+                                                    "verificationStatus":  "APPROVED",
+                                                    "version":  1,
+                                                    "createdAt":  "2026-11-30T17:18:36.054093Z",
+                                                    "updatedAt":  "2026-11-30T17:38:27.105122Z",
+                                                    "createdBy":  null,
+                                                    "reviewedBy":  null,
+                                                    "reviewedAt":  null,
+                                                    "decisionReason":  null
+                                                }
+                                            ],
+                         "economic-activities":  [
+
+                                                 ]
+                     },
+                     {
+                         "history-entries":  [
+
+                                             ],
+                         "village":  {
+                                         "id":  5,
+                                         "governorateId":  1,
+                                         "nameAr":  "ÙØ§Ø¯Ù ÙÙÙÙÙ",
+                                         "nameEn":  "Wadi Fukin",
+                                         "nameOrigin":  null,
+                                         "localAffiliation":  null,
+                                         "locationDescription":  "Village west of Bethlehem city in Bethlehem Governorate.",
+                                         "latitude":  null,
+                                         "longitude":  null,
+                                         "elevationM":  null,
+                                         "landAreaKm2":  null
+                                     },
+                         "population-records":  [
+
+                                                ],
+                         "facilities":  [
+
+                                        ],
+                         "heritage-items":  [
+
+                                            ],
+                         "economic-activities":  [
+
+                                                 ]
+                     },
+                     {
+                         "history-entries":  [
+
+                                             ],
+                         "village":  {
+                                         "id":  6,
+                                         "governorateId":  1,
+                                         "nameAr":  "Ø§ÙÙÙØ¬Ø©",
+                                         "nameEn":  "Al-Walaja",
+                                         "nameOrigin":  null,
+                                         "localAffiliation":  null,
+                                         "locationDescription":  "Village northwest of Bethlehem city, in the western part of Bethlehem Governorate.",
+                                         "latitude":  null,
+                                         "longitude":  null,
+                                         "elevationM":  null,
+                                         "landAreaKm2":  null
+                                     },
+                         "population-records":  [
+                                                    {
+                                                        "id":  10,
+                                                        "villageId":  6,
+                                                        "populationValue":  2671,
+                                                        "referenceYear":  2017,
+                                                        "referenceDate":  null,
+                                                        "comparisonContext":  "Total population of the PCBS locality, both sexes, including census undercount estimates.",
+                                                        "citationDetails":  "PCBS 2017 census, printed page 53.",
+                                                        "source":  {
+                                                                       "id":  13,
+                                                                       "title":  "PHC 2017: Main Indicators by Locality Type",
+                                                                       "sourceType":  "report",
+                                                                       "publicationDate":  null
+                                                                   },
+                                                        "status":  "APPROVED",
+                                                        "revision":  0,
+                                                        "supersedesId":  null
+                                                    }
+                                                ],
+                         "facilities":  [
+                                            {
+                                                "id":  1,
+                                                "villageId":  6,
+                                                "source":  {
+                                                               "id":  6,
+                                                               "title":  "Villages",
+                                                               "sourceType":  "website",
+                                                               "publicationDate":  "2015-03-30"
+                                                           },
+                                                "name":  "Ù\u0085Ø¯Ø±Ø³Ø© Ø§ÙØ£ÙÙØ±ÙØ§ Ø§ÙØ£Ø³Ø§Ø³ÙØ©",
+                                                "facilityType":  "Education",
+                                                "description":  "Ù\u0085Ø¯Ø±Ø³Ø© Ø£Ø³Ø§Ø³ÙØ© ÙØ±Ø¯ Ø°ÙØ±ÙØ§ ÙÙ Ø£Ø±Ø´ÙÙ Ø¨ÙØ¯ÙØ© Ø¨ÙØª ÙØ­Ù\u0085Ø ÙØ¬ÙØ¯ÙØ§ Ø§ÙØªØ´ØºÙÙÙ Ø§ÙØ­Ø§ÙÙ ÙØ­ØªØ§Ø¬ Ø¥ÙÙ ØªØ­ÙÙ.",
+                                                "latitude":  null,
+                                                "longitude":  null,
+                                                "verificationStatus":  "APPROVED",
+                                                "version":  1,
+                                                "createdAt":  "2026-11-30T17:18:36.371729Z",
+                                                "updatedAt":  "2026-11-30T17:37:17.150892Z",
+                                                "createdBy":  null,
+                                                "reviewedBy":  null,
+                                                "reviewedAt":  null,
+                                                "decisionReason":  null
+                                            },
+                                            {
+                                                "id":  2,
+                                                "villageId":  6,
+                                                "source":  {
+                                                               "id":  6,
+                                                               "title":  "Villages",
+                                                               "sourceType":  "website",
+                                                               "publicationDate":  "2015-03-30"
+                                                           },
+                                                "name":  "Ø±ÙØ¶Ø© Ø£Ø·ÙØ§Ù",
+                                                "facilityType":  "Education",
+                                                "description":  "ÙØ±Ø¯ Ø°ÙØ± Ø±ÙØ¶Ø© Ø£Ø·ÙØ§Ù Ø¶Ù\u0085Ù ÙØµÙ Ø§ÙÙØ±ÙØ© ÙÙ Ø£Ø±Ø´ÙÙ Ø§ÙØ¨ÙØ¯ÙØ©. Ø§ÙØ¨ÙØ§ÙØ§Øª ØªØ§Ø±ÙØ®ÙØ©.",
+                                                "latitude":  null,
+                                                "longitude":  null,
+                                                "verificationStatus":  "APPROVED",
+                                                "version":  1,
+                                                "createdAt":  "2026-11-30T17:18:36.474348Z",
+                                                "updatedAt":  "2026-11-30T17:37:20.309172Z",
+                                                "createdBy":  null,
+                                                "reviewedBy":  null,
+                                                "reviewedAt":  null,
+                                                "decisionReason":  null
+                                            }
+                                        ],
+                         "heritage-items":  [
+
+                                            ],
+                         "economic-activities":  [
+                                                     {
+                                                         "id":  6,
+                                                         "villageId":  6,
+                                                         "source":  {
+                                                                        "id":  13,
+                                                                        "title":  "PHC 2017: Main Indicators by Locality Type",
+                                                                        "sourceType":  "report",
+                                                                        "publicationDate":  null
+                                                                    },
+                                                         "name":  "Ø§ÙÙ\u0085ÙØ´Ø¢Øª Ø§ÙØ§ÙØªØµØ§Ø¯ÙØ© - ØªØ¹Ø¯Ø§Ø¯ 2017",
+                                                         "activityType":  "Economic statistics",
+                                                         "description":  "Ø¨ÙØº Ø¹Ø¯Ø¯ Ø§ÙÙ\u0085ÙØ´Ø¢Øª Ø§ÙØ¹Ø§Ù\u0085ÙØ© Ø§ÙÙ\u0085Ø´Ù\u0085ÙÙØ© Ø¨ØªØ¹Ø¯Ø§Ø¯ 2017 ÙÙ ÙØ°Ø§ Ø§ÙØªØ¬Ù\u0085Ø¹ 31 Ù\u0085ÙØ´Ø£Ø©Ø Ø¨Ù\u0085Ø§ ÙØ´Ù\u0085Ù Ø§ÙÙØ·Ø§Ø¹ Ø§ÙØ®Ø§Øµ ÙØ§ÙØ£ÙÙÙ ÙØ§ÙØ´Ø±ÙØ§Øª Ø§ÙØ­ÙÙÙ\u0085ÙØ©. Ø§ÙØ¹Ø¯Ø¯ ØªØ§Ø±ÙØ®Ù ÙÙÙØ³ ØªÙØ¯ÙØ±Ø§ Ø­Ø§ÙÙØ§.",
+                                                         "verificationStatus":  "APPROVED",
+                                                         "version":  1,
+                                                         "createdAt":  "2026-11-30T17:18:34.20258Z",
+                                                         "updatedAt":  "2026-11-30T17:37:12.652841Z",
+                                                         "createdBy":  null,
+                                                         "reviewedBy":  null,
+                                                         "reviewedAt":  null,
+                                                         "decisionReason":  null
+                                                     }
+                                                 ]
+                     },
+                     {
+                         "history-entries":  [
+
+                                             ],
+                         "village":  {
+                                         "id":  7,
+                                         "governorateId":  2,
+                                         "nameAr":  "Ø¹ÙÙ ÙÙÙÙØ§",
+                                         "nameEn":  "Ein Qiniya",
+                                         "nameOrigin":  null,
+                                         "localAffiliation":  null,
+                                         "locationDescription":  "Village west of Ramallah city in Ramallah and Al-Bireh Governorate.",
+                                         "latitude":  null,
+                                         "longitude":  null,
+                                         "elevationM":  null,
+                                         "landAreaKm2":  null
+                                     },
+                         "population-records":  [
+
+                                                ],
+                         "facilities":  [
+
+                                        ],
+                         "heritage-items":  [
+
+                                            ],
+                         "economic-activities":  [
+
+                                                 ]
+                     },
+                     {
+                         "history-entries":  [
+
+                                             ],
+                         "village":  {
+                                         "id":  8,
+                                         "governorateId":  2,
+                                         "nameAr":  "Ø¹Ø§Ø¨ÙØ¯",
+                                         "nameEn":  "Aboud",
+                                         "nameOrigin":  null,
+                                         "localAffiliation":  null,
+                                         "locationDescription":  "Village northwest of Ramallah city in Ramallah and Al-Bireh Governorate.",
+                                         "latitude":  null,
+                                         "longitude":  null,
+                                         "elevationM":  null,
+                                         "landAreaKm2":  null
+                                     },
+                         "population-records":  [
+
+                                                ],
+                         "facilities":  [
+
+                                        ],
+                         "heritage-items":  [
+
+                                            ],
+                         "economic-activities":  [
+
+                                                 ]
+                     },
+                     {
+                         "history-entries":  [
+
+                                             ],
+                         "village":  {
+                                         "id":  9,
+                                         "governorateId":  2,
+                                         "nameAr":  "Ø¯ÙØ±Ø§ Ø§ÙÙØ±Ø¹",
+                                         "nameEn":  "Dura Al-Qariâ",
+                                         "nameOrigin":  null,
+                                         "localAffiliation":  null,
+                                         "locationDescription":  "Village northeast of Ramallah city in Ramallah and Al-Bireh Governorate.",
+                                         "latitude":  null,
+                                         "longitude":  null,
+                                         "elevationM":  null,
+                                         "landAreaKm2":  null
+                                     },
+                         "population-records":  [
+                                                    {
+                                                        "id":  13,
+                                                        "villageId":  9,
+                                                        "populationValue":  3032,
+                                                        "referenceYear":  2017,
+                                                        "referenceDate":  null,
+                                                        "comparisonContext":  "Total population of the PCBS locality, both sexes, including census undercount estimates.",
+                                                        "citationDetails":  "PCBS 2017 census, printed page 48.",
+                                                        "source":  {
+                                                                       "id":  13,
+                                                                       "title":  "PHC 2017: Main Indicators by Locality Type",
+                                                                       "sourceType":  "report",
+                                                                       "publicationDate":  null
+                                                                   },
+                                                        "status":  "APPROVED",
+                                                        "revision":  0,
+                                                        "supersedesId":  null
+                                                    }
+                                                ],
+                         "facilities":  [
+
+                                        ],
+                         "heritage-items":  [
+
+                                            ],
+                         "economic-activities":  [
+
+                                                 ]
+                     },
+                     {
+                         "history-entries":  [
+
+                                             ],
+                         "village":  {
+                                         "id":  10,
+                                         "governorateId":  2,
+                                         "nameAr":  "Ø±Ø£Ø³ ÙØ±ÙØ±",
+                                         "nameEn":  "Ras Karkar",
+                                         "nameOrigin":  null,
+                                         "localAffiliation":  null,
+                                         "locationDescription":  "Village west of Ramallah city in Ramallah and Al-Bireh Governorate.",
+                                         "latitude":  null,
+                                         "longitude":  null,
+                                         "elevationM":  null,
+                                         "landAreaKm2":  null
+                                     },
+                         "population-records":  [
+
+                                                ],
+                         "facilities":  [
+
+                                        ],
+                         "heritage-items":  [
+
+                                            ],
+                         "economic-activities":  [
+
+                                                 ]
+                     }
+                 ]
+}

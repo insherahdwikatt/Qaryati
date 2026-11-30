@@ -222,7 +222,11 @@ public class SecurityConfig {
                                 .hasRole("ADMINISTRATOR")
                                 .requestMatchers(HttpMethod.POST, "/api/v1/villages/{villageId}/geocode/apply")
                                 .hasRole("ADMINISTRATOR")
-                                .anyRequest().denyAll());
+                                .requestMatchers(
+        HttpMethod.POST,
+        "/api/v1/auth/register"
+).permitAll()
+.anyRequest().denyAll());
                 http.exceptionHandling(errors -> errors
                                 .authenticationEntryPoint(
                                                 (request, response, exception) -> problems.write(request, response,

@@ -48,7 +48,7 @@ final class RateLimitFilter extends OncePerRequestFilter {
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain chain)
             throws ServletException, IOException {
-        long waitNanos = LOGIN_PATH.equals(path(request))
+        long waitNanos = (LOGIN_PATH.equals(path(request))|| "/api/v1/auth/register".equals(path(request)))
                 ? consume("login:" + request.getRemoteAddr(), limits.loginCapacity(), limits.loginPeriod())
                 : consume("write:" + writer(request), limits.writeCapacity(), limits.writePeriod());
         if (waitNanos > 0) {
