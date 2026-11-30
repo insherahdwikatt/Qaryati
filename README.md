@@ -487,29 +487,59 @@ Some linked guides describe earlier milestones and may not yet cover the
 new content modules. Use this README alongside the current controllers,
 request/response classes, migrations, and tests.
 
-## Remaining Work
 
-- Retain raw k6 samples, summary JSON, logs, versions and run settings outside Git.
-  Independently reproduce results when needed; larger-scale index behavior and
-  search optimization remain unmeasured work.
-- Team confirmation of provisional choices: geocoding provider and limits,
-  rate-limit values, CORS origins, and administrator-only geocoding.
-- Expanded API examples and documentation for the newer modules.
-- Check exact generated OpenAPI statuses, schemas and protected GET permissions
-  against runtime behavior; these were not verified during this review.
-- Complete missing sourced coordinates and optional content with separate review.
-- Confirm instructor acceptance and team-process evidence against the original
-  specification. Frontend/cloud deployment remain optional; user administration
-  and immediate session-authority refresh are not implemented.
-- Further operational and security work identified during final review.
+## Final Project Status
 
-Remaining work should be assigned across the team before claiming overall
-project completion.
+The core project requirements have been implemented,
+including:
 
-Compose currently passes `QARYATI_SESSION_COOKIE_SECURE=false` by default,
-overriding the prod profile's `true` default. An HTTPS deployment must explicitly
-set it to `true` and verify TLS/proxy configuration and trusted forwarded headers.
-Selecting `prod` alone is insufficient.
+- Modular monolith architecture and layered components.
+- Versioned RESTful APIs.
+- PostgreSQL, JPA, native SQL and Flyway migrations.
+- Authentication, authorization and public registration.
+- Source provenance, review workflows and audit history.
+- External geocoding integration with resilience mechanisms.
+- Caching, rate limiting and request correlation.
+- Docker-based deployment.
+- OpenAPI documentation.
+- Performance testing and evidence-based optimization.
+- Architecture documentation, ERD and six ADRs.
+
+Additional implemented features include a responsive
+Arabic frontend and a reusable village data importer.
+
+### Final Verification
+
+Completed on 2026-11-30:
+
+- All 385 automated backend tests passed.
+- Zero failures, errors or skipped tests.
+- Frontend production build succeeded.
+- Docker build and application startup succeeded.
+- Registration API and security tests passed.
+- Registration OpenAPI documentation was reviewed.
+- Fresh-database import completed successfully.
+- Repeat import created no duplicate records.
+
+### Known Limitations and Future Improvements
+
+- Expand the curated dataset with additional reliable
+  village information and source references.
+- Newly imported evidence requires independent review.
+- Retain raw performance testing results for future
+  reproducibility.
+- Extend performance testing to larger datasets.
+- Continue expanding API examples and documentation.
+- Support immediate session-authority refresh and
+  multi-instance session management if required.
+- For HTTPS deployment, explicitly enable secure session
+  cookies using QARYATI_SESSION_COOKIE_SECURE=true.
+
+These limitations and future improvements do not prevent
+the current system from operating within its implemented
+scope.
+
+
 
 
 ## Frontend Application

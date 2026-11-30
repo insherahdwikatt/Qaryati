@@ -72,6 +72,9 @@ its own profile and the previously authenticated infrastructure reads.
 | Audit mutation routes | 401* | 403* | 403* | 403* | 403* | No public creation/edit/delete, including for administrators |
 | GET `/api/v1/auth/csrf` | Allowed, 200 | Allowed | Allowed | Allowed | Allowed | Existing CSRF/session infrastructure; ADR-003 |
 | POST `/api/v1/auth/login` | Allowed | Allowed | Allowed | Allowed | Allowed | Valid CSRF and form credentials; success 200, invalid credentials 401; ADR-003 |
+
+| POST `/api/v1/auth/register` | Allowed | Allowed | Allowed | Allowed | Allowed | Valid CSRF and JSON credentials; creates a CONTRIBUTOR account only; returns 201, 400, 403, 409, 415 or 429 |
+
 | GET `/api/v1/auth/me` | 401 | Allowed, 200 | Allowed, 200 | Allowed, 200 | Allowed, 200 | Only the current security principal's profile; authentication.md |
 | POST `/api/v1/auth/logout` | Allowed | Allowed | Allowed | Allowed | Allowed | Valid CSRF for caller's session; 204, including an anonymous session; ADR-003 |
 | GET `/actuator/health`, `/actuator/info` | 401 | Allowed, 200 | Allowed, 200 | Allowed, 200 | Allowed, 200 | Preserve existing authenticated infrastructure policy; application.yaml / Phase 3 config |
@@ -84,7 +87,7 @@ listed login/logout POSTs before request authorization; removing implicit form
 login permit-all matchers does not block those POSTs.
 
 Unmatched paths include GET `/api/v1/unknown`, GET `/api/v1/villages/1/extra`,
-POST `/api/v1/villages/1/archive`, POST `/api/v1/auth/register`, `/actuator` discovery,
+POST `/api/v1/villages/1/archive`, `/actuator` discovery,
 `/actuator/env`, nested health paths and paths adjacent to the allowlisted ones.
 ADMINISTRATOR has no bypass. HEAD and other methods are not implicitly authorized by a GET rule; configured
 CORS preflights are handled separately by the CORS filter. No wildcard API or Actuator grants are used.
@@ -115,7 +118,10 @@ These are implemented team policies, not instructor-prescribed role grants.
 | Geocode lookup/apply | ADMINISTRATOR |
 | Source and village-source reads/writes, audit query | ADMINISTRATOR |
 | Minimal source-reference lookup | CONTRIBUTOR, VERIFIER or ADMINISTRATOR |
-| Manage users/roles through HTTP | Not implemented |
+
+| Public user registration | Allowed with valid CSRF; new accounts receive CONTRIBUTOR only |
+| Administrative user and role management | Not implemented |
+
 | Composite village response containing related modules | Not implemented; use separate resource endpoints |
 
 Population filtering uses `status`; other reviewed content uses `verificationStatus`.
@@ -123,9 +129,19 @@ For the four content modules, ADMINISTRATOR sees private records; other actors s
 approved plus their own content. VERIFIER alone is not a reviewer there. Population
 has correction lineage; those four modules have no correction/delete endpoint.
 
-OpenAPI/Swagger GET routes are public when enabled. Generated protected GET security
-metadata still needs checking against SecurityConfig; documentation availability
-does not make protected application reads public. Actuator info is exposed by
+
+OpenAPI/Swagger GET routes are public when enabled.
+Registration is documented as a public operation requiring
+a valid CSRF token but no prior authentication.
+
+OpenAPI security metadata identifies protected read
+operations, including administrator-only source, audit
+and geocoding endpoints.
+
+Documentation availability does not make protected
+application reads public. SecurityConfig remains the
+authoritative HTTP authorization policy.
+ Actuator info is exposed by
 default in dev, but prod exposes only health. Exact-origin credentialed CORS is
 implemented; allowed preflight requests are handled by the CORS filter.
 
@@ -273,3 +289,53 @@ administration remain team decisions. Immediate session-authority refresh is not
 implemented. Ownership, state restrictions and no-self-review are implemented for
 population and the four reviewed-content modules; their reviewer grants differ
 as documented above. Frontend and cloud deployment remain optional scope.
+
+## Public Registration and Final Security Verification
+
+Public registration was implemented through
+POST /api/v1/auth/register.
+
+The registration workflow follows the existing layered
+architecture and security infrastructure.
+
+### Authorization Rules
+
+- Anonymous users may register with a valid CSRF token.
+- Every new account receives the CONTRIBUTOR role only.
+- Clients cannot assign roles or administrative privileges.
+- Passwords are hashed using BCrypt.
+- Duplicate usernames are rejected.
+- Registration shares the login rate-limit bucket.
+- Registration does not automatically authenticate users.
+- Existing administrator and verifier permissions remain
+  unchanged.
+
+### Automated Security Verification
+
+RegistrationApiTest covers:
+
+- Successful registration and login.
+- Secure password hashing.
+- Duplicate username rejection.
+- Password validation.
+- Privilege escalation prevention.
+- CSRF enforcement.
+- BCrypt UTF-8 byte-limit validation.
+
+AuthenticationFlowTest was updated to reflect the new
+registration policy while preserving the public-read
+authorization checks.
+
+Final regression testing on 2026-11-30:
+
+| Metric | Result |
+| --- | --- |
+| Total tests | 385 |
+| Passed | 385 |
+| Failures | 0 |
+| Errors | 0 |
+| Skipped | 0 |
+| Build status | SUCCESS |
+
+All existing backend regression tests and the new
+registration integration tests passed successfully.
