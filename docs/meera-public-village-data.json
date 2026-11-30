@@ -1,22 +1,65 @@
-﻿{
+{
+    "sources":  [
+                    {
+                        "id":  2,
+                        "title":  "Artas Village Profile",
+                        "sourceType":  "report",
+                        "authorOrOrganization":  "Applied Research Institute–Jerusalem (ARIJ)",
+                        "url":  "https://www.palestineremembered.com/images/V2/Books/Arij/Bethlehem/Artas/en/Artas-vp-en.pdf",
+                        "publicationDate":  null,
+                        "citationDetails":  "Printed p.4 Location and Physical Characteristics; p.7 Population; accessed 2026-11-29; publication year 2010 (day unknown); ARIJ-authored report consulted through the Palestine Remembered PDF mirror; cover year is not a known publication day."
+                    },
+                    {
+                        "id":  6,
+                        "title":  "Villages",
+                        "sourceType":  "website",
+                        "authorOrOrganization":  "Bethlehem Municipality",
+                        "url":  "https://bethlehem-city.org/ar/archive-content-1475",
+                        "publicationDate":  "2015-03-30",
+                        "citationDetails":  "Al-Walaja section; only location and administrative affiliation used; accessed 2026-11-29"
+                    },
+                    {
+                        "id":  4,
+                        "title":  "Husan Village Profile",
+                        "sourceType":  "report",
+                        "authorOrOrganization":  "Applied Research Institute–Jerusalem (ARIJ)",
+                        "url":  "https://www.palestineremembered.com/images/V2/Books/Arij/Bethlehem/Husan/en/Husan-vp-en.pdf",
+                        "publicationDate":  null,
+                        "citationDetails":  "Printed p.4 Location and Physical Characteristics; p.7 Population; accessed 2026-11-29; publication year 2010 (day unknown); ARIJ-authored report consulted through the Palestine Remembered PDF mirror; cover year is not a known publication day."
+                    },
+                    {
+                        "id":  11,
+                        "title":  "Palestine: Land of Olives and Vines – Cultural Landscape of Southern Jerusalem, Battir",
+                        "sourceType":  "website",
+                        "authorOrOrganization":  "UNESCO World Heritage Centre",
+                        "url":  "https://whc.unesco.org/en/list/1492/",
+                        "publicationDate":  null,
+                        "citationDetails":  "Description; Outstanding Universal Value, Brief synthesis and Integrity; accessed 2026-11-29"
+                    },
+                    {
+                        "id":  13,
+                        "title":  "PHC 2017: Main Indicators by Locality Type",
+                        "sourceType":  "report",
+                        "authorOrOrganization":  "Palestinian Central Bureau of Statistics",
+                        "url":  "https://www.pcbs.gov.ps/Downloads/book2498.pdf",
+                        "publicationDate":  null,
+                        "citationDetails":  "Tables 8 and 11, printed pages 47-49 and 53."
+                    }
+                ],
+    "schemaVersion":  1,
     "exportedAt":  "2026-11-30",
     "governorates":  [
                          {
-                             "value":  [
-                                           {
-                                               "nameAr":  "Ø¨ÙØª ÙØ­Ù\u0085",
-                                               "nameEn":  "Bethlehem",
-                                               "createdAt":  "2026-11-30T16:26:37.689825Z",
-                                               "id":  1
-                                           },
-                                           {
-                                               "nameAr":  "Ø±Ø§Ù\u0085 Ø§ÙÙÙ ÙØ§ÙØ¨ÙØ±Ø©",
-                                               "nameEn":  "Ramallah and Al-Bireh",
-                                               "createdAt":  "2026-11-30T16:26:37.689825Z",
-                                               "id":  2
-                                           }
-                                       ],
-                             "Count":  2
+                             "nameAr":  "بيت لحم",
+                             "nameEn":  "Bethlehem",
+                             "createdAt":  "2026-11-30T16:26:37.689825Z",
+                             "id":  1
+                         },
+                         {
+                             "nameAr":  "رام الله والبيرة",
+                             "nameEn":  "Ramallah and Al-Bireh",
+                             "createdAt":  "2026-11-30T16:26:37.689825Z",
+                             "id":  2
                          }
                      ],
     "villages":  [
@@ -27,13 +70,13 @@
                                                      "villageId":  1,
                                                      "source":  {
                                                                     "id":  11,
-                                                                    "title":  "Palestine: Land of Olives and Vines â Cultural Landscape of Southern Jerusalem, Battir",
+                                                                    "title":  "Palestine: Land of Olives and Vines – Cultural Landscape of Southern Jerusalem, Battir",
                                                                     "sourceType":  "website",
                                                                     "publicationDate":  null
                                                                 },
                                                      "entryType":  "Cultural history",
-                                                     "title":  "Ø¥Ø¯Ø±Ø§Ø¬ Ø¨ØªÙØ± Ø¹ÙÙ ÙØ§Ø¦Ù\u0085Ø© Ø§ÙØªØ±Ø§Ø« Ø§ÙØ¹Ø§ÙÙ\u0085Ù",
-                                                     "description":  "Ø£Ø¯Ø±Ø¬Øª Ø§ÙÙÙÙØ³ÙÙ Ø§ÙÙ\u0085Ø´ÙØ¯ Ø§ÙØ«ÙØ§ÙÙ Ø§ÙØ²Ø±Ø§Ø¹Ù ÙÙ Ù\u0085ÙØ·ÙØ© Ø¨ØªÙØ± Ø¹ÙÙ ÙØ§Ø¦Ù\u0085Ø© Ø§ÙØªØ±Ø§Ø« Ø§ÙØ¹Ø§ÙÙ\u0085Ù Ø¹Ø§Ù\u0085 2014.",
+                                                     "title":  "إدراج بتير على قائمة التراث العالمي",
+                                                     "description":  "أدرجت اليونسكو المشهد الثقافي الزراعي في منطقة بتير على قائمة التراث العالمي عام 2014.",
                                                      "eventDate":  null,
                                                      "eventYear":  2014,
                                                      "verificationStatus":  "APPROVED",
@@ -49,11 +92,11 @@
                          "village":  {
                                          "id":  1,
                                          "governorateId":  1,
-                                         "nameAr":  "Ø¨ØªÙØ±",
+                                         "nameAr":  "بتير",
                                          "nameEn":  "Battir",
-                                         "nameOrigin":  "ÙÙÙØ§Ù Ø¥ÙÙØ§ Ù\u0085Ø´ØªÙØ© Ù\u0085Ù Ø§ÙÙÙÙ\u0085Ø© Ø§ÙÙÙÙÙÙÙØ© Ø¨Ø§ØªØ§Ø±Ø§Ø Ø£Ù Ù\u0085Ù Ø¨ÙØª Ø§ÙØ·ÙØ±",
-                                         "localAffiliation":  "Ø¨ÙØ¯ÙØ© Ø¨ØªÙØ±",
-                                         "locationDescription":  "ØªÙØ¹ Ø´Ù\u0085Ø§Ù ØºØ±Ø¨ Ù\u0085Ø¯ÙÙØ© Ø¨ÙØª ÙØ­Ù\u0085Ø ÙØªØªÙ\u0085ÙØ² Ø¨Ø§ÙÙ\u0085Ø¯Ø±Ø¬Ø§Øª Ø§ÙØ²Ø±Ø§Ø¹ÙØ© Ø§ÙØ­Ø¬Ø±ÙØ© ÙÙÙØ§Ø¨ÙØ¹ Ø§ÙÙ\u0085ÙØ§Ù Ø§ÙØ·Ø¨ÙØ¹ÙØ© ÙØ£ÙØ¸Ù\u0085Ø© Ø§ÙØ±Ù Ø§ÙØªÙÙÙØ¯ÙØ©Ø ÙÙØ¯ Ø£Ø¯Ø±Ø¬ Ù\u0085Ø´ÙØ¯ÙØ§ Ø§ÙØ«ÙØ§ÙÙ Ø¶Ù\u0085Ù ÙØ§Ø¦Ù\u0085Ø© Ø§ÙØªØ±Ø§Ø« Ø§ÙØ¹Ø§ÙÙ\u0085Ù ÙÙÙÙÙØ³ÙÙ Ø¹Ø§Ù\u0085 2014.",
+                                         "nameOrigin":  "يُقال إنها مشتقة من الكلمة الفينيقية باتارا، أو من بيت الطير",
+                                         "localAffiliation":  "بلدية بتير",
+                                         "locationDescription":  "تقع شمال غرب مدينة بيت لحم، وتتميز بالمدرجات الزراعية الحجرية وينابيع المياه الطبيعية وأنظمة الري التقليدية، وقد أدرج مشهدها الثقافي ضمن قائمة التراث العالمي لليونسكو عام 2014.",
                                          "latitude":  31.71945,
                                          "longitude":  35.14103,
                                          "elevationM":  632,
@@ -88,7 +131,7 @@
                                                     "villageId":  1,
                                                     "source":  {
                                                                    "id":  11,
-                                                                   "title":  "Palestine: Land of Olives and Vines â Cultural Landscape of Southern Jerusalem, Battir",
+                                                                   "title":  "Palestine: Land of Olives and Vines – Cultural Landscape of Southern Jerusalem, Battir",
                                                                    "sourceType":  "website",
                                                                    "publicationDate":  null
                                                                },
@@ -117,9 +160,9 @@
                                                                         "sourceType":  "report",
                                                                         "publicationDate":  null
                                                                     },
-                                                         "name":  "Ø§ÙÙ\u0085ÙØ´Ø¢Øª Ø§ÙØ§ÙØªØµØ§Ø¯ÙØ© - ØªØ¹Ø¯Ø§Ø¯ 2017",
+                                                         "name":  "المنشآت الاقتصادية - تعداد 2017",
                                                          "activityType":  "Economic statistics",
-                                                         "description":  "Ø¨ÙØº Ø¹Ø¯Ø¯ Ø§ÙÙ\u0085ÙØ´Ø¢Øª Ø§ÙØ¹Ø§Ù\u0085ÙØ© Ø§ÙÙ\u0085Ø´Ù\u0085ÙÙØ© Ø¨ØªØ¹Ø¯Ø§Ø¯ 2017 ÙÙ ÙØ°Ø§ Ø§ÙØªØ¬Ù\u0085Ø¹ 96 Ù\u0085ÙØ´Ø£Ø©Ø Ø¨Ù\u0085Ø§ ÙØ´Ù\u0085Ù Ø§ÙÙØ·Ø§Ø¹ Ø§ÙØ®Ø§Øµ ÙØ§ÙØ£ÙÙÙ ÙØ§ÙØ´Ø±ÙØ§Øª Ø§ÙØ­ÙÙÙ\u0085ÙØ©. Ø§ÙØ¹Ø¯Ø¯ ØªØ§Ø±ÙØ®Ù ÙÙÙØ³ ØªÙØ¯ÙØ±Ø§ Ø­Ø§ÙÙØ§.",
+                                                         "description":  "بلغ عدد المنشآت العاملة المشمولة بتعداد 2017 في هذا التجمع 96 منشأة، بما يشمل القطاع الخاص والأهلي والشركات الحكومية. العدد تاريخي وليس تقديرا حاليا.",
                                                          "verificationStatus":  "APPROVED",
                                                          "version":  1,
                                                          "createdAt":  "2026-11-30T17:18:33.358988Z",
@@ -134,13 +177,13 @@
                                                          "villageId":  1,
                                                          "source":  {
                                                                         "id":  11,
-                                                                        "title":  "Palestine: Land of Olives and Vines â Cultural Landscape of Southern Jerusalem, Battir",
+                                                                        "title":  "Palestine: Land of Olives and Vines – Cultural Landscape of Southern Jerusalem, Battir",
                                                                         "sourceType":  "website",
                                                                         "publicationDate":  null
                                                                     },
-                                                         "name":  "Ø§ÙØ²Ø±Ø§Ø¹Ø© Ø§ÙØªÙÙÙØ¯ÙØ©",
+                                                         "name":  "الزراعة التقليدية",
                                                          "activityType":  "Agriculture",
-                                                         "description":  "ØªØªÙ\u0085ÙØ² Ø§ÙÙ\u0085ÙØ·ÙØ© Ø¨Ø²Ø±Ø§Ø¹Ø© Ø§ÙØ²ÙØªÙÙ ÙØ§ÙØ¹ÙØ¨ ÙØ§ÙØ®Ø¶Ø±Ø§ÙØ§Øª ÙÙ Ø§ÙÙ\u0085Ø¯Ø±Ø¬Ø§Øª Ø§ÙØ²Ø±Ø§Ø¹ÙØ©.",
+                                                         "description":  "تتميز المنطقة بزراعة الزيتون والعنب والخضراوات في المدرجات الزراعية.",
                                                          "verificationStatus":  "APPROVED",
                                                          "version":  1,
                                                          "createdAt":  "2026-11-30T17:18:35.134762Z",
@@ -164,8 +207,8 @@
                                                                     "publicationDate":  "2015-03-30"
                                                                 },
                                                      "entryType":  "Historical event",
-                                                     "title":  "Ø¥ÙØ´Ø§Ø¡ Ø¯ÙØ± Ø§ÙØ¬ÙØ© Ø§ÙÙ\u0085ÙÙÙØ©",
-                                                     "description":  "Ø£ÙØ´Ø¦ Ø§ÙØ¯ÙØ± Ø¹Ø§Ù\u0085 1901 Ø¨Ø¥Ø´Ø±Ø§Ù Ø±Ø¦ÙØ³ Ø£Ø³Ø§ÙÙØ© Ù\u0085ÙÙØªÙÙÙØ¯ÙÙ.",
+                                                     "title":  "إنشاء دير الجنة المقفلة",
+                                                     "description":  "أنشئ الدير عام 1901 بإشراف رئيس أساقفة مونتيفيديو.",
                                                      "eventDate":  null,
                                                      "eventYear":  1901,
                                                      "verificationStatus":  "APPROVED",
@@ -181,11 +224,11 @@
                          "village":  {
                                          "id":  2,
                                          "governorateId":  1,
-                                         "nameAr":  "Ø£Ø±Ø·Ø§Ø³",
+                                         "nameAr":  "أرطاس",
                                          "nameEn":  "Artas",
-                                         "nameOrigin":  "ÙÙÙ\u0085Ø© ÙØ§ØªÙÙÙØ© ØªØ¹ÙÙ Ø§ÙØ¨Ø³ØªØ§Ù Ø£Ù Ø§ÙØ¬ÙØ©",
-                                         "localAffiliation":  "Ù\u0085Ø¬ÙØ³ ÙØ±ÙÙ Ø£Ø±Ø·Ø§Ø³",
-                                         "locationDescription":  "ØªÙØ¹ Ø¬ÙÙØ¨ ØºØ±Ø¨ Ù\u0085Ø¯ÙÙØ© Ø¨ÙØª ÙØ­Ù\u0085 ÙÙ ÙØ§Ø¯Ù Ø®ØµØ¨ Ø¨ÙÙ Ø§ÙØ¬Ø¨Ø§ÙØ ÙØªØªÙ\u0085ÙØ² Ø¨ÙÙØ±Ø© Ù\u0085ØµØ§Ø¯Ø± Ø§ÙÙ\u0085ÙØ§Ù ÙØ§ÙØ£Ø±Ø§Ø¶Ù Ø§ÙØ²Ø±Ø§Ø¹ÙØ©Ø ÙØªØ¶Ù\u0085 Ø¨Ø±Ù Ø³ÙÙÙ\u0085Ø§Ù ÙØ¯ÙØ± Ø§ÙØ¬ÙØ© Ø§ÙÙ\u0085ÙÙÙØ©.",
+                                         "nameOrigin":  "كلمة لاتينية تعني البستان أو الجنة",
+                                         "localAffiliation":  "مجلس قروي أرطاس",
+                                         "locationDescription":  "تقع جنوب غرب مدينة بيت لحم في وادٍ خصب بين الجبال، وتتميز بوفرة مصادر المياه والأراضي الزراعية، وتضم برك سليمان ودير الجنة المقفلة.",
                                          "latitude":  31.69055,
                                          "longitude":  35.18747,
                                          "elevationM":  732,
@@ -242,9 +285,9 @@
                                                                    "sourceType":  "website",
                                                                    "publicationDate":  "2015-03-30"
                                                                },
-                                                    "name":  "Ø¯ÙØ± Ø§ÙØ¬ÙØ© Ø§ÙÙ\u0085ÙÙÙØ©",
+                                                    "name":  "دير الجنة المقفلة",
                                                     "itemType":  "Religious heritage",
-                                                    "description":  "Ø¯ÙØ± ØªØ§Ø±ÙØ®Ù ÙÙØ¹ Ù\u0085ÙØ§Ø¨Ù Ø§ÙÙØ±ÙØ© ÙÙØ¹ÙØ¯ Ø¥ÙØ´Ø§Ø¤Ù Ø¥ÙÙ Ø¹Ø§Ù\u0085 1901.",
+                                                    "description":  "دير تاريخي يقع مقابل القرية ويعود إنشاؤه إلى عام 1901.",
                                                     "latitude":  null,
                                                     "longitude":  null,
                                                     "verificationStatus":  "APPROVED",
@@ -265,9 +308,9 @@
                                                                    "sourceType":  "website",
                                                                    "publicationDate":  "2015-03-30"
                                                                },
-                                                    "name":  "Ù\u0085ÙØ±Ø¬Ø§Ù Ø§ÙØ®Ø³",
+                                                    "name":  "مهرجان الخس",
                                                     "itemType":  "Intangible heritage",
-                                                    "description":  "Ù\u0085ÙØ±Ø¬Ø§Ù ØªØ±Ø§Ø«Ù ÙØ«ÙØ§ÙÙ ÙØ±ØªØ¨Ø· Ø¨Ø§ÙÙÙÙØ© Ø§ÙØ²Ø±Ø§Ø¹ÙØ© ÙÙÙØ±ÙØ©Ø ÙÙ\u0085Ø§ ÙØ±Ø¯ ÙÙ Ø£Ø±Ø´ÙÙ Ø¨ÙØ¯ÙØ© Ø¨ÙØª ÙØ­Ù\u0085.",
+                                                    "description":  "مهرجان تراثي وثقافي يرتبط بالهوية الزراعية للقرية، كما ورد في أرشيف بلدية بيت لحم.",
                                                     "latitude":  null,
                                                     "longitude":  null,
                                                     "verificationStatus":  "APPROVED",
@@ -290,9 +333,9 @@
                                                                         "sourceType":  "report",
                                                                         "publicationDate":  null
                                                                     },
-                                                         "name":  "Ø§ÙÙ\u0085ÙØ´Ø¢Øª Ø§ÙØ§ÙØªØµØ§Ø¯ÙØ© - ØªØ¹Ø¯Ø§Ø¯ 2017",
+                                                         "name":  "المنشآت الاقتصادية - تعداد 2017",
                                                          "activityType":  "Economic statistics",
-                                                         "description":  "Ø¨ÙØº Ø¹Ø¯Ø¯ Ø§ÙÙ\u0085ÙØ´Ø¢Øª Ø§ÙØ¹Ø§Ù\u0085ÙØ© Ø§ÙÙ\u0085Ø´Ù\u0085ÙÙØ© Ø¨ØªØ¹Ø¯Ø§Ø¯ 2017 ÙÙ ÙØ°Ø§ Ø§ÙØªØ¬Ù\u0085Ø¹ 63 Ù\u0085ÙØ´Ø£Ø©Ø Ø¨Ù\u0085Ø§ ÙØ´Ù\u0085Ù Ø§ÙÙØ·Ø§Ø¹ Ø§ÙØ®Ø§Øµ ÙØ§ÙØ£ÙÙÙ ÙØ§ÙØ´Ø±ÙØ§Øª Ø§ÙØ­ÙÙÙ\u0085ÙØ©. Ø§ÙØ¹Ø¯Ø¯ ØªØ§Ø±ÙØ®Ù ÙÙÙØ³ ØªÙØ¯ÙØ±Ø§ Ø­Ø§ÙÙØ§.",
+                                                         "description":  "بلغ عدد المنشآت العاملة المشمولة بتعداد 2017 في هذا التجمع 63 منشأة، بما يشمل القطاع الخاص والأهلي والشركات الحكومية. العدد تاريخي وليس تقديرا حاليا.",
                                                          "verificationStatus":  "APPROVED",
                                                          "version":  1,
                                                          "createdAt":  "2026-11-30T17:18:33.534567Z",
@@ -311,9 +354,9 @@
                                                                         "sourceType":  "website",
                                                                         "publicationDate":  "2015-03-30"
                                                                     },
-                                                         "name":  "Ø§ÙØ²Ø±Ø§Ø¹Ø© ÙÙ ÙØ§Ø¯Ù Ø£Ø±Ø·Ø§Ø³",
+                                                         "name":  "الزراعة في وادي أرطاس",
                                                          "activityType":  "Agriculture",
-                                                         "description":  "ØªØªÙ\u0085ÙØ² Ø£Ø±Ø·Ø§Ø³ Ø¨ÙØ§Ø¯ Ø²Ø±Ø§Ø¹Ù Ø®ØµØ¨ ÙØ§Ø±ØªØ¨Ø§Ø· Ø­ÙØ§ØªÙØ§ Ø§ÙÙ\u0085Ø­ÙÙØ© Ø¨Ø§ÙÙØ´Ø§Ø· Ø§ÙØ²Ø±Ø§Ø¹Ù.",
+                                                         "description":  "تتميز أرطاس بواد زراعي خصب وارتباط حياتها المحلية بالنشاط الزراعي.",
                                                          "verificationStatus":  "APPROVED",
                                                          "version":  1,
                                                          "createdAt":  "2026-11-30T17:18:35.54181Z",
@@ -332,10 +375,10 @@
                          "village":  {
                                          "id":  3,
                                          "governorateId":  1,
-                                         "nameAr":  "ÙØ­Ø§ÙÙÙ",
+                                         "nameAr":  "نحالين",
                                          "nameEn":  "Nahhalin",
                                          "nameOrigin":  null,
-                                         "localAffiliation":  "Ø¨ÙØ¯ÙØ© ÙØ­Ø§ÙÙÙ",
+                                         "localAffiliation":  "بلدية نحالين",
                                          "locationDescription":  "Village southwest of Bethlehem city in Bethlehem Governorate.",
                                          "latitude":  31.68559,
                                          "longitude":  35.12081,
@@ -367,8 +410,8 @@
                                                                     "publicationDate":  "2015-03-30"
                                                                 },
                                                      "entryType":  "Archaeology",
-                                                     "title":  "Ø§ÙØ¢Ø«Ø§Ø± Ø§ÙØªØ§Ø±ÙØ®ÙØ© ÙÙ Ø­ÙØ³Ø§Ù",
-                                                     "description":  "ØªÙØ¬Ø¯ Ø¢Ø«Ø§Ø± ÙÙ Ø§ÙÙØ±ÙØ© ØªØ¹ÙØ¯ Ø¥ÙÙ Ø§ÙØ¹ØµØ± Ø§ÙØ­Ø¯ÙØ¯Ù ÙÙØªØ±Ø§Øª ØªØ§Ø±ÙØ®ÙØ© ÙØ§Ø­ÙØ© ÙØµÙÙØ§ Ø¥ÙÙ Ø§ÙØ¹ØµÙØ± Ø§ÙÙØ³Ø·Ù.",
+                                                     "title":  "الآثار التاريخية في حوسان",
+                                                     "description":  "توجد آثار في القرية تعود إلى العصر الحديدي وفترات تاريخية لاحقة وصولا إلى العصور الوسطى.",
                                                      "eventDate":  null,
                                                      "eventYear":  null,
                                                      "verificationStatus":  "APPROVED",
@@ -384,11 +427,11 @@
                          "village":  {
                                          "id":  4,
                                          "governorateId":  1,
-                                         "nameAr":  "Ø­ÙØ³Ø§Ù",
+                                         "nameAr":  "حوسان",
                                          "nameEn":  "Husan",
                                          "nameOrigin":  null,
-                                         "localAffiliation":  "Ù\u0085Ø¬ÙØ³ ÙØ±ÙÙ Ø­ÙØ³Ø§Ù",
-                                         "locationDescription":  "ØªÙØ¹ ØºØ±Ø¨ Ù\u0085Ø¯ÙÙØ© Ø¨ÙØª ÙØ­Ù\u0085 ÙÙ Ù\u0085ÙØ·ÙØ© Ø¬Ø¨ÙÙØ© ÙØªØ±Ø§ÙØ­ Ø§Ø±ØªÙØ§Ø¹ÙØ§ Ø¨ÙÙ 750 Ù900 Ù\u0085ØªØ± ÙÙÙ Ø³Ø·Ø­ Ø§ÙØ¨Ø­Ø±Ø ÙØªØ´ØªÙØ± Ø¨Ø§ÙÙÙØ§Ø¨ÙØ¹ Ø§ÙØ·Ø¨ÙØ¹ÙØ© ÙØ§ÙÙ\u0085Ø¯Ø±Ø¬Ø§Øª Ø§ÙØ²Ø±Ø§Ø¹ÙØ©Ø ÙÙ\u0085Ù Ø£Ø¨Ø±Ø² Ù\u0085Ø¹Ø§ÙÙ\u0085ÙØ§ Ø¹ÙÙ Ø§ÙÙÙÙØ©.",
+                                         "localAffiliation":  "مجلس قروي حوسان",
+                                         "locationDescription":  "تقع غرب مدينة بيت لحم في منطقة جبلية يتراوح ارتفاعها بين 750 و900 متر فوق سطح البحر، وتشتهر بالينابيع الطبيعية والمدرجات الزراعية، ومن أبرز معالمها عين الهوية.",
                                          "latitude":  31.70802,
                                          "longitude":  35.13561,
                                          "elevationM":  809,
@@ -427,9 +470,9 @@
                                                                    "sourceType":  "website",
                                                                    "publicationDate":  "2015-03-30"
                                                                },
-                                                    "name":  "Ø®Ø±Ø¨Ø© Ø§ÙØ´ÙÙ ÙØ£Ù\u0085 Ø§ÙÙÙØ¹Ø©",
+                                                    "name":  "خربة الشقف وأم القلعة",
                                                     "itemType":  "Archaeological site",
-                                                    "description":  "Ù\u0085ÙØ§ÙØ¹ Ø£Ø«Ø±ÙØ© ØªÙØ¹ ÙÙ Ù\u0085Ø­ÙØ· ÙØ±ÙØ© Ø­ÙØ³Ø§ÙØ ÙØ±Ø¯ Ø°ÙØ±ÙØ§ ÙÙ Ø£Ø±Ø´ÙÙ Ø¨ÙØ¯ÙØ© Ø¨ÙØª ÙØ­Ù\u0085.",
+                                                    "description":  "مواقع أثرية تقع في محيط قرية حوسان، ورد ذكرها في أرشيف بلدية بيت لحم.",
                                                     "latitude":  null,
                                                     "longitude":  null,
                                                     "verificationStatus":  "APPROVED",
@@ -453,7 +496,7 @@
                          "village":  {
                                          "id":  5,
                                          "governorateId":  1,
-                                         "nameAr":  "ÙØ§Ø¯Ù ÙÙÙÙÙ",
+                                         "nameAr":  "وادي فوكين",
                                          "nameEn":  "Wadi Fukin",
                                          "nameOrigin":  null,
                                          "localAffiliation":  null,
@@ -483,7 +526,7 @@
                          "village":  {
                                          "id":  6,
                                          "governorateId":  1,
-                                         "nameAr":  "Ø§ÙÙÙØ¬Ø©",
+                                         "nameAr":  "الولجة",
                                          "nameEn":  "Al-Walaja",
                                          "nameOrigin":  null,
                                          "localAffiliation":  null,
@@ -523,9 +566,9 @@
                                                                "sourceType":  "website",
                                                                "publicationDate":  "2015-03-30"
                                                            },
-                                                "name":  "Ù\u0085Ø¯Ø±Ø³Ø© Ø§ÙØ£ÙÙØ±ÙØ§ Ø§ÙØ£Ø³Ø§Ø³ÙØ©",
+                                                "name":  "مدرسة الأونروا الأساسية",
                                                 "facilityType":  "Education",
-                                                "description":  "Ù\u0085Ø¯Ø±Ø³Ø© Ø£Ø³Ø§Ø³ÙØ© ÙØ±Ø¯ Ø°ÙØ±ÙØ§ ÙÙ Ø£Ø±Ø´ÙÙ Ø¨ÙØ¯ÙØ© Ø¨ÙØª ÙØ­Ù\u0085Ø ÙØ¬ÙØ¯ÙØ§ Ø§ÙØªØ´ØºÙÙÙ Ø§ÙØ­Ø§ÙÙ ÙØ­ØªØ§Ø¬ Ø¥ÙÙ ØªØ­ÙÙ.",
+                                                "description":  "مدرسة أساسية ورد ذكرها في أرشيف بلدية بيت لحم؛ وجودها التشغيلي الحالي يحتاج إلى تحقق.",
                                                 "latitude":  null,
                                                 "longitude":  null,
                                                 "verificationStatus":  "APPROVED",
@@ -546,9 +589,9 @@
                                                                "sourceType":  "website",
                                                                "publicationDate":  "2015-03-30"
                                                            },
-                                                "name":  "Ø±ÙØ¶Ø© Ø£Ø·ÙØ§Ù",
+                                                "name":  "روضة أطفال",
                                                 "facilityType":  "Education",
-                                                "description":  "ÙØ±Ø¯ Ø°ÙØ± Ø±ÙØ¶Ø© Ø£Ø·ÙØ§Ù Ø¶Ù\u0085Ù ÙØµÙ Ø§ÙÙØ±ÙØ© ÙÙ Ø£Ø±Ø´ÙÙ Ø§ÙØ¨ÙØ¯ÙØ©. Ø§ÙØ¨ÙØ§ÙØ§Øª ØªØ§Ø±ÙØ®ÙØ©.",
+                                                "description":  "ورد ذكر روضة أطفال ضمن وصف القرية في أرشيف البلدية. البيانات تاريخية.",
                                                 "latitude":  null,
                                                 "longitude":  null,
                                                 "verificationStatus":  "APPROVED",
@@ -574,9 +617,9 @@
                                                                         "sourceType":  "report",
                                                                         "publicationDate":  null
                                                                     },
-                                                         "name":  "Ø§ÙÙ\u0085ÙØ´Ø¢Øª Ø§ÙØ§ÙØªØµØ§Ø¯ÙØ© - ØªØ¹Ø¯Ø§Ø¯ 2017",
+                                                         "name":  "المنشآت الاقتصادية - تعداد 2017",
                                                          "activityType":  "Economic statistics",
-                                                         "description":  "Ø¨ÙØº Ø¹Ø¯Ø¯ Ø§ÙÙ\u0085ÙØ´Ø¢Øª Ø§ÙØ¹Ø§Ù\u0085ÙØ© Ø§ÙÙ\u0085Ø´Ù\u0085ÙÙØ© Ø¨ØªØ¹Ø¯Ø§Ø¯ 2017 ÙÙ ÙØ°Ø§ Ø§ÙØªØ¬Ù\u0085Ø¹ 31 Ù\u0085ÙØ´Ø£Ø©Ø Ø¨Ù\u0085Ø§ ÙØ´Ù\u0085Ù Ø§ÙÙØ·Ø§Ø¹ Ø§ÙØ®Ø§Øµ ÙØ§ÙØ£ÙÙÙ ÙØ§ÙØ´Ø±ÙØ§Øª Ø§ÙØ­ÙÙÙ\u0085ÙØ©. Ø§ÙØ¹Ø¯Ø¯ ØªØ§Ø±ÙØ®Ù ÙÙÙØ³ ØªÙØ¯ÙØ±Ø§ Ø­Ø§ÙÙØ§.",
+                                                         "description":  "بلغ عدد المنشآت العاملة المشمولة بتعداد 2017 في هذا التجمع 31 منشأة، بما يشمل القطاع الخاص والأهلي والشركات الحكومية. العدد تاريخي وليس تقديرا حاليا.",
                                                          "verificationStatus":  "APPROVED",
                                                          "version":  1,
                                                          "createdAt":  "2026-11-30T17:18:34.20258Z",
@@ -595,7 +638,7 @@
                          "village":  {
                                          "id":  7,
                                          "governorateId":  2,
-                                         "nameAr":  "Ø¹ÙÙ ÙÙÙÙØ§",
+                                         "nameAr":  "عين قينيا",
                                          "nameEn":  "Ein Qiniya",
                                          "nameOrigin":  null,
                                          "localAffiliation":  null,
@@ -625,7 +668,7 @@
                          "village":  {
                                          "id":  8,
                                          "governorateId":  2,
-                                         "nameAr":  "Ø¹Ø§Ø¨ÙØ¯",
+                                         "nameAr":  "عابود",
                                          "nameEn":  "Aboud",
                                          "nameOrigin":  null,
                                          "localAffiliation":  null,
@@ -655,8 +698,8 @@
                          "village":  {
                                          "id":  9,
                                          "governorateId":  2,
-                                         "nameAr":  "Ø¯ÙØ±Ø§ Ø§ÙÙØ±Ø¹",
-                                         "nameEn":  "Dura Al-Qariâ",
+                                         "nameAr":  "دورا القرع",
+                                         "nameEn":  "Dura Al-Qari’",
                                          "nameOrigin":  null,
                                          "localAffiliation":  null,
                                          "locationDescription":  "Village northeast of Ramallah city in Ramallah and Al-Bireh Governorate.",
@@ -702,7 +745,7 @@
                          "village":  {
                                          "id":  10,
                                          "governorateId":  2,
-                                         "nameAr":  "Ø±Ø£Ø³ ÙØ±ÙØ±",
+                                         "nameAr":  "رأس كركر",
                                          "nameEn":  "Ras Karkar",
                                          "nameOrigin":  null,
                                          "localAffiliation":  null,
