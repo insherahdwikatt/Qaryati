@@ -92,26 +92,205 @@ public class OpenApiConfig {
     }
 
     /** Adds the shared error responses and the write-security requirement to every operation. */
-    @Bean
-    OpenApiCustomizer problemResponsesCustomizer() {
-        return openApi -> openApi.getPaths().forEach((path, item) -> item.readOperationsMap().forEach((method, operation) -> {
-            ApiResponses responses = operation.getResponses() == null ? new ApiResponses() : operation.getResponses();
-            boolean unsafe = method != PathItem.HttpMethod.GET && method != PathItem.HttpMethod.HEAD;
-            responses.putIfAbsent("400", problem("Invalid request, parameters or body"));
-            responses.putIfAbsent("500", problem("Unexpected server error (sanitized)"));
-            if (unsafe) {
-                responses.putIfAbsent("401", problem("Authentication required"));
-                responses.putIfAbsent("403", problem("Role denied or CSRF token missing/invalid"));
-                responses.putIfAbsent("429", problem("Rate limit exceeded; see Retry-After"));
-                if (operation.getSecurity() == null && !path.equals("/api/v1/auth/login")) {
-                    operation.addSecurityItem(new SecurityRequirement().addList(SESSION).addList(CSRF));
+
+@Bean
+OpenApiCustomizer problemResponsesCustomizer() {
+
+    return openApi -> openApi.getPaths().forEach(
+        (path, item) -> item.readOperationsMap().forEach(
+            (method, operation) -> {
+
+                ApiResponses responses =
+                        operation.getResponses() == null
+                                ? new ApiResponses()
+                                : operation.getResponses();
+
+                boolean unsafe =
+                        method != PathItem.HttpMethod.GET &&
+                        method != PathItem.HttpMethod.HEAD;
+
+                boolean registration =
+                        method == PathItem.HttpMethod.POST &&
+                        path.equals("/api/v1/auth/register");
+
+                boolean login =
+                        path.equals("/api/v1/auth/login");
+
+                boolean administratorRead =
+                        method == PathItem.HttpMethod.GET &&
+                        (
+                            path.equals("/api/v1/audit-logs") ||
+                            path.equals("/api/v1/sources") ||
+                            path.startsWith("/api/v1/sources/") ||
+                            path.endsWith("/sources") ||
+                            path.endsWith("/geocode")
+                        );
+
+                boolean authenticatedRead =
+                        method == PathItem.HttpMethod.GET &&
+                        (
+                            path.equals("/api/v1/auth/me") ||
+                            path.equals("/api/v1/source-references")
+                        );
+
+                responses.putIfAbsent(
+                        "400",
+                        problem("Invalid request, parameters or body")
+                );
+
+                responses.putIfAbsent(
+                        "500",
+                        problem("Unexpected server error (sanitized)")
+                );
+
+                if (registration) {
+
+                    operation.setTags(
+                            List.of("Authentication")
+                    );
+
+                    operation.setSummary(
+                            "Register a new contributor account"
+                    );
+
+                    operation.setDescription(
+                            "Public registration. No prior login is required. "
+                            + "Obtain a session cookie and CSRF token from "
+                            + "GET /api/v1/auth/csrf first. "
+                            + "New users receive the CONTRIBUTOR role only. "
+                            + "Registration does not automatically log in the user."
+                    );
+
+                    operation.setSecurity(List.of());
+
+                    operation.addParametersItem(
+                            csrfParameter()
+                    );
+
+                    responses.remove("200");
+
+                    responses.addApiResponse(
+                            "201",
+                            new ApiResponse()
+                                    .description(
+                                            "Contributor account created"
+                                    )
+                                    .content(
+                                            new Content().addMediaType(
+                                                    "application/json",
+                                                    new MediaType().schema(
+                                                            new Schema<>()
+                                                                    .$ref(
+                                                                        "#/components/schemas/CurrentUserResponse"
+                                                                    )
+                                                    )
+                                            )
+                                    )
+                    );
+
+                    responses.putIfAbsent(
+                            "403",
+                            problem("Missing or invalid CSRF token")
+                    );
+
+                    responses.putIfAbsent(
+                            "409",
+                            problem("Username or data conflict")
+                    );
+
+                    responses.putIfAbsent(
+                            "415",
+                            problem("Unsupported content type")
+                    );
+
+                    responses.putIfAbsent(
+                            "429",
+                            problem("Rate limit exceeded; see Retry-After")
+                    );
+
+                } else if (unsafe) {
+
+                    responses.putIfAbsent(
+                            "401",
+                            problem("Authentication required")
+                    );
+
+                    responses.putIfAbsent(
+                            "403",
+                            problem("Role denied or CSRF token missing/invalid")
+                    );
+
+                    responses.putIfAbsent(
+                            "429",
+                            problem("Rate limit exceeded; see Retry-After")
+                    );
+
+                    if (
+                            operation.getSecurity() == null &&
+                            !login
+                    ) {
+
+                        operation.addSecurityItem(
+                                new SecurityRequirement()
+                                        .addList(SESSION)
+                                        .addList(CSRF)
+                        );
+                    }
                 }
+
+                if (administratorRead || authenticatedRead) {
+
+                    operation.addSecurityItem(
+                            new SecurityRequirement()
+                                    .addList(SESSION)
+                    );
+
+                    responses.putIfAbsent(
+                            "401",
+                            problem("Authentication required")
+                    );
+
+                    responses.putIfAbsent(
+                            "403",
+                            problem("Insufficient permissions")
+                    );
+                }
+
+                if (administratorRead) {
+
+                    String description =
+                            operation.getDescription();
+
+                    operation.setDescription(
+                            (description == null
+                                    ? ""
+                                    : description + "\n\n")
+                            + "Requires the ADMINISTRATOR role."
+                    );
+                }
+
+                if (path.contains("{")) {
+
+                    responses.putIfAbsent(
+                            "404",
+                            problem("Resource not found")
+                    );
+                }
+
+                if (path.endsWith("/geocode")) {
+
+                    responses.putIfAbsent(
+                            "503",
+                            problem("Geocoding provider unavailable")
+                    );
+                }
+
+                operation.setResponses(responses);
             }
-            if (path.contains("{")) responses.putIfAbsent("404", problem("Resource not found"));
-            if (path.endsWith("/geocode")) responses.putIfAbsent("503", problem("Geocoding provider unavailable"));
-            operation.setResponses(responses);
-        }));
-    }
+        )
+    );
+}
+
 
     private static Operation loginOperation() {
         Schema<?> form = new ObjectSchema()
@@ -146,19 +325,55 @@ public class OpenApiConfig {
                 .addMediaType(PROBLEM_JSON, new MediaType().schema(new Schema<>().$ref(PROBLEM))));
     }
 
-    private static Schema<?> problemSchema() {
-        return new ObjectSchema().description("RFC 9457 ProblemDetail used for every error response")
-                .addProperty("type", new StringSchema().example("about:blank"))
-                .addProperty("title", new StringSchema().example("Not Found"))
-                .addProperty("status", new IntegerSchema().example(404))
-                .addProperty("detail", new StringSchema().example("The requested resource was not found."))
-                .addProperty("instance", new StringSchema().example("/api/v1/villages/123"))
-                .addProperty("requestId", new StringSchema().example("3f1c2a9e-1d4b-4c55-9d0e-2b8f7f1e6a10"))
-                .addProperty("errors", new ArraySchema().items(new Schema<>().$ref("#/components/schemas/ValidationError"))
-                        .description("Present only for validation failures"))
-                .required(List.of("type", "title", "status"))
-                .example(Map.of("type", "about:blank", "title", "Conflict", "status", 409,
-                        "detail", "The request conflicts with existing data.", "instance", "/api/v1/villages/123",
-                        "requestId", "3f1c2a9e-1d4b-4c55-9d0e-2b8f7f1e6a10"));
-    }
-}
+
+private static Schema<?> problemSchema() {
+
+    return new ObjectSchema()
+            .description(
+                "RFC 9457 ProblemDetail used for error responses"
+            )
+            .addProperty(
+                "type",
+                new StringSchema()
+                    .example("about:blank")
+            )
+            .addProperty(
+                "title",
+                new StringSchema()
+                    .description("HTTP error title")
+            )
+            .addProperty(
+                "status",
+                new IntegerSchema()
+                    .description("HTTP response status code")
+            )
+            .addProperty(
+                "detail",
+                new StringSchema()
+                    .description("Explanation of the error")
+            )
+            .addProperty(
+                "instance",
+                new StringSchema()
+                    .description("Request path")
+            )
+            .addProperty(
+                "requestId",
+                new StringSchema()
+                    .description("Request correlation identifier")
+            )
+            .addProperty(
+                "errors",
+                new ArraySchema()
+                    .items(
+                        new Schema<>()
+                            .$ref("#/components/schemas/ValidationError")
+                    )
+                    .description(
+                        "Present only for validation failures"
+                    )
+            )
+            .required(
+                List.of("type", "title", "status")
+            );
+}}

@@ -4,12 +4,14 @@ param(
     [ValidateSet('Export', 'Import')]
     [string]$Mode,
 
-    [switch]$ReplaceDescriptions
+    [switch]$ReplaceDescriptions,
+
+    [string]$BaseUrl = 'http://localhost:8080/api/v1'
 )
 
 $ErrorActionPreference = 'Stop'
 
-$base = 'http://localhost:8080/api/v1'
+$base = $BaseUrl.TrimEnd('/')
 
 $file = Join-Path $PSScriptRoot '../docs/meera-public-village-data.json'
 

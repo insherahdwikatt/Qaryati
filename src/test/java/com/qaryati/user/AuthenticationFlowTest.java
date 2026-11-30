@@ -262,15 +262,28 @@ class AuthenticationFlowTest {
                 .collect(java.util.stream.Collectors.toSet()));
     }
 
-    @Test
-    void noPublicRegistrationAndCollectionsRemainPublic() throws Exception {
-        mvc.perform(get("/api/v1/governorates")).andExpect(status().isOk()).andExpect(content().json("[]"));
-        mvc.perform(get("/api/v1/villages")).andExpect(status().isOk())
-                .andExpect(jsonPath("$.content").isEmpty()).andExpect(jsonPath("$.totalElements").value(0));
-        Client client = loggedIn();
-        mvc.perform(post("/api/v1/auth/register").session(client.session()).header(client.header(), client.token()))
-                .andExpect(status().isForbidden());
-    }
+
+@Test
+void collectionsRemainPublicAndRegistrationRequiresJson()
+        throws Exception {
+
+    mvc.perform(get("/api/v1/governorates"))
+            .andExpect(status().isOk())
+            .andExpect(content().json("[]"));
+
+    mvc.perform(get("/api/v1/villages"))
+            .andExpect(status().isOk())
+            .andExpect(jsonPath("$.content").isEmpty())
+            .andExpect(jsonPath("$.totalElements").value(0));
+
+    Client client = loggedIn();
+
+    mvc.perform(post("/api/v1/auth/register")
+            .session(client.session())
+            .header(client.header(), client.token()))
+            .andExpect(status().isUnsupportedMediaType());
+}
+
 
     Client loginWithRoles(String... names) throws Exception {
         Set<Role> persistedRoles = new java.util.HashSet<>();
