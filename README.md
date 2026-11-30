@@ -1,4 +1,4 @@
-﻿# Qaryati
+# Qaryati
 
 Qaryati is an API-centric platform for organizing and providing reliable information about Palestinian villages.
 
@@ -510,3 +510,157 @@ Compose currently passes `QARYATI_SESSION_COOKIE_SECURE=false` by default,
 overriding the prod profile's `true` default. An HTTPS deployment must explicitly
 set it to `true` and verify TLS/proxy configuration and trusted forwarded headers.
 Selecting `prod` alone is insufficient.
+
+
+## Frontend Application
+
+Qaryati includes a responsive Arabic RTL frontend built
+with React and Vite.
+
+### Features
+
+- Village browsing, searching and governorate filtering.
+- Detailed village profiles and information categories.
+- User registration, login and logout.
+- Administrator village management.
+- Data approval and rejection workflows.
+- Population and village statistics.
+- Source and reference display.
+
+### Running the Frontend
+
+Requirements: Node.js, npm and a running backend.
+
+From the repository root:
+
+    docker compose up -d --build
+    cd frontend
+    npm install
+    npm run dev
+
+Frontend: http://localhost:5173
+
+Backend: http://localhost:8080
+
+Swagger UI: http://localhost:8080/swagger-ui.html
+
+## User Registration
+
+New users can register through:
+
+    POST /api/v1/auth/register
+
+All registered users receive the CONTRIBUTOR role.
+Administrative privileges cannot be assigned through
+registration.
+
+Registration follows the existing layered architecture:
+
+- RegistrationController: HTTP request handling.
+- RegistrationRequest: DTO and input validation.
+- RegistrationService: business logic and transactions.
+- Repositories: persistence operations.
+
+Passwords are hashed using BCrypt. Registration is
+protected by CSRF and rate limiting.
+
+## Village Data Export and Import
+
+The project includes a reusable PowerShell script:
+
+    scripts/village-data.ps1
+
+The exported dataset is stored in:
+
+    docs/meera-public-village-data.json
+
+The current dataset includes:
+
+- 2 governorates.
+- 10 villages.
+- 5 referenced sources.
+- 20 approved information records.
+
+### Export
+
+    powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\village-data.ps1 -Mode Export
+
+### Import
+
+Before importing, start the backend, initialize the
+starter dataset and prepare an administrator account.
+
+    powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\village-data.ps1 -Mode Import
+
+The importer:
+
+- Preserves UTF-8 Arabic text.
+- Matches resources without relying on identical database IDs.
+- Preserves existing village information by default.
+- Skips matching records to prevent duplication.
+- Uses the existing authenticated REST APIs.
+- Requires independent review of newly imported records.
+
+Local credentials and user accounts are not exported.
+
+The importer is not transactional across all API calls.
+A failed import may leave partially imported data.
+
+Local verification successfully matched all 10 villages
+and skipped 20 existing records without creating
+duplicates.
+Fresh-database import verification was completed successfully
+on 2026-11-30 using an isolated Docker Compose environment.
+
+First import results:
+
+- Matched 2 governorates and 10 villages.
+- Updated 4 village profiles.
+- Created 1 new source.
+- Created 17 new information records.
+- Skipped 3 existing records.
+
+Second import results:
+
+- Updated villages: 0.
+- Created sources: 0.
+- Created records: 0.
+- Skipped existing records: 20.
+
+These results demonstrate successful import and repeat-run
+idempotency for the tested dataset.
+
+The original development database remained unaffected.
+
+
+## Registration Testing
+
+Registration integration tests use an isolated PostgreSQL
+database through Testcontainers.
+
+Covered scenarios:
+
+- Successful registration and login.
+- BCrypt password hashing.
+- Duplicate username rejection.
+- Password length validation.
+- Privilege escalation prevention.
+- CSRF protection.
+- UTF-8 password byte-limit validation.
+
+Run registration tests:
+
+    .\mvnw.cmd "-Dtest=RegistrationApiTest" test
+
+## Final Regression Testing — 2026-11-30
+
+- Total automated tests: 385
+- Passed: 385
+- Failures: 0
+- Errors: 0
+- Skipped: 0
+- Build status: SUCCESS
+- Execution time: 4 minutes and 7 seconds
+
+All backend regression tests passed after the registration
+refactoring and OpenAPI documentation improvements.
