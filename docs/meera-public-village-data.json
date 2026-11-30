@@ -1,0 +1,772 @@
+{
+    "sources":  [
+                    {
+                        "id":  2,
+                        "title":  "Artas Village Profile",
+                        "sourceType":  "report",
+                        "authorOrOrganization":  "Applied Research Institute–Jerusalem (ARIJ)",
+                        "url":  "https://www.palestineremembered.com/images/V2/Books/Arij/Bethlehem/Artas/en/Artas-vp-en.pdf",
+                        "publicationDate":  null,
+                        "citationDetails":  "Printed p.4 Location and Physical Characteristics; p.7 Population; accessed 2026-11-29; publication year 2010 (day unknown); ARIJ-authored report consulted through the Palestine Remembered PDF mirror; cover year is not a known publication day."
+                    },
+                    {
+                        "id":  6,
+                        "title":  "Villages",
+                        "sourceType":  "website",
+                        "authorOrOrganization":  "Bethlehem Municipality",
+                        "url":  "https://bethlehem-city.org/ar/archive-content-1475",
+                        "publicationDate":  "2015-03-30",
+                        "citationDetails":  "Al-Walaja section; only location and administrative affiliation used; accessed 2026-11-29"
+                    },
+                    {
+                        "id":  4,
+                        "title":  "Husan Village Profile",
+                        "sourceType":  "report",
+                        "authorOrOrganization":  "Applied Research Institute–Jerusalem (ARIJ)",
+                        "url":  "https://www.palestineremembered.com/images/V2/Books/Arij/Bethlehem/Husan/en/Husan-vp-en.pdf",
+                        "publicationDate":  null,
+                        "citationDetails":  "Printed p.4 Location and Physical Characteristics; p.7 Population; accessed 2026-11-29; publication year 2010 (day unknown); ARIJ-authored report consulted through the Palestine Remembered PDF mirror; cover year is not a known publication day."
+                    },
+                    {
+                        "id":  11,
+                        "title":  "Palestine: Land of Olives and Vines – Cultural Landscape of Southern Jerusalem, Battir",
+                        "sourceType":  "website",
+                        "authorOrOrganization":  "UNESCO World Heritage Centre",
+                        "url":  "https://whc.unesco.org/en/list/1492/",
+                        "publicationDate":  null,
+                        "citationDetails":  "Description; Outstanding Universal Value, Brief synthesis and Integrity; accessed 2026-11-29"
+                    },
+                    {
+                        "id":  13,
+                        "title":  "PHC 2017: Main Indicators by Locality Type",
+                        "sourceType":  "report",
+                        "authorOrOrganization":  "Palestinian Central Bureau of Statistics",
+                        "url":  "https://www.pcbs.gov.ps/Downloads/book2498.pdf",
+                        "publicationDate":  null,
+                        "citationDetails":  "Tables 8 and 11, printed pages 47-49 and 53."
+                    }
+                ],
+    "schemaVersion":  1,
+    "exportedAt":  "2026-11-30",
+    "governorates":  [
+                         {
+                             "nameAr":  "بيت لحم",
+                             "nameEn":  "Bethlehem",
+                             "createdAt":  "2026-11-30T16:26:37.689825Z",
+                             "id":  1
+                         },
+                         {
+                             "nameAr":  "رام الله والبيرة",
+                             "nameEn":  "Ramallah and Al-Bireh",
+                             "createdAt":  "2026-11-30T16:26:37.689825Z",
+                             "id":  2
+                         }
+                     ],
+    "villages":  [
+                     {
+                         "history-entries":  [
+                                                 {
+                                                     "id":  1,
+                                                     "villageId":  1,
+                                                     "source":  {
+                                                                    "id":  11,
+                                                                    "title":  "Palestine: Land of Olives and Vines – Cultural Landscape of Southern Jerusalem, Battir",
+                                                                    "sourceType":  "website",
+                                                                    "publicationDate":  null
+                                                                },
+                                                     "entryType":  "Cultural history",
+                                                     "title":  "إدراج بتير على قائمة التراث العالمي",
+                                                     "description":  "أدرجت اليونسكو المشهد الثقافي الزراعي في منطقة بتير على قائمة التراث العالمي عام 2014.",
+                                                     "eventDate":  null,
+                                                     "eventYear":  2014,
+                                                     "verificationStatus":  "APPROVED",
+                                                     "version":  1,
+                                                     "createdAt":  "2026-11-30T17:18:35.027093Z",
+                                                     "updatedAt":  "2026-11-30T17:37:42.796534Z",
+                                                     "createdBy":  null,
+                                                     "reviewedBy":  null,
+                                                     "reviewedAt":  null,
+                                                     "decisionReason":  null
+                                                 }
+                                             ],
+                         "village":  {
+                                         "id":  1,
+                                         "governorateId":  1,
+                                         "nameAr":  "بتير",
+                                         "nameEn":  "Battir",
+                                         "nameOrigin":  "يُقال إنها مشتقة من الكلمة الفينيقية باتارا، أو من بيت الطير",
+                                         "localAffiliation":  "بلدية بتير",
+                                         "locationDescription":  "تقع شمال غرب مدينة بيت لحم، وتتميز بالمدرجات الزراعية الحجرية وينابيع المياه الطبيعية وأنظمة الري التقليدية، وقد أدرج مشهدها الثقافي ضمن قائمة التراث العالمي لليونسكو عام 2014.",
+                                         "latitude":  31.71945,
+                                         "longitude":  35.14103,
+                                         "elevationM":  632,
+                                         "landAreaKm2":  6.681
+                                     },
+                         "population-records":  [
+                                                    {
+                                                        "id":  5,
+                                                        "villageId":  1,
+                                                        "populationValue":  4696,
+                                                        "referenceYear":  2017,
+                                                        "referenceDate":  null,
+                                                        "comparisonContext":  "Total population of the PCBS locality, both sexes, including census undercount estimates.",
+                                                        "citationDetails":  "PCBS 2017 census, printed page 53.",
+                                                        "source":  {
+                                                                       "id":  13,
+                                                                       "title":  "PHC 2017: Main Indicators by Locality Type",
+                                                                       "sourceType":  "report",
+                                                                       "publicationDate":  null
+                                                                   },
+                                                        "status":  "APPROVED",
+                                                        "revision":  0,
+                                                        "supersedesId":  null
+                                                    }
+                                                ],
+                         "facilities":  [
+
+                                        ],
+                         "heritage-items":  [
+                                                {
+                                                    "id":  1,
+                                                    "villageId":  1,
+                                                    "source":  {
+                                                                   "id":  11,
+                                                                   "title":  "Palestine: Land of Olives and Vines – Cultural Landscape of Southern Jerusalem, Battir",
+                                                                   "sourceType":  "website",
+                                                                   "publicationDate":  null
+                                                               },
+                                                    "name":  "Battir cultural landscape: terraces and irrigation",
+                                                    "itemType":  "cultural_landscape",
+                                                    "description":  "Stone agricultural terraces and spring-fed irrigation channels form part of the cultural landscape near Battir; UNESCO describes a traditional system for sharing irrigation water among village families. [Description; Outstanding Universal Value, Brief synthesis and Integrity; accessed 2026-11-29]",
+                                                    "latitude":  null,
+                                                    "longitude":  null,
+                                                    "verificationStatus":  "APPROVED",
+                                                    "version":  1,
+                                                    "createdAt":  "2026-11-30T16:26:37.689825Z",
+                                                    "updatedAt":  "2026-11-30T17:37:48.596322Z",
+                                                    "createdBy":  null,
+                                                    "reviewedBy":  null,
+                                                    "reviewedAt":  null,
+                                                    "decisionReason":  null
+                                                }
+                                            ],
+                         "economic-activities":  [
+                                                     {
+                                                         "id":  1,
+                                                         "villageId":  1,
+                                                         "source":  {
+                                                                        "id":  13,
+                                                                        "title":  "PHC 2017: Main Indicators by Locality Type",
+                                                                        "sourceType":  "report",
+                                                                        "publicationDate":  null
+                                                                    },
+                                                         "name":  "المنشآت الاقتصادية - تعداد 2017",
+                                                         "activityType":  "Economic statistics",
+                                                         "description":  "بلغ عدد المنشآت العاملة المشمولة بتعداد 2017 في هذا التجمع 96 منشأة، بما يشمل القطاع الخاص والأهلي والشركات الحكومية. العدد تاريخي وليس تقديرا حاليا.",
+                                                         "verificationStatus":  "APPROVED",
+                                                         "version":  1,
+                                                         "createdAt":  "2026-11-30T17:18:33.358988Z",
+                                                         "updatedAt":  "2026-11-30T17:37:54.202668Z",
+                                                         "createdBy":  null,
+                                                         "reviewedBy":  null,
+                                                         "reviewedAt":  null,
+                                                         "decisionReason":  null
+                                                     },
+                                                     {
+                                                         "id":  11,
+                                                         "villageId":  1,
+                                                         "source":  {
+                                                                        "id":  11,
+                                                                        "title":  "Palestine: Land of Olives and Vines – Cultural Landscape of Southern Jerusalem, Battir",
+                                                                        "sourceType":  "website",
+                                                                        "publicationDate":  null
+                                                                    },
+                                                         "name":  "الزراعة التقليدية",
+                                                         "activityType":  "Agriculture",
+                                                         "description":  "تتميز المنطقة بزراعة الزيتون والعنب والخضراوات في المدرجات الزراعية.",
+                                                         "verificationStatus":  "APPROVED",
+                                                         "version":  1,
+                                                         "createdAt":  "2026-11-30T17:18:35.134762Z",
+                                                         "updatedAt":  "2026-11-30T17:37:58.005396Z",
+                                                         "createdBy":  null,
+                                                         "reviewedBy":  null,
+                                                         "reviewedAt":  null,
+                                                         "decisionReason":  null
+                                                     }
+                                                 ]
+                     },
+                     {
+                         "history-entries":  [
+                                                 {
+                                                     "id":  2,
+                                                     "villageId":  2,
+                                                     "source":  {
+                                                                    "id":  6,
+                                                                    "title":  "Villages",
+                                                                    "sourceType":  "website",
+                                                                    "publicationDate":  "2015-03-30"
+                                                                },
+                                                     "entryType":  "Historical event",
+                                                     "title":  "إنشاء دير الجنة المقفلة",
+                                                     "description":  "أنشئ الدير عام 1901 بإشراف رئيس أساقفة مونتيفيديو.",
+                                                     "eventDate":  null,
+                                                     "eventYear":  1901,
+                                                     "verificationStatus":  "APPROVED",
+                                                     "version":  1,
+                                                     "createdAt":  "2026-11-30T17:18:35.350038Z",
+                                                     "updatedAt":  "2026-11-30T17:35:45.158079Z",
+                                                     "createdBy":  null,
+                                                     "reviewedBy":  null,
+                                                     "reviewedAt":  null,
+                                                     "decisionReason":  null
+                                                 }
+                                             ],
+                         "village":  {
+                                         "id":  2,
+                                         "governorateId":  1,
+                                         "nameAr":  "أرطاس",
+                                         "nameEn":  "Artas",
+                                         "nameOrigin":  "كلمة لاتينية تعني البستان أو الجنة",
+                                         "localAffiliation":  "مجلس قروي أرطاس",
+                                         "locationDescription":  "تقع جنوب غرب مدينة بيت لحم في وادٍ خصب بين الجبال، وتتميز بوفرة مصادر المياه والأراضي الزراعية، وتضم برك سليمان ودير الجنة المقفلة.",
+                                         "latitude":  31.69055,
+                                         "longitude":  35.18747,
+                                         "elevationM":  732,
+                                         "landAreaKm2":  4.275
+                                     },
+                         "population-records":  [
+                                                    {
+                                                        "id":  1,
+                                                        "villageId":  2,
+                                                        "populationValue":  3663,
+                                                        "referenceYear":  2007,
+                                                        "referenceDate":  null,
+                                                        "comparisonContext":  "PCBS 2007 census population; locality boundary as reported in ARIJ profile",
+                                                        "citationDetails":  "Printed p.7, Population; accessed 2026-11-29",
+                                                        "source":  {
+                                                                       "id":  2,
+                                                                       "title":  "Artas Village Profile",
+                                                                       "sourceType":  "report",
+                                                                       "publicationDate":  null
+                                                                   },
+                                                        "status":  "APPROVED",
+                                                        "revision":  0,
+                                                        "supersedesId":  null
+                                                    },
+                                                    {
+                                                        "id":  6,
+                                                        "villageId":  2,
+                                                        "populationValue":  5745,
+                                                        "referenceYear":  2017,
+                                                        "referenceDate":  null,
+                                                        "comparisonContext":  "Total population of the PCBS locality, both sexes, including census undercount estimates.",
+                                                        "citationDetails":  "PCBS 2017 census, printed page 53.",
+                                                        "source":  {
+                                                                       "id":  13,
+                                                                       "title":  "PHC 2017: Main Indicators by Locality Type",
+                                                                       "sourceType":  "report",
+                                                                       "publicationDate":  null
+                                                                   },
+                                                        "status":  "APPROVED",
+                                                        "revision":  0,
+                                                        "supersedesId":  null
+                                                    }
+                                                ],
+                         "facilities":  [
+
+                                        ],
+                         "heritage-items":  [
+                                                {
+                                                    "id":  2,
+                                                    "villageId":  2,
+                                                    "source":  {
+                                                                   "id":  6,
+                                                                   "title":  "Villages",
+                                                                   "sourceType":  "website",
+                                                                   "publicationDate":  "2015-03-30"
+                                                               },
+                                                    "name":  "دير الجنة المقفلة",
+                                                    "itemType":  "Religious heritage",
+                                                    "description":  "دير تاريخي يقع مقابل القرية ويعود إنشاؤه إلى عام 1901.",
+                                                    "latitude":  null,
+                                                    "longitude":  null,
+                                                    "verificationStatus":  "APPROVED",
+                                                    "version":  1,
+                                                    "createdAt":  "2026-11-30T17:18:35.249531Z",
+                                                    "updatedAt":  "2026-11-30T17:35:55.82908Z",
+                                                    "createdBy":  null,
+                                                    "reviewedBy":  null,
+                                                    "reviewedAt":  null,
+                                                    "decisionReason":  null
+                                                },
+                                                {
+                                                    "id":  3,
+                                                    "villageId":  2,
+                                                    "source":  {
+                                                                   "id":  6,
+                                                                   "title":  "Villages",
+                                                                   "sourceType":  "website",
+                                                                   "publicationDate":  "2015-03-30"
+                                                               },
+                                                    "name":  "مهرجان الخس",
+                                                    "itemType":  "Intangible heritage",
+                                                    "description":  "مهرجان تراثي وثقافي يرتبط بالهوية الزراعية للقرية، كما ورد في أرشيف بلدية بيت لحم.",
+                                                    "latitude":  null,
+                                                    "longitude":  null,
+                                                    "verificationStatus":  "APPROVED",
+                                                    "version":  1,
+                                                    "createdAt":  "2026-11-30T17:18:35.446465Z",
+                                                    "updatedAt":  "2026-11-30T17:35:59.97352Z",
+                                                    "createdBy":  null,
+                                                    "reviewedBy":  null,
+                                                    "reviewedAt":  null,
+                                                    "decisionReason":  null
+                                                }
+                                            ],
+                         "economic-activities":  [
+                                                     {
+                                                         "id":  2,
+                                                         "villageId":  2,
+                                                         "source":  {
+                                                                        "id":  13,
+                                                                        "title":  "PHC 2017: Main Indicators by Locality Type",
+                                                                        "sourceType":  "report",
+                                                                        "publicationDate":  null
+                                                                    },
+                                                         "name":  "المنشآت الاقتصادية - تعداد 2017",
+                                                         "activityType":  "Economic statistics",
+                                                         "description":  "بلغ عدد المنشآت العاملة المشمولة بتعداد 2017 في هذا التجمع 63 منشأة، بما يشمل القطاع الخاص والأهلي والشركات الحكومية. العدد تاريخي وليس تقديرا حاليا.",
+                                                         "verificationStatus":  "APPROVED",
+                                                         "version":  1,
+                                                         "createdAt":  "2026-11-30T17:18:33.534567Z",
+                                                         "updatedAt":  "2026-11-30T17:36:07.255369Z",
+                                                         "createdBy":  null,
+                                                         "reviewedBy":  null,
+                                                         "reviewedAt":  null,
+                                                         "decisionReason":  null
+                                                     },
+                                                     {
+                                                         "id":  12,
+                                                         "villageId":  2,
+                                                         "source":  {
+                                                                        "id":  6,
+                                                                        "title":  "Villages",
+                                                                        "sourceType":  "website",
+                                                                        "publicationDate":  "2015-03-30"
+                                                                    },
+                                                         "name":  "الزراعة في وادي أرطاس",
+                                                         "activityType":  "Agriculture",
+                                                         "description":  "تتميز أرطاس بواد زراعي خصب وارتباط حياتها المحلية بالنشاط الزراعي.",
+                                                         "verificationStatus":  "APPROVED",
+                                                         "version":  1,
+                                                         "createdAt":  "2026-11-30T17:18:35.54181Z",
+                                                         "updatedAt":  "2026-11-30T17:36:11.306699Z",
+                                                         "createdBy":  null,
+                                                         "reviewedBy":  null,
+                                                         "reviewedAt":  null,
+                                                         "decisionReason":  null
+                                                     }
+                                                 ]
+                     },
+                     {
+                         "history-entries":  [
+
+                                             ],
+                         "village":  {
+                                         "id":  3,
+                                         "governorateId":  1,
+                                         "nameAr":  "نحالين",
+                                         "nameEn":  "Nahhalin",
+                                         "nameOrigin":  null,
+                                         "localAffiliation":  "بلدية نحالين",
+                                         "locationDescription":  "Village southwest of Bethlehem city in Bethlehem Governorate.",
+                                         "latitude":  31.68559,
+                                         "longitude":  35.12081,
+                                         "elevationM":  683,
+                                         "landAreaKm2":  18.858
+                                     },
+                         "population-records":  [
+
+                                                ],
+                         "facilities":  [
+
+                                        ],
+                         "heritage-items":  [
+
+                                            ],
+                         "economic-activities":  [
+
+                                                 ]
+                     },
+                     {
+                         "history-entries":  [
+                                                 {
+                                                     "id":  4,
+                                                     "villageId":  4,
+                                                     "source":  {
+                                                                    "id":  6,
+                                                                    "title":  "Villages",
+                                                                    "sourceType":  "website",
+                                                                    "publicationDate":  "2015-03-30"
+                                                                },
+                                                     "entryType":  "Archaeology",
+                                                     "title":  "الآثار التاريخية في حوسان",
+                                                     "description":  "توجد آثار في القرية تعود إلى العصر الحديدي وفترات تاريخية لاحقة وصولا إلى العصور الوسطى.",
+                                                     "eventDate":  null,
+                                                     "eventYear":  null,
+                                                     "verificationStatus":  "APPROVED",
+                                                     "version":  1,
+                                                     "createdAt":  "2026-11-30T17:18:35.954051Z",
+                                                     "updatedAt":  "2026-11-30T17:38:22.08853Z",
+                                                     "createdBy":  null,
+                                                     "reviewedBy":  null,
+                                                     "reviewedAt":  null,
+                                                     "decisionReason":  null
+                                                 }
+                                             ],
+                         "village":  {
+                                         "id":  4,
+                                         "governorateId":  1,
+                                         "nameAr":  "حوسان",
+                                         "nameEn":  "Husan",
+                                         "nameOrigin":  null,
+                                         "localAffiliation":  "مجلس قروي حوسان",
+                                         "locationDescription":  "تقع غرب مدينة بيت لحم في منطقة جبلية يتراوح ارتفاعها بين 750 و900 متر فوق سطح البحر، وتشتهر بالينابيع الطبيعية والمدرجات الزراعية، ومن أبرز معالمها عين الهوية.",
+                                         "latitude":  31.70802,
+                                         "longitude":  35.13561,
+                                         "elevationM":  809,
+                                         "landAreaKm2":  7.36
+                                     },
+                         "population-records":  [
+                                                    {
+                                                        "id":  3,
+                                                        "villageId":  4,
+                                                        "populationValue":  5551,
+                                                        "referenceYear":  2007,
+                                                        "referenceDate":  null,
+                                                        "comparisonContext":  "PCBS 2007 census population; locality boundary as reported in ARIJ profile",
+                                                        "citationDetails":  "Printed p.7, Population; accessed 2026-11-29",
+                                                        "source":  {
+                                                                       "id":  4,
+                                                                       "title":  "Husan Village Profile",
+                                                                       "sourceType":  "report",
+                                                                       "publicationDate":  null
+                                                                   },
+                                                        "status":  "APPROVED",
+                                                        "revision":  0,
+                                                        "supersedesId":  null
+                                                    }
+                                                ],
+                         "facilities":  [
+
+                                        ],
+                         "heritage-items":  [
+                                                {
+                                                    "id":  4,
+                                                    "villageId":  4,
+                                                    "source":  {
+                                                                   "id":  6,
+                                                                   "title":  "Villages",
+                                                                   "sourceType":  "website",
+                                                                   "publicationDate":  "2015-03-30"
+                                                               },
+                                                    "name":  "خربة الشقف وأم القلعة",
+                                                    "itemType":  "Archaeological site",
+                                                    "description":  "مواقع أثرية تقع في محيط قرية حوسان، ورد ذكرها في أرشيف بلدية بيت لحم.",
+                                                    "latitude":  null,
+                                                    "longitude":  null,
+                                                    "verificationStatus":  "APPROVED",
+                                                    "version":  1,
+                                                    "createdAt":  "2026-11-30T17:18:36.054093Z",
+                                                    "updatedAt":  "2026-11-30T17:38:27.105122Z",
+                                                    "createdBy":  null,
+                                                    "reviewedBy":  null,
+                                                    "reviewedAt":  null,
+                                                    "decisionReason":  null
+                                                }
+                                            ],
+                         "economic-activities":  [
+
+                                                 ]
+                     },
+                     {
+                         "history-entries":  [
+
+                                             ],
+                         "village":  {
+                                         "id":  5,
+                                         "governorateId":  1,
+                                         "nameAr":  "وادي فوكين",
+                                         "nameEn":  "Wadi Fukin",
+                                         "nameOrigin":  null,
+                                         "localAffiliation":  null,
+                                         "locationDescription":  "Village west of Bethlehem city in Bethlehem Governorate.",
+                                         "latitude":  null,
+                                         "longitude":  null,
+                                         "elevationM":  null,
+                                         "landAreaKm2":  null
+                                     },
+                         "population-records":  [
+
+                                                ],
+                         "facilities":  [
+
+                                        ],
+                         "heritage-items":  [
+
+                                            ],
+                         "economic-activities":  [
+
+                                                 ]
+                     },
+                     {
+                         "history-entries":  [
+
+                                             ],
+                         "village":  {
+                                         "id":  6,
+                                         "governorateId":  1,
+                                         "nameAr":  "الولجة",
+                                         "nameEn":  "Al-Walaja",
+                                         "nameOrigin":  null,
+                                         "localAffiliation":  null,
+                                         "locationDescription":  "Village northwest of Bethlehem city, in the western part of Bethlehem Governorate.",
+                                         "latitude":  null,
+                                         "longitude":  null,
+                                         "elevationM":  null,
+                                         "landAreaKm2":  null
+                                     },
+                         "population-records":  [
+                                                    {
+                                                        "id":  10,
+                                                        "villageId":  6,
+                                                        "populationValue":  2671,
+                                                        "referenceYear":  2017,
+                                                        "referenceDate":  null,
+                                                        "comparisonContext":  "Total population of the PCBS locality, both sexes, including census undercount estimates.",
+                                                        "citationDetails":  "PCBS 2017 census, printed page 53.",
+                                                        "source":  {
+                                                                       "id":  13,
+                                                                       "title":  "PHC 2017: Main Indicators by Locality Type",
+                                                                       "sourceType":  "report",
+                                                                       "publicationDate":  null
+                                                                   },
+                                                        "status":  "APPROVED",
+                                                        "revision":  0,
+                                                        "supersedesId":  null
+                                                    }
+                                                ],
+                         "facilities":  [
+                                            {
+                                                "id":  1,
+                                                "villageId":  6,
+                                                "source":  {
+                                                               "id":  6,
+                                                               "title":  "Villages",
+                                                               "sourceType":  "website",
+                                                               "publicationDate":  "2015-03-30"
+                                                           },
+                                                "name":  "مدرسة الأونروا الأساسية",
+                                                "facilityType":  "Education",
+                                                "description":  "مدرسة أساسية ورد ذكرها في أرشيف بلدية بيت لحم؛ وجودها التشغيلي الحالي يحتاج إلى تحقق.",
+                                                "latitude":  null,
+                                                "longitude":  null,
+                                                "verificationStatus":  "APPROVED",
+                                                "version":  1,
+                                                "createdAt":  "2026-11-30T17:18:36.371729Z",
+                                                "updatedAt":  "2026-11-30T17:37:17.150892Z",
+                                                "createdBy":  null,
+                                                "reviewedBy":  null,
+                                                "reviewedAt":  null,
+                                                "decisionReason":  null
+                                            },
+                                            {
+                                                "id":  2,
+                                                "villageId":  6,
+                                                "source":  {
+                                                               "id":  6,
+                                                               "title":  "Villages",
+                                                               "sourceType":  "website",
+                                                               "publicationDate":  "2015-03-30"
+                                                           },
+                                                "name":  "روضة أطفال",
+                                                "facilityType":  "Education",
+                                                "description":  "ورد ذكر روضة أطفال ضمن وصف القرية في أرشيف البلدية. البيانات تاريخية.",
+                                                "latitude":  null,
+                                                "longitude":  null,
+                                                "verificationStatus":  "APPROVED",
+                                                "version":  1,
+                                                "createdAt":  "2026-11-30T17:18:36.474348Z",
+                                                "updatedAt":  "2026-11-30T17:37:20.309172Z",
+                                                "createdBy":  null,
+                                                "reviewedBy":  null,
+                                                "reviewedAt":  null,
+                                                "decisionReason":  null
+                                            }
+                                        ],
+                         "heritage-items":  [
+
+                                            ],
+                         "economic-activities":  [
+                                                     {
+                                                         "id":  6,
+                                                         "villageId":  6,
+                                                         "source":  {
+                                                                        "id":  13,
+                                                                        "title":  "PHC 2017: Main Indicators by Locality Type",
+                                                                        "sourceType":  "report",
+                                                                        "publicationDate":  null
+                                                                    },
+                                                         "name":  "المنشآت الاقتصادية - تعداد 2017",
+                                                         "activityType":  "Economic statistics",
+                                                         "description":  "بلغ عدد المنشآت العاملة المشمولة بتعداد 2017 في هذا التجمع 31 منشأة، بما يشمل القطاع الخاص والأهلي والشركات الحكومية. العدد تاريخي وليس تقديرا حاليا.",
+                                                         "verificationStatus":  "APPROVED",
+                                                         "version":  1,
+                                                         "createdAt":  "2026-11-30T17:18:34.20258Z",
+                                                         "updatedAt":  "2026-11-30T17:37:12.652841Z",
+                                                         "createdBy":  null,
+                                                         "reviewedBy":  null,
+                                                         "reviewedAt":  null,
+                                                         "decisionReason":  null
+                                                     }
+                                                 ]
+                     },
+                     {
+                         "history-entries":  [
+
+                                             ],
+                         "village":  {
+                                         "id":  7,
+                                         "governorateId":  2,
+                                         "nameAr":  "عين قينيا",
+                                         "nameEn":  "Ein Qiniya",
+                                         "nameOrigin":  null,
+                                         "localAffiliation":  null,
+                                         "locationDescription":  "Village west of Ramallah city in Ramallah and Al-Bireh Governorate.",
+                                         "latitude":  null,
+                                         "longitude":  null,
+                                         "elevationM":  null,
+                                         "landAreaKm2":  null
+                                     },
+                         "population-records":  [
+
+                                                ],
+                         "facilities":  [
+
+                                        ],
+                         "heritage-items":  [
+
+                                            ],
+                         "economic-activities":  [
+
+                                                 ]
+                     },
+                     {
+                         "history-entries":  [
+
+                                             ],
+                         "village":  {
+                                         "id":  8,
+                                         "governorateId":  2,
+                                         "nameAr":  "عابود",
+                                         "nameEn":  "Aboud",
+                                         "nameOrigin":  null,
+                                         "localAffiliation":  null,
+                                         "locationDescription":  "Village northwest of Ramallah city in Ramallah and Al-Bireh Governorate.",
+                                         "latitude":  null,
+                                         "longitude":  null,
+                                         "elevationM":  null,
+                                         "landAreaKm2":  null
+                                     },
+                         "population-records":  [
+
+                                                ],
+                         "facilities":  [
+
+                                        ],
+                         "heritage-items":  [
+
+                                            ],
+                         "economic-activities":  [
+
+                                                 ]
+                     },
+                     {
+                         "history-entries":  [
+
+                                             ],
+                         "village":  {
+                                         "id":  9,
+                                         "governorateId":  2,
+                                         "nameAr":  "دورا القرع",
+                                         "nameEn":  "Dura Al-Qari’",
+                                         "nameOrigin":  null,
+                                         "localAffiliation":  null,
+                                         "locationDescription":  "Village northeast of Ramallah city in Ramallah and Al-Bireh Governorate.",
+                                         "latitude":  null,
+                                         "longitude":  null,
+                                         "elevationM":  null,
+                                         "landAreaKm2":  null
+                                     },
+                         "population-records":  [
+                                                    {
+                                                        "id":  13,
+                                                        "villageId":  9,
+                                                        "populationValue":  3032,
+                                                        "referenceYear":  2017,
+                                                        "referenceDate":  null,
+                                                        "comparisonContext":  "Total population of the PCBS locality, both sexes, including census undercount estimates.",
+                                                        "citationDetails":  "PCBS 2017 census, printed page 48.",
+                                                        "source":  {
+                                                                       "id":  13,
+                                                                       "title":  "PHC 2017: Main Indicators by Locality Type",
+                                                                       "sourceType":  "report",
+                                                                       "publicationDate":  null
+                                                                   },
+                                                        "status":  "APPROVED",
+                                                        "revision":  0,
+                                                        "supersedesId":  null
+                                                    }
+                                                ],
+                         "facilities":  [
+
+                                        ],
+                         "heritage-items":  [
+
+                                            ],
+                         "economic-activities":  [
+
+                                                 ]
+                     },
+                     {
+                         "history-entries":  [
+
+                                             ],
+                         "village":  {
+                                         "id":  10,
+                                         "governorateId":  2,
+                                         "nameAr":  "رأس كركر",
+                                         "nameEn":  "Ras Karkar",
+                                         "nameOrigin":  null,
+                                         "localAffiliation":  null,
+                                         "locationDescription":  "Village west of Ramallah city in Ramallah and Al-Bireh Governorate.",
+                                         "latitude":  null,
+                                         "longitude":  null,
+                                         "elevationM":  null,
+                                         "landAreaKm2":  null
+                                     },
+                         "population-records":  [
+
+                                                ],
+                         "facilities":  [
+
+                                        ],
+                         "heritage-items":  [
+
+                                            ],
+                         "economic-activities":  [
+
+                                                 ]
+                     }
+                 ]
+}

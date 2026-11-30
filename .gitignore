@@ -23,3 +23,11 @@ qaryati_backup.sql
 
 # k6 result exports
 perf/results/
+# Environment secrets
+.env
+.env.local
+.env.*.local
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
