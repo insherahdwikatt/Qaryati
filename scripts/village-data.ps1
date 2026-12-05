@@ -151,6 +151,14 @@ function Get-Fields($object, $fields) {
     return $result
 }
 
+function Get-IdentityNames($object) {
+    @($object.nameAr, $object.nameEn) + @($object.aliases) |
+        Where-Object { -not [string]::IsNullOrWhiteSpace([string]$_) } |
+        ForEach-Object {
+            ([string]$_).Normalize([Text.NormalizationForm]::FormKC).ToLowerInvariant() -replace '[\p{P}\p{Z}\s\u0640\u064b-\u065f]', ''
+        } | Select-Object -Unique
+}
+
 # ========================================
 # ADMINISTRATOR LOGIN
 # ========================================
@@ -359,20 +367,19 @@ try {
             throw 'Invalid governorate in dataset. Export again.'
         }
 
-        $matches = @(
+        $identity = @(Get-IdentityNames $g)
+        $matches = @($existingGovernorates | Where-Object {
+            @(Get-IdentityNames $_ | Where-Object { $identity -contains $_ }).Count -gt 0
+        })
 
-            $existingGovernorates | Where-Object {
-
-                $_.nameAr -eq $g.nameAr -or
-                (
-                    $g.nameEn -and
-                    $_.nameEn -eq $g.nameEn
-                )
-            }
-        )
-
-        if ($matches.Count -ne 1) {
-            throw "Governorate missing or ambiguous: $($g.nameEn). Run starter import first."
+        if ($matches.Count -gt 1) {
+            throw "Governorate ambiguous: $($g.nameEn). No match selected."
+        }
+        if ($matches.Count -eq 0) {
+            $created = Write-Q '/governorates' 'POST' (Get-Fields $g @('nameAr','nameEn'))
+            $existingGovernorates += $created
+            $matches = @($created)
+            Write-Host "Governorate created or safely reused: $($g.nameEn)"
         }
 
         $governorateIds[[string]$g.id] = $matches[0].id
@@ -395,25 +402,25 @@ try {
             throw "Missing governorate mapping for $($v.nameEn)"
         }
 
-        $matches = @(
+        $identity = @(Get-IdentityNames ([pscustomobject]@{
+            nameAr=$v.nameAr; nameEn=$v.nameEn; aliases=$entry.aliases
+        }))
+        $named = @($existingVillages | Where-Object {
+            @(Get-IdentityNames $_ | Where-Object { $identity -contains $_ }).Count -gt 0
+        })
+        $matches = @($named | Where-Object { $_.governorateId -eq $targetGovernorate })
 
-            $existingVillages | Where-Object {
-
-                $_.governorateId -eq $targetGovernorate -and
-
-                (
-                    $_.nameAr -eq $v.nameAr -or
-
-                    (
-                        $v.nameEn -and
-                        $_.nameEn -eq $v.nameEn
-                    )
-                )
-            }
-        )
-
-        if ($matches.Count -ne 1) {
-            throw "Village missing or ambiguous: $($v.nameEn). Run starter import first."
+        if ($matches.Count -gt 1 -or ($named.Count -gt 0 -and $matches.Count -eq 0)) {
+            throw "Village identity/governorate is ambiguous: $($v.nameEn). No existing record changed."
+        }
+        if ($matches.Count -eq 0) {
+            $created = Write-Q '/villages' 'POST' (Get-Fields $v @(
+                'nameAr','nameEn','governorateId','nameOrigin','localAffiliation','locationDescription',
+                'latitude','longitude','elevationM','landAreaKm2'
+            ) | ForEach-Object { $_.governorateId = $targetGovernorate; $_ })
+            $existingVillages += $created
+            $matches = @($created)
+            Write-Host "Village created: $($v.nameEn)"
         }
 
         $villageIds[[string]$v.id] = $matches[0].id

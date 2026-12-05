@@ -1,6 +1,8 @@
 
 import { useEffect, useState } from 'react'
 import './App.css'
+import VillagePrintCard from './VillagePrintCard'
+import { loadVillageCard } from './villageCard'
 
 const API = 'http://localhost:8080/api/v1'
 
@@ -145,6 +147,9 @@ function App() {
   const [form, setForm] = useState(emptyVillage)
   const [adminError, setAdminError] = useState('')
   const [notice, setNotice] = useState('')
+  const [printCard, setPrintCard] = useState(null)
+  const [printLoading, setPrintLoading] = useState(false)
+  const [printError, setPrintError] = useState('')
 
   const isAdmin = user?.roles?.includes('ADMINISTRATOR')
   const isVerifier = user?.roles?.includes('VERIFIER')
@@ -315,6 +320,8 @@ function App() {
 
   async function openVillage(id) {
     setError('')
+    setPrintError('')
+    setPrintCard(null)
 
     try {
       const data = await request(`/villages/${id}`)
@@ -328,6 +335,18 @@ function App() {
 
     } catch (err) {
       setError(err.message)
+    }
+  }
+
+  async function openPrintCard() {
+    setPrintLoading(true)
+    setPrintError('')
+    try {
+      setPrintCard(await loadVillageCard(request, selected.id, governorates))
+    } catch {
+      setPrintError('تعذر تجهيز البطاقة. يرجى إعادة المحاولة؛ لم تُصدر بطاقة ببيانات جزئية.')
+    } finally {
+      setPrintLoading(false)
     }
   }
 
@@ -859,6 +878,12 @@ function App() {
 
               <h1>{selected.nameAr}</h1>
               <p>{selected.nameEn}</p>
+
+              <button className="primary light" onClick={openPrintCard} disabled={printLoading}>
+                {printLoading ? 'جاري تجهيز البطاقة…' : 'طباعة أو حفظ بطاقة القرية'}
+              </button>
+              <p><small>تفتح معاينة للطباعة؛ يمكنك اختيار حفظ بتنسيق PDF من نافذة الطباعة.</small></p>
+              {printError && <p role="alert">{printError}</p>}
 
               {isAdmin && (
                 <button className="primary light"
@@ -1466,6 +1491,10 @@ function App() {
           Palestinian Villages Information Platform
         </small>
       </footer>
+
+      {view === 'details' && printCard && printCard.village.id === selected?.id && (
+        <VillagePrintCard card={printCard} onClose={() => setPrintCard(null)} />
+      )}
 
     </div>
   )

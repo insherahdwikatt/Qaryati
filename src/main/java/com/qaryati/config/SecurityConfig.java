@@ -63,6 +63,7 @@ public class SecurityConfig {
                                 .requestMatchers(HttpMethod.GET, "/api/v1/villages/search", "/api/v1/villages/suggest",
                                                 "/api/v1/villages/{id}", "/api/v1/population-summaries/governorates")
                                 .permitAll()
+                                .requestMatchers(HttpMethod.POST, "/api/v1/governorates").hasRole("ADMINISTRATOR")
                                 .requestMatchers(HttpMethod.POST, "/api/v1/villages").hasRole("ADMINISTRATOR")
                                 .requestMatchers(HttpMethod.PUT, "/api/v1/villages/{id}").hasRole("ADMINISTRATOR")
                                 .requestMatchers(HttpMethod.DELETE, "/api/v1/villages/{id}").hasRole("ADMINISTRATOR")

@@ -1,4 +1,7 @@
-param([string]$Image = 'qaryati-app:latest')
+param(
+    [string]$Image = 'qaryati-app:latest',
+    [string]$DataFile = (Join-Path $PSScriptRoot '../docs/meera-public-village-data.json')
+)
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot -Parent
 $tag = 'qaryati-data-check-' + [Guid]::NewGuid().ToString('N').Substring(0,10)
@@ -64,10 +67,27 @@ try {
     $payload = @{}
     foreach($f in @('nameAr','nameEn','governorateId','nameOrigin','localAffiliation','locationDescription','latitude','longitude','elevationM','landAreaKm2')) {$payload[$f]=$first.$f}
     $null = Invoke-RestMethod "$base/villages/1" -Method Put -WebSession $jar -Headers @{'X-CSRF-TOKEN'=$csrf.token} -ContentType 'application/json; charset=utf-8' -Body ([Text.Encoding]::UTF8.GetBytes(($payload|ConvertTo-Json)))
+    $originalData = Join-Path $root 'docs/meera-public-village-data.json'
+    $preserved = @{}
+    if ((Resolve-Path $DataFile).Path -ne (Resolve-Path $originalData).Path) {
+        # First load the existing enrichment; the new file must preserve every row.
+        & (Join-Path $PSScriptRoot 'village-data.ps1') -Mode Import -BaseUrl $base -Credential $credential -DataFile $originalData
+        foreach ($table in @('governorates','villages','village_names','village_neighbors','sources','village_sources',
+            'population_records','history_entries','heritage_items','economic_activities','facilities','audit_logs','users','roles')) {
+            $ids = Sql "SELECT coalesce(string_agg(id::text, ',' ORDER BY id),'') FROM $table"
+            if ($ids) {
+                $query = "SELECT md5(string_agg(row_to_json(t)::text, ',' ORDER BY id)) FROM $table t WHERE id IN ($ids)"
+                $preserved[$table] = @{Query=$query; Hash=(Sql $query)}
+            }
+        }
+    }
     $beforeAudit = [int](Sql 'SELECT count(*) FROM audit_logs')
-    & (Join-Path $PSScriptRoot 'village-data.ps1') -Mode Import -BaseUrl $base -Credential $credential
+    & (Join-Path $PSScriptRoot 'village-data.ps1') -Mode Import -BaseUrl $base -Credential $credential -DataFile $DataFile
     Assert ((Sql 'SELECT name_origin FROM villages WHERE id=1') -eq 'Local value that must survive enrichment') 'Existing village field was overwritten.'
-    $data = Get-Content (Join-Path $root 'docs/meera-public-village-data.json') -Raw -Encoding utf8 | ConvertFrom-Json
+    foreach ($table in $preserved.Keys) {
+        Assert ((Sql $preserved[$table].Query) -ceq $preserved[$table].Hash) "Existing rows changed in $table."
+    }
+    $data = Get-Content $DataFile -Raw -Encoding utf8 | ConvertFrom-Json
     $sourceIds = @{}
     foreach($s in $data.sources) {
         $url=$s.url.Replace("'","''")
@@ -114,7 +134,7 @@ try {
     }
     Assert ([int](Sql 'SELECT count(*) FROM audit_logs') -gt $beforeAudit) 'No audit events were recorded.'
     $snapshot = Snapshot
-    & (Join-Path $PSScriptRoot 'village-data.ps1') -Mode Import -BaseUrl $base -Credential $credential
+    & (Join-Path $PSScriptRoot 'village-data.ps1') -Mode Import -BaseUrl $base -Credential $credential -DataFile $DataFile
     Assert ((Snapshot) -ceq $snapshot) 'Second import changed persisted rows or audit.'
     Write-Host "PASS: isolated import/rerun; $checked record bindings; PENDING review; audit; existing-field preservation; unchanged second-run database."
 } finally {

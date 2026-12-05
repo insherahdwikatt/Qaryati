@@ -1,0 +1,1699 @@
+{
+  "schemaVersion": 1,
+  "enrichedOn": "2026-12-05",
+  "dataset": "nablus-localities-v1",
+  "description": "ملف إثراء مستقل لعشرة تجمعات في محافظة نابلس؛ لا يحل محل ملف القرى العشر السابق ولا يغير starter-v1. القيم null مجهولة. كل المطالبات الجديدة PENDING عند الاستيراد.",
+  "governorates": [
+    {
+      "id": 3,
+      "nameAr": "نابلس",
+      "nameEn": "Nablus",
+      "aliases": [
+        "محافظة نابلس",
+        "Nablus Governorate"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": 1001,
+      "title": "التعداد العام للسكان والمساكن والمنشآت 2017: المؤشرات الأساسية حسب نوع التجمع السكاني",
+      "sourceType": "report",
+      "authorOrOrganization": "الجهاز المركزي للإحصاء الفلسطيني",
+      "url": "https://www.pcbs.gov.ps/Downloads/book2498.pdf",
+      "publicationDate": null,
+      "citationDetails": "جدول 5، ص PDF 41–43: السكان حسب التجمع في محافظة نابلس؛ الأعداد تشمل المعدودين وتقدير نقص الشمول وفق حاشية الجدول. الغلاف مؤرخ كانون الأول 2019؛ يوم النشر غير مثبت؛ تاريخ الاطلاع 2026-12-05"
+    },
+    {
+      "id": 1002,
+      "title": "Asira ash Shamaliya Village Profile (2014)",
+      "sourceType": "report",
+      "authorOrOrganization": "معهد الأبحاث التطبيقية – القدس (أريج)",
+      "url": "https://www.palestineremembered.com/images/V2/Books/Arij/Nablus/Asira-al-Shamaliya/en/Asira%20ash%20Shamaliya_vp_en.pdf",
+      "publicationDate": null,
+      "citationDetails": "تقرير أريج الأصلي، نسخة مستضافة على Palestine Remembered. سنة التقرير 2014؛ معلومات المجلس المحلي 2013 والتعليم 2011/2012. أرقام الصفحات المذكورة هي ترتيب صفحات PDF، ويقل الترقيم المطبوع بواحد. المساحات وفق حدود الهيئات المحلية لعام 2011 وليست حصر ملكيات تاريخية؛ تاريخ الاطلاع 2026-12-05"
+    },
+    {
+      "id": 1003,
+      "title": "Beit Furik Village Profile (2014)",
+      "sourceType": "report",
+      "authorOrOrganization": "معهد الأبحاث التطبيقية – القدس (أريج)",
+      "url": "https://www.palestineremembered.com/images/V2/Books/Arij/Nablus/Bayt-Furik/en/Bayt-Furik-vp-en.pdf",
+      "publicationDate": null,
+      "citationDetails": "تقرير أريج الأصلي، نسخة مستضافة على Palestine Remembered. سنة التقرير 2014؛ معلومات المجلس المحلي 2013 والتعليم 2011/2012. أرقام الصفحات المذكورة هي ترتيب صفحات PDF، ويقل الترقيم المطبوع بواحد. المساحات وفق حدود الهيئات المحلية لعام 2011 وليست حصر ملكيات تاريخية؛ تاريخ الاطلاع 2026-12-05"
+    },
+    {
+      "id": 1004,
+      "title": "Beit Dajan Village Profile (2014)",
+      "sourceType": "report",
+      "authorOrOrganization": "معهد الأبحاث التطبيقية – القدس (أريج)",
+      "url": "https://www.palestineremembered.com/images/V2/Books/Arij/Nablus/Bayt-Dajan/en/Bayt-Dajan-vp-en.pdf",
+      "publicationDate": null,
+      "citationDetails": "تقرير أريج الأصلي، نسخة مستضافة على Palestine Remembered. سنة التقرير 2014؛ معلومات المجلس المحلي 2013 والتعليم 2011/2012. أرقام الصفحات المذكورة هي ترتيب صفحات PDF، ويقل الترقيم المطبوع بواحد. المساحات وفق حدود الهيئات المحلية لعام 2011 وليست حصر ملكيات تاريخية؛ تاريخ الاطلاع 2026-12-05"
+    },
+    {
+      "id": 1005,
+      "title": "Burin Village Profile (2014)",
+      "sourceType": "report",
+      "authorOrOrganization": "معهد الأبحاث التطبيقية – القدس (أريج)",
+      "url": "https://www.palestineremembered.com/images/V2/Books/Arij/Nablus/Burin/en/Burin-vp-en.pdf",
+      "publicationDate": null,
+      "citationDetails": "تقرير أريج الأصلي، نسخة مستضافة على Palestine Remembered. سنة التقرير 2014؛ معلومات المجلس المحلي 2013 والتعليم 2011/2012. أرقام الصفحات المذكورة هي ترتيب صفحات PDF، ويقل الترقيم المطبوع بواحد. المساحات وفق حدود الهيئات المحلية لعام 2011 وليست حصر ملكيات تاريخية؛ تاريخ الاطلاع 2026-12-05"
+    },
+    {
+      "id": 1006,
+      "title": "Awarta Village Profile (2014)",
+      "sourceType": "report",
+      "authorOrOrganization": "معهد الأبحاث التطبيقية – القدس (أريج)",
+      "url": "https://www.palestineremembered.com/images/V2/Books/Arij/Nablus/Awarta/en/Awarta-vp-en.pdf",
+      "publicationDate": null,
+      "citationDetails": "تقرير أريج الأصلي، نسخة مستضافة على Palestine Remembered. سنة التقرير 2014؛ معلومات المجلس المحلي 2013 والتعليم 2011/2012. أرقام الصفحات المذكورة هي ترتيب صفحات PDF، ويقل الترقيم المطبوع بواحد. المساحات وفق حدود الهيئات المحلية لعام 2011 وليست حصر ملكيات تاريخية؛ تاريخ الاطلاع 2026-12-05"
+    },
+    {
+      "id": 1007,
+      "title": "Aqraba including Yanun Village Profile (2014)",
+      "sourceType": "report",
+      "authorOrOrganization": "معهد الأبحاث التطبيقية – القدس (أريج)",
+      "url": "https://www.palestineremembered.com/images/V2/Books/Arij/Nablus/Aqraba-Yanun/en/Aqraba-vp-en.pdf",
+      "publicationDate": null,
+      "citationDetails": "تقرير أريج الأصلي، نسخة مستضافة على Palestine Remembered. سنة التقرير 2014؛ معلومات المجلس المحلي 2013 والتعليم 2011/2012. أرقام الصفحات المذكورة هي ترتيب صفحات PDF، ويقل الترقيم المطبوع بواحد. المساحات وفق حدود الهيئات المحلية لعام 2011 وليست حصر ملكيات تاريخية؛ تاريخ الاطلاع 2026-12-05"
+    },
+    {
+      "id": 1008,
+      "title": "Qaryut including Jalud Village Profile (2014)",
+      "sourceType": "report",
+      "authorOrOrganization": "معهد الأبحاث التطبيقية – القدس (أريج)",
+      "url": "https://www.palestineremembered.com/images/V2/Books/Arij/Nablus/Qaryut/en/Qaryut-vp-en.pdf",
+      "publicationDate": null,
+      "citationDetails": "تقرير أريج الأصلي، نسخة مستضافة على Palestine Remembered. سنة التقرير 2014؛ معلومات المجلس المحلي 2013 والتعليم 2011/2012. أرقام الصفحات المذكورة هي ترتيب صفحات PDF، ويقل الترقيم المطبوع بواحد. المساحات وفق حدود الهيئات المحلية لعام 2011 وليست حصر ملكيات تاريخية؛ تاريخ الاطلاع 2026-12-05"
+    },
+    {
+      "id": 1009,
+      "title": "Qusra Village Profile (2014)",
+      "sourceType": "report",
+      "authorOrOrganization": "معهد الأبحاث التطبيقية – القدس (أريج)",
+      "url": "https://www.palestineremembered.com/images/V2/Books/Arij/Nablus/Qusra/en/Qusra-vp-en.pdf",
+      "publicationDate": null,
+      "citationDetails": "تقرير أريج الأصلي، نسخة مستضافة على Palestine Remembered. سنة التقرير 2014؛ معلومات المجلس المحلي 2013 والتعليم 2011/2012. أرقام الصفحات المذكورة هي ترتيب صفحات PDF، ويقل الترقيم المطبوع بواحد. المساحات وفق حدود الهيئات المحلية لعام 2011 وليست حصر ملكيات تاريخية؛ تاريخ الاطلاع 2026-12-05"
+    },
+    {
+      "id": 1010,
+      "title": "Talluza Village Profile (2014)",
+      "sourceType": "report",
+      "authorOrOrganization": "معهد الأبحاث التطبيقية – القدس (أريج)",
+      "url": "https://www.palestineremembered.com/images/V2/Books/Arij/Nablus/Talluza/en/Talluza-vp-en.pdf",
+      "publicationDate": null,
+      "citationDetails": "تقرير أريج الأصلي، نسخة مستضافة على Palestine Remembered. سنة التقرير 2014؛ معلومات المجلس المحلي 2013 والتعليم 2011/2012. أرقام الصفحات المذكورة هي ترتيب صفحات PDF، ويقل الترقيم المطبوع بواحد. المساحات وفق حدود الهيئات المحلية لعام 2011 وليست حصر ملكيات تاريخية؛ تاريخ الاطلاع 2026-12-05"
+    },
+    {
+      "id": 1011,
+      "title": "Sebastia — UNESCO World Heritage Centre",
+      "sourceType": "website",
+      "authorOrOrganization": "مركز التراث العالمي – UNESCO",
+      "url": "https://whc.unesco.org/en/list/1809/",
+      "publicationDate": null,
+      "citationDetails": "وصف الموقع وبيانات الإدراج 2026؛ القرار 48 COM 8B.3. مساحة وحدود وإحداثيات ممتلك التراث لا تمثل مساحة التجمع أو إحداثيات مركزه؛ تاريخ الاطلاع 2026-12-05"
+    },
+    {
+      "id": 1012,
+      "title": "«سبسطية».. تاريخ بحاجة لترويج",
+      "sourceType": "website",
+      "authorOrOrganization": "وكالة الأنباء والمعلومات الفلسطينية (وفا)",
+      "url": "https://www.wafa.ps/pages/details/48277",
+      "publicationDate": "2022-05-20",
+      "citationDetails": "المتن: الموقع والزراعة والمتحف؛ إعادة فتح المتحف في آب 2021 بحسب أمين المتحف؛ تاريخ الاطلاع 2026-12-05"
+    },
+    {
+      "id": 1013,
+      "title": "دراسة احتياجات المواطنين في بلدة سبسطية فيما يتعلق بتحديات الخدمات والمشاركة المدنية خاصة للشباب والنساء والأشخاص ذوي الإعاقة",
+      "sourceType": "report",
+      "authorOrOrganization": "مؤسسة الرؤيا الفلسطينية",
+      "url": "https://palvision.ps/wp-content/uploads/2025/06/Sebastia-Report.pdf",
+      "publicationDate": null,
+      "citationDetails": "نسخة منشورة في مسار 2025/06؛ يوم النشر وتاريخ كل مقابلة غير مثبتين. ص PDF 11 خلفية البلدة، 20–23 الخدمات والتعليم والصحة؛ تتضمن إحالة إلى خطة البلدية 2023–2026. لا تعني المعلومات استمرار تشغيل المرفق اليوم؛ تاريخ الاطلاع 2026-12-05"
+    },
+    {
+      "id": 1014,
+      "title": "الاستيطان في محافظة نابلس – قسم مستوطنة شيلو",
+      "sourceType": "website",
+      "authorOrOrganization": "وكالة الأنباء والمعلومات الفلسطينية (وفا)",
+      "url": "https://info.wafa.ps/pages/details/32462",
+      "publicationDate": null,
+      "citationDetails": "قسم مستوطنة شيلو: يصف خربة سيلون بأنها خربة أثرية في قرية قريوت ويذكر بقايا من فترات متعددة. الصفحة تجمع معلومات من سنوات مختلفة؛ تاريخ نشر موحد غير مثبت؛ تاريخ الاطلاع 2026-12-05"
+    }
+  ],
+  "villages": [
+    {
+      "village": {
+        "id": 101,
+        "governorateId": 3,
+        "nameAr": "سبسطية",
+        "nameEn": "Sabastiya",
+        "nameOrigin": null,
+        "localAffiliation": "محافظة نابلس؛ تتناول وفا بلدة سبسطية وبلديتها في 2022؛ ويذكر تقرير الرؤيا خطة البلدية 2023–2026.",
+        "locationDescription": "بلدة شمال غرب نابلس. تذكر وفا (2022) مسافة نحو 12 كم، وتذكر دراسة الرؤيا الفلسطينية نحو 14 كم؛ اختلاف المرجع والمسار غير محسوم، لذلك حفظت الروايتان دون اختيار مسافة قطعية.",
+        "latitude": null,
+        "longitude": null,
+        "elevationM": null,
+        "landAreaKm2": null
+      },
+      "aliases": [
+        "Sebastia"
+      ],
+      "names": [
+        {
+          "name": "Sebastia",
+          "languageCode": "en",
+          "nameType": "TRANSLITERATION",
+          "notes": "المصدر: Sebastia — UNESCO World Heritage Centre؛ اسم الموقع؛ اطلاع 2026-12-05."
+        }
+      ],
+      "neighbors": [],
+      "evidence": [
+        {
+          "sourceId": 1001,
+          "citationDetails": "المصدر: التعداد العام للسكان والمساكن والمنشآت 2017: المؤشرات الأساسية حسب نوع التجمع السكاني؛ المتن؛ اطلاع 2026-12-05."
+        },
+        {
+          "sourceId": 1012,
+          "citationDetails": "المصدر: «سبسطية».. تاريخ بحاجة لترويج؛ الموقع والخلفية والقطاعات؛ انظر إحالات السجلات؛ اطلاع 2026-12-05."
+        },
+        {
+          "sourceId": 1011,
+          "citationDetails": "المصدر: Sebastia — UNESCO World Heritage Centre؛ الوصف والإدراج 2026؛ اطلاع 2026-12-05."
+        },
+        {
+          "sourceId": 1013,
+          "citationDetails": "المصدر: دراسة احتياجات المواطنين في بلدة سبسطية فيما يتعلق بتحديات الخدمات والمشاركة المدنية خاصة للشباب والنساء والأشخاص ذوي الإعاقة؛ ص PDF 11 و20–23؛ اطلاع 2026-12-05."
+        }
+      ],
+      "gaps": [
+        "لم يضف تعداد 2007: لا تتوفر هنا قيمة مستقلة مقروءة للتجمع بنفس تعريف النطاق؛ لم تستخدم قيمة التجمعين المدمجة.",
+        "إحداثيات مركز التجمع غير مثبتة؛ بقيت null، ولم تستخدم إحداثيات معلم أو مركز نطاق تراثي.",
+        "أصل الاسم العربي لم يحسم بمصدر لغوي مستقل.",
+        "ورد ارتفاع تقريبي مختلف في وفا ودراسة الاحتياجات؛ لم يحول نطاق ارتفاعات إلى ارتفاع مركز. لم تستخدم مساحة الممتلك الأثري أو مساحة مبنية بوصفها مساحة أراضي البلدة."
+      ],
+      "population-records": [
+        {
+          "populationValue": 3205,
+          "referenceYear": 2017,
+          "referenceDate": null,
+          "comparisonContext": "تجمع مستقل ضمن محافظة نابلس؛ تعداد 2017، وليس تقديرًا للسكان الحاليين. رمز التجمع في جدول PCBS: 150765. يشمل العدد تقدير نقص الشمول كما في حاشية جدول 5.",
+          "citationDetails": "المصدر: التعداد العام للسكان والمساكن والمنشآت 2017: المؤشرات الأساسية حسب نوع التجمع السكاني؛ جدول 5، ص PDF 41؛ اطلاع 2026-12-05.",
+          "source": {
+            "id": 1001,
+            "title": "التعداد العام للسكان والمساكن والمنشآت 2017: المؤشرات الأساسية حسب نوع التجمع السكاني",
+            "sourceType": "report",
+            "publicationDate": null
+          },
+          "status": "PENDING",
+          "revision": 0,
+          "supersedesId": null
+        }
+      ],
+      "history-entries": [
+        {
+          "entryType": "LOCAL_HISTORY",
+          "title": "سبسطية عبر الفترات التاريخية",
+          "description": "يعرض وصف اليونسكو تعاقب فترات العصر الحديدي والهلنستي والروماني والبيزنطي والصليبي والعثماني في الموقع، ويذكر تسمية سباستي في عهد هيرودس. لا يفترض هذا تفسيرًا لغويًا محسومًا للاسم العربي. المصدر: Sebastia — UNESCO World Heritage Centre؛ Brief synthesis؛ اطلاع 2026-12-05.",
+          "eventYear": null,
+          "eventDate": null,
+          "source": {
+            "id": 1011,
+            "title": "Sebastia — UNESCO World Heritage Centre",
+            "sourceType": "website",
+            "publicationDate": null
+          },
+          "verificationStatus": "PENDING"
+        }
+      ],
+      "heritage-items": [
+        {
+          "name": "الموقع الأثري في سبسطية",
+          "description": "يضم الموقع بقايا عمرانية من فترات متعددة، ومنها آثار المدينة الرومانية. يدرجه سجل اليونسكو ضمن التراث العالمي لعام 2026؛ نطاق الممتلك الأثري لا يساوي أراضي البلدة. المصدر: Sebastia — UNESCO World Heritage Centre؛ Description / inscription؛ اطلاع 2026-12-05.",
+          "source": {
+            "id": 1011,
+            "title": "Sebastia — UNESCO World Heritage Centre",
+            "sourceType": "website",
+            "publicationDate": null
+          },
+          "verificationStatus": "PENDING",
+          "itemType": "ARCHAEOLOGICAL_SITE",
+          "latitude": null,
+          "longitude": null
+        }
+      ],
+      "economic-activities": [
+        {
+          "name": "الزيتون والمشمش والسياحة المحلية",
+          "description": "تصف وفا في أيار 2022 زراعة الزيتون والمشمش، وحضور المطاعم والزيارات السياحية في اقتصاد البلدة؛ هذا وصف مؤرخ وليس قياسًا اقتصاديًا حاليًا. المصدر: «سبسطية».. تاريخ بحاجة لترويج؛ المتن؛ اطلاع 2026-12-05.",
+          "source": {
+            "id": 1012,
+            "title": "«سبسطية».. تاريخ بحاجة لترويج",
+            "sourceType": "website",
+            "publicationDate": "2022-05-20"
+          },
+          "verificationStatus": "PENDING",
+          "activityType": "AGRICULTURE_AND_TOURISM"
+        }
+      ],
+      "facilities": [
+        {
+          "name": "متحف سبسطية الأثري",
+          "description": "تذكر وفا، نقلًا عن أمين المتحف، إعادة فتح المتحف في آب 2021 بعد إغلاق مرتبط بجائحة كورونا؛ لا يؤكد هذا السجل ساعات عمله أو استمراره اليوم. المصدر: «سبسطية».. تاريخ بحاجة لترويج؛ المتن: حديث أمين المتحف؛ اطلاع 2026-12-05.",
+          "source": {
+            "id": 1012,
+            "title": "«سبسطية».. تاريخ بحاجة لترويج",
+            "sourceType": "website",
+            "publicationDate": "2022-05-20"
+          },
+          "verificationStatus": "PENDING",
+          "facilityType": "MUSEUM",
+          "latitude": null,
+          "longitude": null
+        },
+        {
+          "name": "مركز ابن سينا الطبي في سبسطية",
+          "description": "يذكر تقرير الاحتياجات المركز ضمن عرض الخدمات الصحية والمقابلات، ويربطه بالإغاثة الصحية. هذا توثيق لما ورد في التقرير المنشور بمسار 2025، دون افتراض استمرار التشغيل. المصدر: دراسة احتياجات المواطنين في بلدة سبسطية فيما يتعلق بتحديات الخدمات والمشاركة المدنية خاصة للشباب والنساء والأشخاص ذوي الإعاقة؛ ص PDF 20–21؛ اطلاع 2026-12-05.",
+          "source": {
+            "id": 1013,
+            "title": "دراسة احتياجات المواطنين في بلدة سبسطية فيما يتعلق بتحديات الخدمات والمشاركة المدنية خاصة للشباب والنساء والأشخاص ذوي الإعاقة",
+            "sourceType": "report",
+            "publicationDate": null
+          },
+          "verificationStatus": "PENDING",
+          "facilityType": "HEALTH",
+          "latitude": null,
+          "longitude": null
+        }
+      ]
+    },
+    {
+      "village": {
+        "id": 102,
+        "governorateId": 3,
+        "nameAr": "عصيرة الشمالية",
+        "nameEn": "Asira ash Shamaliya",
+        "nameOrigin": "يعرض أريج روايات تربط الاسم بعصر العنب وصناعة الخمر قديمًا أو بعصر الزيتون أو بصعوبة الطرق؛ ينسبها إلى المجلس البلدي 2013 ولا يرجح بينها.",
+        "localAffiliation": "بلدة ضمن محافظة نابلس؛ يذكر أريج مجلسًا بلديًا منذ 1996، وفق معلومات المجلس لعام 2013.",
+        "locationDescription": "نحو 3.5 كم شمال نابلس، وتجاورها طلوزة من الشرق وفق خريطة ووصف أريج 2014. المصدر: أريج 2014، ص PDF 5؛ المساحة الكلية، إن وردت، وفق حدود الهيئات المحلية 2011 وليست المساحة المبنية. اطلاع 2026-12-05.",
+        "latitude": null,
+        "longitude": null,
+        "elevationM": 636,
+        "landAreaKm2": 29.033
+      },
+      "aliases": [
+        "A’sira ash Shamaliya"
+      ],
+      "names": [
+        {
+          "name": "A’sira ash Shamaliya",
+          "languageCode": "en",
+          "nameType": "TRANSLITERATION",
+          "notes": "المصدر: التعداد العام للسكان والمساكن والمنشآت 2017: المؤشرات الأساسية حسب نوع التجمع السكاني؛ جدول 5، ص PDF 41؛ اطلاع 2026-12-05."
+        }
+      ],
+      "neighbors": [
+        {
+          "villageId": 110,
+          "relationshipDescription": "يرد التجمع المجاور شرقًا في وصف أريج 2014، ص PDF 5؛ علاقة اتجاهية من التجمع الأول ولا تستحدث علاقة عكسية. اطلاع 2026-12-05."
+        }
+      ],
+      "evidence": [
+        {
+          "sourceId": 1001,
+          "citationDetails": "المصدر: التعداد العام للسكان والمساكن والمنشآت 2017: المؤشرات الأساسية حسب نوع التجمع السكاني؛ المتن؛ اطلاع 2026-12-05."
+        },
+        {
+          "sourceId": 1002,
+          "citationDetails": "المصدر: Asira ash Shamaliya Village Profile (2014)؛ الموقع والخلفية والقطاعات؛ انظر إحالات السجلات؛ اطلاع 2026-12-05."
+        }
+      ],
+      "gaps": [
+        "إحداثيات مركز التجمع غير مثبتة؛ بقيت null، ولم تستخدم إحداثيات معلم أو مركز نطاق تراثي."
+      ],
+      "population-records": [
+        {
+          "populationValue": 7441,
+          "referenceYear": 2007,
+          "referenceDate": null,
+          "comparisonContext": "تجمع مستقل ضمن محافظة نابلس؛ تعداد 2007، وليس تقديرًا للسكان الحاليين. منقول عن PCBS بواسطة أريج؛ لا يفترض تطابق الحدود أو طريقة احتساب نقص الشمول مع تعداد 2017.",
+          "citationDetails": "المصدر: Asira ash Shamaliya Village Profile (2014)؛ قسم Population، ص PDF 8؛ اطلاع 2026-12-05.",
+          "source": {
+            "id": 1002,
+            "title": "Asira ash Shamaliya Village Profile (2014)",
+            "sourceType": "report",
+            "publicationDate": null
+          },
+          "status": "PENDING",
+          "revision": 0,
+          "supersedesId": null
+        },
+        {
+          "populationValue": 8813,
+          "referenceYear": 2017,
+          "referenceDate": null,
+          "comparisonContext": "تجمع مستقل ضمن محافظة نابلس؛ تعداد 2017، وليس تقديرًا للسكان الحاليين. رمز التجمع في جدول PCBS: 150820. يشمل العدد تقدير نقص الشمول كما في حاشية جدول 5.",
+          "citationDetails": "المصدر: التعداد العام للسكان والمساكن والمنشآت 2017: المؤشرات الأساسية حسب نوع التجمع السكاني؛ جدول 5، ص PDF 41؛ اطلاع 2026-12-05.",
+          "source": {
+            "id": 1001,
+            "title": "التعداد العام للسكان والمساكن والمنشآت 2017: المؤشرات الأساسية حسب نوع التجمع السكاني",
+            "sourceType": "report",
+            "publicationDate": null
+          },
+          "status": "PENDING",
+          "revision": 0,
+          "supersedesId": null
+        }
+      ],
+      "history-entries": [
+        {
+          "entryType": "LOCAL_HISTORY",
+          "title": "تأسيس المجلس البلدي",
+          "description": "يؤرخ تقرير أريج قيام المجلس البلدي بعام 1996. المصدر: Asira ash Shamaliya Village Profile (2014)؛ الموقع والخلفية، ص PDF 5–6؛ اطلاع 2026-12-05.",
+          "eventYear": 1996,
+          "eventDate": null,
+          "source": {
+            "id": 1002,
+            "title": "Asira ash Shamaliya Village Profile (2014)",
+            "sourceType": "report",
+            "publicationDate": null
+          },
+          "verificationStatus": "PENDING"
+        }
+      ],
+      "heritage-items": [
+        {
+          "name": "البلدة القديمة والمسجد القديم",
+          "description": "يذكر التقرير البلدة القديمة والمسجد القديم ضمن المواضع الدينية والتراثية. المصدر: Asira ash Shamaliya Village Profile (2014)؛ قسم Religious and Archaeological Sites، ص PDF 7؛ اطلاع 2026-12-05.",
+          "source": {
+            "id": 1002,
+            "title": "Asira ash Shamaliya Village Profile (2014)",
+            "sourceType": "report",
+            "publicationDate": null
+          },
+          "verificationStatus": "PENDING",
+          "itemType": "ARCHAEOLOGICAL_SITE",
+          "latitude": null,
+          "longitude": null
+        }
+      ],
+      "economic-activities": [
+        {
+          "name": "معاصر الزيتون وورش الحجر",
+          "description": "يرصد تقرير 2014 معاصر للزيتون وورشًا لقطع الحجر، بحسب مجلس 2013؛ دون افتراض استمرار منشأة بعينها. المصدر: Asira ash Shamaliya Village Profile (2014)؛ الاقتصاد أو الزراعة، ص PDF 11؛ اطلاع 2026-12-05.",
+          "source": {
+            "id": 1002,
+            "title": "Asira ash Shamaliya Village Profile (2014)",
+            "sourceType": "report",
+            "publicationDate": null
+          },
+          "verificationStatus": "PENDING",
+          "activityType": "LOCAL_ECONOMY"
+        }
+      ],
+      "facilities": [
+        {
+          "name": "عصيرة الشمالية الثانوية للبنين",
+          "description": "مدرسة حكومية مدرجة ضمن بيانات العام الدراسي 2011/2012؛ لا يثبت هذا السجل استمرار الاسم أو التشغيل الحالي. المصدر: Asira ash Shamaliya Village Profile (2014)؛ قسم Education، ص PDF 9؛ اطلاع 2026-12-05.",
+          "source": {
+            "id": 1002,
+            "title": "Asira ash Shamaliya Village Profile (2014)",
+            "sourceType": "report",
+            "publicationDate": null
+          },
+          "verificationStatus": "PENDING",
+          "facilityType": "SCHOOL",
+          "latitude": null,
+          "longitude": null
+        },
+        {
+          "name": "عيادة عصيرة الشمالية الحكومية",
+          "description": "مرفق صحي ورد في تقرير 2014 اعتمادًا على معلومات المجلس المحلي لعام 2013؛ الاسم هنا وصف للمرفق، ولا يثبت استمرار تشغيله أو مستوى خدماته اليوم. المصدر: Asira ash Shamaliya Village Profile (2014)؛ قسم Health Status، ص PDF 10؛ اطلاع 2026-12-05.",
+          "source": {
+            "id": 1002,
+            "title": "Asira ash Shamaliya Village Profile (2014)",
+            "sourceType": "report",
+            "publicationDate": null
+          },
+          "verificationStatus": "PENDING",
+          "facilityType": "HEALTH",
+          "latitude": null,
+          "longitude": null
+        }
+      ]
+    },
+    {
+      "village": {
+        "id": 103,
+        "governorateId": 3,
+        "nameAr": "بيت فوريك",
+        "nameEn": "Beit Furik",
+        "nameOrigin": "ينقل أريج روايات مختلفة، منها صلة بحامية قديمة ومنها تفسير كنعاني بمعنى بيت العبادة؛ تظل روايات منسوبة للمصدر وليست نتيجة لغوية محسومة.",
+        "localAffiliation": "بلدة ضمن محافظة نابلس؛ يذكر أريج مجلسًا بلديًا منذ 1996 وفق بيانات 2013.",
+        "locationDescription": "نحو 8.24 كم جنوب شرق نابلس؛ بيت دجن شمالًا وعورتا ضمن التجمعات جنوبًا حسب أريج 2014. المصدر: أريج 2014، ص PDF 5؛ المساحة الكلية، إن وردت، وفق حدود الهيئات المحلية 2011 وليست المساحة المبنية. اطلاع 2026-12-05.",
+        "latitude": null,
+        "longitude": null,
+        "elevationM": 520,
+        "landAreaKm2": 28.552
+      },
+      "aliases": [
+        "Bayt Furik"
+      ],
+      "names": [
+        {
+          "name": "Bayt Furik",
+          "languageCode": "en",
+          "nameType": "TRANSLITERATION",
+          "notes": "المصدر: Beit Furik Village Profile (2014)؛ عنوان النسخة ورابطها؛ اطلاع 2026-12-05."
+        }
+      ],
+      "neighbors": [
+        {
+          "villageId": 106,
+          "relationshipDescription": "يرد التجمع المجاور جنوبًا في وصف أريج 2014، ص PDF 5؛ علاقة اتجاهية من التجمع الأول ولا تستحدث علاقة عكسية. اطلاع 2026-12-05."
+        },
+        {
+          "villageId": 104,
+          "relationshipDescription": "يرد التجمع المجاور شمالًا في وصف أريج 2014، ص PDF 5؛ علاقة اتجاهية من التجمع الأول ولا تستحدث علاقة عكسية. اطلاع 2026-12-05."
+        }
+      ],
+      "evidence": [
+        {
+          "sourceId": 1001,
+          "citationDetails": "المصدر: التعداد العام للسكان والمساكن والمنشآت 2017: المؤشرات الأساسية حسب نوع التجمع السكاني؛ المتن؛ اطلاع 2026-12-05."
+        },
+        {
+          "sourceId": 1003,
+          "citationDetails": "المصدر: Beit Furik Village Profile (2014)؛ الموقع والخلفية والقطاعات؛ انظر إحالات السجلات؛ اطلاع 2026-12-05."
+        }
+      ],
+      "gaps": [
+        "إحداثيات مركز التجمع غير مثبتة؛ بقيت null، ولم تستخدم إحداثيات معلم أو مركز نطاق تراثي."
+      ],
+      "population-records": [
+        {
+          "populationValue": 10182,
+          "referenceYear": 2007,
+          "referenceDate": null,
+          "comparisonContext": "تجمع مستقل ضمن محافظة نابلس؛ تعداد 2007، وليس تقديرًا للسكان الحاليين. منقول عن PCBS بواسطة أريج؛ لا يفترض تطابق الحدود أو طريقة احتساب نقص الشمول مع تعداد 2017.",
+          "citationDetails": "المصدر: Beit Furik Village Profile (2014)؛ قسم Population، ص PDF 7؛ اطلاع 2026-12-05.",
+          "source": {
+            "id": 1003,
+            "title": "Beit Furik Village Profile (2014)",
+            "sourceType": "report",
+            "publicationDate": null
+          },
+          "status": "PENDING",
+          "revision": 0,
+          "supersedesId": null
+        },
+        {
+          "populationValue": 13477,
+          "referenceYear": 2017,
+          "referenceDate": null,
+          "comparisonContext": "تجمع مستقل ضمن محافظة نابلس؛ تعداد 2017، وليس تقديرًا للسكان الحاليين. رمز التجمع في جدول PCBS: 151090. يشمل العدد تقدير نقص الشمول كما في حاشية جدول 5.",
+          "citationDetails": "المصدر: التعداد العام للسكان والمساكن والمنشآت 2017: المؤشرات الأساسية حسب نوع التجمع السكاني؛ جدول 5، ص PDF 42؛ اطلاع 2026-12-05.",
+          "source": {
+            "id": 1001,
+            "title": "التعداد العام للسكان والمساكن والمنشآت 2017: المؤشرات الأساسية حسب نوع التجمع السكاني",
+            "sourceType": "report",
+            "publicationDate": null
+          },
+          "status": "PENDING",
+          "revision": 0,
+          "supersedesId": null
+        }
+      ],
+      "history-entries": [
+        {
+          "entryType": "LOCAL_HISTORY",
+          "title": "تشكيل المجلس البلدي",
+          "description": "يؤرخ أريج تشكيل المجلس البلدي بعام 1996. المصدر: Beit Furik Village Profile (2014)؛ الموقع والخلفية، ص PDF 5–6؛ اطلاع 2026-12-05.",
+          "eventYear": 1996,
+          "eventDate": null,
+          "source": {
+            "id": 1003,
+            "title": "Beit Furik Village Profile (2014)",
+            "sourceType": "report",
+            "publicationDate": null
+          },
+          "verificationStatus": "PENDING"
+        }
+      ],
+      "heritage-items": [
+        {
+          "name": "الكهوف أسفل البلدة القديمة",
+          "description": "يذكر تقرير أريج كهوفًا قديمة أسفل البلدة القديمة ضمن مواقع الاهتمام الأثري. المصدر: Beit Furik Village Profile (2014)؛ قسم Religious and Archaeological Sites، ص PDF 6؛ اطلاع 2026-12-05.",
+          "source": {
+            "id": 1003,
+            "title": "Beit Furik Village Profile (2014)",
+            "sourceType": "report",
+            "publicationDate": null
+          },
+          "verificationStatus": "PENDING",
+          "itemType": "ARCHAEOLOGICAL_SITE",
+          "latitude": null,
+          "longitude": null
+        }
+      ],
+      "economic-activities": [
+        {
+          "name": "معاصر الزيتون وقطع الحجر",
+          "description": "يورد التقرير معاصر للزيتون وورشًا لقطع الحجر ضمن الأنشطة الاقتصادية المسجلة تاريخيًا. المصدر: Beit Furik Village Profile (2014)؛ الاقتصاد أو الزراعة، ص PDF 10؛ اطلاع 2026-12-05.",
+          "source": {
+            "id": 1003,
+            "title": "Beit Furik Village Profile (2014)",
+            "sourceType": "report",
+            "publicationDate": null
+          },
+          "verificationStatus": "PENDING",
+          "activityType": "LOCAL_ECONOMY"
+        }
+      ],
+      "facilities": [
+        {
+          "name": "بيت فوريك الثانوية للبنين",
+          "description": "مدرسة حكومية مدرجة ضمن بيانات العام الدراسي 2011/2012؛ لا يثبت هذا السجل استمرار الاسم أو التشغيل الحالي. المصدر: Beit Furik Village Profile (2014)؛ قسم Education، ص PDF 8؛ اطلاع 2026-12-05.",
+          "source": {
+            "id": 1003,
+            "title": "Beit Furik Village Profile (2014)",
+            "sourceType": "report",
+            "publicationDate": null
+          },
+          "verificationStatus": "PENDING",
+          "facilityType": "SCHOOL",
+          "latitude": null,
+          "longitude": null
+        },
+        {
+          "name": "المركز الصحي الحكومي في بيت فوريك",
+          "description": "مرفق صحي ورد في تقرير 2014 اعتمادًا على معلومات المجلس المحلي لعام 2013؛ الاسم هنا وصف للمرفق، ولا يثبت استمرار تشغيله أو مستوى خدماته اليوم. المصدر: Beit Furik Village Profile (2014)؛ قسم Health Status، ص PDF 9؛ اطلاع 2026-12-05.",
+          "source": {
+            "id": 1003,
+            "title": "Beit Furik Village Profile (2014)",
+            "sourceType": "report",
+            "publicationDate": null
+          },
+          "verificationStatus": "PENDING",
+          "facilityType": "HEALTH",
+          "latitude": null,
+          "longitude": null
+        }
+      ]
+    },
+    {
+      "village": {
+        "id": 104,
+        "governorateId": 3,
+        "nameAr": "بيت دجن",
+        "nameEn": "Beit Dajan",
+        "nameOrigin": "يعرض أريج صلة اسم دجن بالمعبود الكنعاني داجون، ويورد تفسيرًا بمعنى بيت القمح؛ هذه روايات التقرير ولا تحسم الأصل اللغوي.",
+        "localAffiliation": "قرية ضمن محافظة نابلس؛ يذكر أريج مجلسًا قرويًا منذ 1996 وعضوية مجلس الخدمات المشترك لشرق نابلس في بيانات 2013.",
+        "locationDescription": "نحو 10.74 كم شرق نابلس؛ بيت فوريك جنوبًا وفروش بيت دجن شرقًا وفق أريج 2014. المقصود بيت دجن في نابلس، لا بيت دجن يافا ولا فروش بيت دجن. المصدر: أريج 2014، ص PDF 5؛ المساحة الكلية، إن وردت، وفق حدود الهيئات المحلية 2011 وليست المساحة المبنية. اطلاع 2026-12-05.",
+        "latitude": null,
+        "longitude": null,
+        "elevationM": 512,
+        "landAreaKm2": 26.878
+      },
+      "aliases": [
+        "Bayt Dajan"
+      ],
+      "names": [
+        {
+          "name": "Bayt Dajan",
+          "languageCode": "en",
+          "nameType": "TRANSLITERATION",
+          "notes": "المصدر: Beit Dajan Village Profile (2014)؛ عنوان النسخة ورابطها؛ اطلاع 2026-12-05."
+        }
+      ],
+      "neighbors": [
+        {
+          "villageId": 103,
+          "relationshipDescription": "يرد التجمع المجاور جنوبًا في وصف أريج 2014، ص PDF 5؛ علاقة اتجاهية من التجمع الأول ولا تستحدث علاقة عكسية. اطلاع 2026-12-05."
+        }
+      ],
+      "evidence": [
+        {
+          "sourceId": 1001,
+          "citationDetails": "المصدر: التعداد العام للسكان والمساكن والمنشآت 2017: المؤشرات الأساسية حسب نوع التجمع السكاني؛ المتن؛ اطلاع 2026-12-05."
+        },
+        {
+          "sourceId": 1004,
+          "citationDetails": "المصدر: Beit Dajan Village Profile (2014)؛ الموقع والخلفية والقطاعات؛ انظر إحالات السجلات؛ اطلاع 2026-12-05."
+        }
+      ],
+      "gaps": [
+        "إحداثيات مركز التجمع غير مثبتة؛ بقيت null، ولم تستخدم إحداثيات معلم أو مركز نطاق تراثي."
+      ],
+      "population-records": [
+        {
+          "populationValue": 3432,
+          "referenceYear": 2007,
+          "referenceDate": null,
+          "comparisonContext": "تجمع مستقل ضمن محافظة نابلس؛ تعداد 2007، وليس تقديرًا للسكان الحاليين. منقول عن PCBS بواسطة أريج؛ لا يفترض تطابق الحدود أو طريقة احتساب نقص الشمول مع تعداد 2017.",
+          "citationDetails": "المصدر: Beit Dajan Village Profile (2014)؛ قسم Population، ص PDF 7؛ اطلاع 2026-12-05.",
+          "source": {
+            "id": 1004,
+            "title": "Beit Dajan Village Profile (2014)",
+            "sourceType": "report",
+            "publicationDate": null
+          },
+          "status": "PENDING",
+          "revision": 0,
+          "supersedesId": null
+        },
+        {
+          "populationValue": 4460,
+          "referenceYear": 2017,
+          "referenceDate": null,
+          "comparisonContext": "تجمع مستقل ضمن محافظة نابلس؛ تعداد 2017، وليس تقديرًا للسكان الحاليين. رمز التجمع في جدول PCBS: 151000. يشمل العدد تقدير نقص الشمول كما في حاشية جدول 5.",
+          "citationDetails": "المصدر: التعداد العام للسكان والمساكن والمنشآت 2017: المؤشرات الأساسية حسب نوع التجمع السكاني؛ جدول 5، ص PDF 42؛ اطلاع 2026-12-05.",
+          "source": {
+            "id": 1001,
+            "title": "التعداد العام للسكان والمساكن والمنشآت 2017: المؤشرات الأساسية حسب نوع التجمع السكاني",
+            "sourceType": "report",
+            "publicationDate": null
+          },
+          "status": "PENDING",
+          "revision": 0,
+          "supersedesId": null
+        }
+      ],
+      "history-entries": [
+        {
+          "entryType": "LOCAL_HISTORY",
+          "title": "تأسيس المجلس القروي",
+          "description": "يؤرخ أريج تأسيس المجلس القروي بعام 1996. المصدر: Beit Dajan Village Profile (2014)؛ الموقع والخلفية، ص PDF 5–6؛ اطلاع 2026-12-05.",
+          "eventYear": 1996,
+          "eventDate": null,
+          "source": {
+            "id": 1004,
+            "title": "Beit Dajan Village Profile (2014)",
+            "sourceType": "report",
+            "publicationDate": null
+          },
+          "verificationStatus": "PENDING"
+        }
+      ],
+      "heritage-items": [
+        {
+          "name": "خربة روس الديار",
+          "description": "يسجل تقرير أريج خربة روس الديار ضمن المواقع الأثرية في القرية. المصدر: Beit Dajan Village Profile (2014)؛ قسم Religious and Archaeological Sites، ص PDF 7؛ اطلاع 2026-12-05.",
+          "source": {
+            "id": 1004,
+            "title": "Beit Dajan Village Profile (2014)",
+            "sourceType": "report",
+            "publicationDate": null
+          },
+          "verificationStatus": "PENDING",
+          "itemType": "ARCHAEOLOGICAL_SITE",
+          "latitude": null,
+          "longitude": null
+        }
+      ],
+      "economic-activities": [
+        {
+          "name": "زراعة الزيتون",
+          "description": "يعرض القسم الزراعي في تقرير أريج زراعة الزيتون ضمن الأراضي المزروعة؛ البيانات تاريخية وليست جردًا راهنًا. المصدر: Beit Dajan Village Profile (2014)؛ الاقتصاد أو الزراعة، ص PDF 11؛ اطلاع 2026-12-05.",
+          "source": {
+            "id": 1004,
+            "title": "Beit Dajan Village Profile (2014)",
+            "sourceType": "report",
+            "publicationDate": null
+          },
+          "verificationStatus": "PENDING",
+          "activityType": "LOCAL_ECONOMY"
+        }
+      ],
+      "facilities": [
+        {
+          "name": "بيت دجن الثانوية المختلطة",
+          "description": "مدرسة حكومية مدرجة ضمن بيانات العام الدراسي 2011/2012؛ لا يثبت هذا السجل استمرار الاسم أو التشغيل الحالي. المصدر: Beit Dajan Village Profile (2014)؛ قسم Education، ص PDF 8؛ اطلاع 2026-12-05.",
+          "source": {
+            "id": 1004,
+            "title": "Beit Dajan Village Profile (2014)",
+            "sourceType": "report",
+            "publicationDate": null
+          },
+          "verificationStatus": "PENDING",
+          "facilityType": "SCHOOL",
+          "latitude": null,
+          "longitude": null
+        },
+        {
+          "name": "عيادة بيت دجن الحكومية",
+          "description": "مرفق صحي ورد في تقرير 2014 اعتمادًا على معلومات المجلس المحلي لعام 2013؛ الاسم هنا وصف للمرفق، ولا يثبت استمرار تشغيله أو مستوى خدماته اليوم. المصدر: Beit Dajan Village Profile (2014)؛ قسم Health Status، ص PDF 9؛ اطلاع 2026-12-05.",
+          "source": {
+            "id": 1004,
+            "title": "Beit Dajan Village Profile (2014)",
+            "sourceType": "report",
+            "publicationDate": null
+          },
+          "verificationStatus": "PENDING",
+          "facilityType": "HEALTH",
+          "latitude": null,
+          "longitude": null
+        }
+      ]
+    },
+    {
+      "village": {
+        "id": 105,
+        "governorateId": 3,
+        "nameAr": "بورين",
+        "nameEn": "Burin",
+        "nameOrigin": null,
+        "localAffiliation": "قرية ضمن محافظة نابلس؛ يذكر أريج مجلسًا قرويًا منذ 1965 بحسب معلومات 2013.",
+        "locationDescription": "نحو 4.16 كم جنوب نابلس؛ عورتا ضمن التجمعات شرقًا، ومادما وعراق بورين غربًا، وحوارة جنوبًا حسب أريج 2014. المصدر: أريج 2014، ص PDF 5؛ المساحة الكلية، إن وردت، وفق حدود الهيئات المحلية 2011 وليست المساحة المبنية. اطلاع 2026-12-05.",
+        "latitude": null,
+        "longitude": null,
+        "elevationM": 591,
+        "landAreaKm2": 12.35
+      },
+      "aliases": [],
+      "names": [],
+      "neighbors": [
+        {
+          "villageId": 106,
+          "relationshipDescription": "يرد التجمع المجاور شرقًا في وصف أريج 2014، ص PDF 5؛ علاقة اتجاهية من التجمع الأول ولا تستحدث علاقة عكسية. اطلاع 2026-12-05."
+        }
+      ],
+      "evidence": [
+        {
+          "sourceId": 1001,
+          "citationDetails": "المصدر: التعداد العام للسكان والمساكن والمنشآت 2017: المؤشرات الأساسية حسب نوع التجمع السكاني؛ المتن؛ اطلاع 2026-12-05."
+        },
+        {
+          "sourceId": 1005,
+          "citationDetails": "المصدر: Burin Village Profile (2014)؛ الموقع والخلفية والقطاعات؛ انظر إحالات السجلات؛ اطلاع 2026-12-05."
+        }
+      ],
+      "gaps": [
+        "إحداثيات مركز التجمع غير مثبتة؛ بقيت null، ولم تستخدم إحداثيات معلم أو مركز نطاق تراثي.",
+        "أصل الاسم بقي null: الصياغة الإنجليزية المتاحة ملتبسة ولا تكفي لاستخراج معنى عربي موثوق."
+      ],
+      "population-records": [
+        {
+          "populationValue": 2274,
+          "referenceYear": 2007,
+          "referenceDate": null,
+          "comparisonContext": "تجمع مستقل ضمن محافظة نابلس؛ تعداد 2007، وليس تقديرًا للسكان الحاليين. منقول عن PCBS بواسطة أريج؛ لا يفترض تطابق الحدود أو طريقة احتساب نقص الشمول مع تعداد 2017.",
+          "citationDetails": "المصدر: Burin Village Profile (2014)؛ قسم Population، ص PDF 8؛ اطلاع 2026-12-05.",
+          "source": {
+            "id": 1005,
+            "title": "Burin Village Profile (2014)",
+            "sourceType": "report",
+            "publicationDate": null
+          },
+          "status": "PENDING",
+          "revision": 0,
+          "supersedesId": null
+        },
+        {
+          "populationValue": 2844,
+          "referenceYear": 2017,
+          "referenceDate": null,
+          "comparisonContext": "تجمع مستقل ضمن محافظة نابلس؛ تعداد 2017، وليس تقديرًا للسكان الحاليين. رمز التجمع في جدول PCBS: 151080. يشمل العدد تقدير نقص الشمول كما في حاشية جدول 5.",
+          "citationDetails": "المصدر: التعداد العام للسكان والمساكن والمنشآت 2017: المؤشرات الأساسية حسب نوع التجمع السكاني؛ جدول 5، ص PDF 42؛ اطلاع 2026-12-05.",
+          "source": {
+            "id": 1001,
+            "title": "التعداد العام للسكان والمساكن والمنشآت 2017: المؤشرات الأساسية حسب نوع التجمع السكاني",
+            "sourceType": "report",
+            "publicationDate": null
+          },
+          "status": "PENDING",
+          "revision": 0,
+          "supersedesId": null
+        }
+      ],
+      "history-entries": [
+        {
+          "entryType": "LOCAL_HISTORY",
+          "title": "تأسيس المجلس القروي",
+          "description": "يرجع تقرير أريج إنشاء المجلس القروي إلى 1965. المصدر: Burin Village Profile (2014)؛ الموقع والخلفية، ص PDF 5–6؛ اطلاع 2026-12-05.",
+          "eventYear": 1965,
+          "eventDate": null,
+          "source": {
+            "id": 1005,
+            "title": "Burin Village Profile (2014)",
+            "sourceType": "report",
+            "publicationDate": null
+          },
+          "verificationStatus": "PENDING"
+        }
+      ],
+      "heritage-items": [
+        {
+          "name": "مقام سلمان الفارسي",
+          "description": "يورد تقرير أريج مقام سلمان الفارسي ضمن المواقع الدينية والأثرية؛ لا يثبت ذلك نسبة أثرية أو تاريخ بناء محدد. المصدر: Burin Village Profile (2014)؛ قسم Religious and Archaeological Sites، ص PDF 7؛ اطلاع 2026-12-05.",
+          "source": {
+            "id": 1005,
+            "title": "Burin Village Profile (2014)",
+            "sourceType": "report",
+            "publicationDate": null
+          },
+          "verificationStatus": "PENDING",
+          "itemType": "RELIGIOUS_SITE",
+          "latitude": null,
+          "longitude": null
+        }
+      ],
+      "economic-activities": [
+        {
+          "name": "معصرة الزيتون والورش المحلية",
+          "description": "يرصد التقرير معصرة للزيتون وورشًا محلية ضمن الأنشطة الاقتصادية بحسب بيانات مجلس 2013. المصدر: Burin Village Profile (2014)؛ الاقتصاد أو الزراعة، ص PDF 11؛ اطلاع 2026-12-05.",
+          "source": {
+            "id": 1005,
+            "title": "Burin Village Profile (2014)",
+            "sourceType": "report",
+            "publicationDate": null
+          },
+          "verificationStatus": "PENDING",
+          "activityType": "LOCAL_ECONOMY"
+        }
+      ],
+      "facilities": [
+        {
+          "name": "بورين الثانوية للبنات",
+          "description": "مدرسة حكومية مدرجة ضمن بيانات العام الدراسي 2011/2012؛ لا يثبت هذا السجل استمرار الاسم أو التشغيل الحالي. المصدر: Burin Village Profile (2014)؛ قسم Education، ص PDF 9؛ اطلاع 2026-12-05.",
+          "source": {
+            "id": 1005,
+            "title": "Burin Village Profile (2014)",
+            "sourceType": "report",
+            "publicationDate": null
+          },
+          "verificationStatus": "PENDING",
+          "facilityType": "SCHOOL",
+          "latitude": null,
+          "longitude": null
+        },
+        {
+          "name": "مركز بورين الصحي الحكومي",
+          "description": "مرفق صحي ورد في تقرير 2014 اعتمادًا على معلومات المجلس المحلي لعام 2013؛ الاسم هنا وصف للمرفق، ولا يثبت استمرار تشغيله أو مستوى خدماته اليوم. المصدر: Burin Village Profile (2014)؛ قسم Health Status، ص PDF 10؛ اطلاع 2026-12-05.",
+          "source": {
+            "id": 1005,
+            "title": "Burin Village Profile (2014)",
+            "sourceType": "report",
+            "publicationDate": null
+          },
+          "verificationStatus": "PENDING",
+          "facilityType": "HEALTH",
+          "latitude": null,
+          "longitude": null
+        }
+      ]
+    },
+    {
+      "village": {
+        "id": 106,
+        "governorateId": 3,
+        "nameAr": "عورتا",
+        "nameEn": "Awarta",
+        "nameOrigin": "ينقل أريج، مع إحالة إلى الدباغ، تفسيرًا سريانيًا بمعنى الموضع المستور أو عديم النوافذ؛ النسبة للمصدر ولا تعد حسمًا لغويًا.",
+        "localAffiliation": "قرية ضمن محافظة نابلس؛ يذكر أريج مجلسًا قرويًا منذ 1996 وعضوية مجلس خدمات جنوب شرق نابلس حسب بيانات 2013.",
+        "locationDescription": "نحو 6.87 كم جنوب نابلس؛ بيت فوريك شرقًا وبورين غربًا وعقربا ضمن التجمعات جنوبًا وفق أريج 2014. المصدر: أريج 2014، ص PDF 5؛ المساحة الكلية، إن وردت، وفق حدود الهيئات المحلية 2011 وليست المساحة المبنية. اطلاع 2026-12-05.",
+        "latitude": null,
+        "longitude": null,
+        "elevationM": 578,
+        "landAreaKm2": 13.449
+      },
+      "aliases": [
+        "A’warta"
+      ],
+      "names": [
+        {
+          "name": "A’warta",
+          "languageCode": "en",
+          "nameType": "TRANSLITERATION",
+          "notes": "المصدر: التعداد العام للسكان والمساكن والمنشآت 2017: المؤشرات الأساسية حسب نوع التجمع السكاني؛ جدول 5، ص PDF 42؛ اطلاع 2026-12-05."
+        }
+      ],
+      "neighbors": [
+        {
+          "villageId": 105,
+          "relationshipDescription": "يرد التجمع المجاور غربًا في وصف أريج 2014، ص PDF 5؛ علاقة اتجاهية من التجمع الأول ولا تستحدث علاقة عكسية. اطلاع 2026-12-05."
+        },
+        {
+          "villageId": 103,
+          "relationshipDescription": "يرد التجمع المجاور شرقًا في وصف أريج 2014، ص PDF 5؛ علاقة اتجاهية من التجمع الأول ولا تستحدث علاقة عكسية. اطلاع 2026-12-05."
+        },
+        {
+          "villageId": 107,
+          "relationshipDescription": "يرد التجمع المجاور جنوبًا في وصف أريج 2014، ص PDF 5؛ علاقة اتجاهية من التجمع الأول ولا تستحدث علاقة عكسية. اطلاع 2026-12-05."
+        }
+      ],
+      "evidence": [
+        {
+          "sourceId": 1001,
+          "citationDetails": "المصدر: التعداد العام للسكان والمساكن والمنشآت 2017: المؤشرات الأساسية حسب نوع التجمع السكاني؛ المتن؛ اطلاع 2026-12-05."
+        },
+        {
+          "sourceId": 1006,
+          "citationDetails": "المصدر: Awarta Village Profile (2014)؛ الموقع والخلفية والقطاعات؛ انظر إحالات السجلات؛ اطلاع 2026-12-05."
+        }
+      ],
+      "gaps": [
+        "إحداثيات مركز التجمع غير مثبتة؛ بقيت null، ولم تستخدم إحداثيات معلم أو مركز نطاق تراثي."
+      ],
+      "population-records": [
+        {
+          "populationValue": 5538,
+          "referenceYear": 2007,
+          "referenceDate": null,
+          "comparisonContext": "تجمع مستقل ضمن محافظة نابلس؛ تعداد 2007، وليس تقديرًا للسكان الحاليين. منقول عن PCBS بواسطة أريج؛ لا يفترض تطابق الحدود أو طريقة احتساب نقص الشمول مع تعداد 2017.",
+          "citationDetails": "المصدر: Awarta Village Profile (2014)؛ قسم Population، ص PDF 7؛ اطلاع 2026-12-05.",
+          "source": {
+            "id": 1006,
+            "title": "Awarta Village Profile (2014)",
+            "sourceType": "report",
+            "publicationDate": null
+          },
+          "status": "PENDING",
+          "revision": 0,
+          "supersedesId": null
+        },
+        {
+          "populationValue": 7054,
+          "referenceYear": 2017,
+          "referenceDate": null,
+          "comparisonContext": "تجمع مستقل ضمن محافظة نابلس؛ تعداد 2017، وليس تقديرًا للسكان الحاليين. رمز التجمع في جدول PCBS: 151135. يشمل العدد تقدير نقص الشمول كما في حاشية جدول 5.",
+          "citationDetails": "المصدر: التعداد العام للسكان والمساكن والمنشآت 2017: المؤشرات الأساسية حسب نوع التجمع السكاني؛ جدول 5، ص PDF 42؛ اطلاع 2026-12-05.",
+          "source": {
+            "id": 1001,
+            "title": "التعداد العام للسكان والمساكن والمنشآت 2017: المؤشرات الأساسية حسب نوع التجمع السكاني",
+            "sourceType": "report",
+            "publicationDate": null
+          },
+          "status": "PENDING",
+          "revision": 0,
+          "supersedesId": null
+        }
+      ],
+      "history-entries": [
+        {
+          "entryType": "LOCAL_HISTORY",
+          "title": "تأسيس المجلس القروي",
+          "description": "يؤرخ تقرير أريج قيام المجلس القروي بعام 1996. المصدر: Awarta Village Profile (2014)؛ الموقع والخلفية، ص PDF 5–6؛ اطلاع 2026-12-05.",
+          "eventYear": 1996,
+          "eventDate": null,
+          "source": {
+            "id": 1006,
+            "title": "Awarta Village Profile (2014)",
+            "sourceType": "report",
+            "publicationDate": null
+          },
+          "verificationStatus": "PENDING"
+        }
+      ],
+      "heritage-items": [
+        {
+          "name": "المسجد القديم في عورتا",
+          "description": "يورد تقرير أريج مسجدًا قديمًا بين المواقع الدينية في عورتا؛ لا يحدد هذا السجل تاريخ بناء موثقًا. المصدر: Awarta Village Profile (2014)؛ قسم Religious and Archaeological Sites، ص PDF 7؛ اطلاع 2026-12-05.",
+          "source": {
+            "id": 1006,
+            "title": "Awarta Village Profile (2014)",
+            "sourceType": "report",
+            "publicationDate": null
+          },
+          "verificationStatus": "PENDING",
+          "itemType": "RELIGIOUS_SITE",
+          "latitude": null,
+          "longitude": null
+        }
+      ],
+      "economic-activities": [
+        {
+          "name": "العمل والزراعة في الاقتصاد المحلي",
+          "description": "يعرض التقرير الزراعة والعمل في سوق العمل الإسرائيلي ضمن قطاعات الدخل في بيانات 2013؛ لا تعمم هذه الصورة التاريخية على الوضع الراهن. المصدر: Awarta Village Profile (2014)؛ الاقتصاد أو الزراعة، ص PDF 9؛ اطلاع 2026-12-05.",
+          "source": {
+            "id": 1006,
+            "title": "Awarta Village Profile (2014)",
+            "sourceType": "report",
+            "publicationDate": null
+          },
+          "verificationStatus": "PENDING",
+          "activityType": "LOCAL_ECONOMY"
+        }
+      ],
+      "facilities": [
+        {
+          "name": "عورتا الثانوية للبنين",
+          "description": "مدرسة حكومية مدرجة ضمن بيانات العام الدراسي 2011/2012؛ لا يثبت هذا السجل استمرار الاسم أو التشغيل الحالي. المصدر: Awarta Village Profile (2014)؛ قسم Education، ص PDF 8؛ اطلاع 2026-12-05.",
+          "source": {
+            "id": 1006,
+            "title": "Awarta Village Profile (2014)",
+            "sourceType": "report",
+            "publicationDate": null
+          },
+          "verificationStatus": "PENDING",
+          "facilityType": "SCHOOL",
+          "latitude": null,
+          "longitude": null
+        },
+        {
+          "name": "عيادة عورتا الحكومية",
+          "description": "مرفق صحي ورد في تقرير 2014 اعتمادًا على معلومات المجلس المحلي لعام 2013؛ الاسم هنا وصف للمرفق، ولا يثبت استمرار تشغيله أو مستوى خدماته اليوم. المصدر: Awarta Village Profile (2014)؛ قسم Health Status، ص PDF 9؛ اطلاع 2026-12-05.",
+          "source": {
+            "id": 1006,
+            "title": "Awarta Village Profile (2014)",
+            "sourceType": "report",
+            "publicationDate": null
+          },
+          "verificationStatus": "PENDING",
+          "facilityType": "HEALTH",
+          "latitude": null,
+          "longitude": null
+        }
+      ]
+    },
+    {
+      "village": {
+        "id": 107,
+        "governorateId": 3,
+        "nameAr": "عقربا",
+        "nameEn": "Aqraba",
+        "nameOrigin": "يربط تقرير أريج الاسم بالعقرب ويعرض روايات أخرى؛ نقل الرواية لا يثبت أصلًا لغويًا مستقلًا.",
+        "localAffiliation": "بلدة ضمن محافظة نابلس؛ يذكر أريج مجلسًا بلديًا منذ 1997 وضم يانون في 2012؛ هذه إفادة تاريخية وليست تحققًا من الوضع الإداري الحالي.",
+        "locationDescription": "تجمع جنوب شرق نابلس. يعالج تقرير أريج 2014 عقربا ويانون معًا؛ لم تسند مساحة النطاق المجمع أو ارتفاعاته أو حدوده إلى عقربا المنفردة. المصدر: أريج 2014، ص PDF 5؛ المساحة الكلية، إن وردت، وفق حدود الهيئات المحلية 2011 وليست المساحة المبنية. اطلاع 2026-12-05.",
+        "latitude": null,
+        "longitude": null,
+        "elevationM": null,
+        "landAreaKm2": null
+      },
+      "aliases": [],
+      "names": [],
+      "neighbors": [],
+      "evidence": [
+        {
+          "sourceId": 1001,
+          "citationDetails": "المصدر: التعداد العام للسكان والمساكن والمنشآت 2017: المؤشرات الأساسية حسب نوع التجمع السكاني؛ المتن؛ اطلاع 2026-12-05."
+        },
+        {
+          "sourceId": 1007,
+          "citationDetails": "المصدر: Aqraba including Yanun Village Profile (2014)؛ الموقع والخلفية والقطاعات؛ انظر إحالات السجلات؛ اطلاع 2026-12-05."
+        }
+      ],
+      "gaps": [
+        "لم يضف تعداد 2007: لا تتوفر هنا قيمة مستقلة مقروءة للتجمع بنفس تعريف النطاق؛ لم تستخدم قيمة التجمعين المدمجة.",
+        "إحداثيات مركز التجمع غير مثبتة؛ بقيت null، ولم تستخدم إحداثيات معلم أو مركز نطاق تراثي.",
+        "الارتفاع والمساحة null: تقرير أريج يشمل تجمعين، ولم تتوفر هنا بيانات مستقلة قابلة للتحقق لنطاق التجمع وحده."
+      ],
+      "population-records": [
+        {
+          "populationValue": 10024,
+          "referenceYear": 2017,
+          "referenceDate": null,
+          "comparisonContext": "تجمع مستقل ضمن محافظة نابلس؛ تعداد 2017، وليس تقديرًا للسكان الحاليين. رمز التجمع في جدول PCBS: 151270. يشمل العدد تقدير نقص الشمول كما في حاشية جدول 5.",
+          "citationDetails": "المصدر: التعداد العام للسكان والمساكن والمنشآت 2017: المؤشرات الأساسية حسب نوع التجمع السكاني؛ جدول 5، ص PDF 42؛ اطلاع 2026-12-05.",
+          "source": {
+            "id": 1001,
+            "title": "التعداد العام للسكان والمساكن والمنشآت 2017: المؤشرات الأساسية حسب نوع التجمع السكاني",
+            "sourceType": "report",
+            "publicationDate": null
+          },
+          "status": "PENDING",
+          "revision": 0,
+          "supersedesId": null
+        }
+      ],
+      "history-entries": [
+        {
+          "entryType": "LOCAL_HISTORY",
+          "title": "النطاق البلدي في تقرير 2014",
+          "description": "يذكر أريج ضم يانون إلى بلدية عقربا في 2012؛ لذلك لا تستخدم أرقام نطاق التقرير المجمع بوصفها أرقام عقربا وحدها. المصدر: Aqraba including Yanun Village Profile (2014)؛ الموقع والخلفية، ص PDF 5–6؛ اطلاع 2026-12-05.",
+          "eventYear": 2012,
+          "eventDate": null,
+          "source": {
+            "id": 1007,
+            "title": "Aqraba including Yanun Village Profile (2014)",
+            "sourceType": "report",
+            "publicationDate": null
+          },
+          "verificationStatus": "PENDING"
+        }
+      ],
+      "heritage-items": [
+        {
+          "name": "الجامع الكبير في عقربا",
+          "description": "يورد أريج الجامع الكبير ضمن المساجد المسماة في عقربا؛ لا يفترض وصفه هنا تاريخ بناء أو تصنيفًا أثريًا مثبتًا. المصدر: Aqraba including Yanun Village Profile (2014)؛ قسم Religious and Archaeological Sites، ص PDF 7؛ اطلاع 2026-12-05.",
+          "source": {
+            "id": 1007,
+            "title": "Aqraba including Yanun Village Profile (2014)",
+            "sourceType": "report",
+            "publicationDate": null
+          },
+          "verificationStatus": "PENDING",
+          "itemType": "RELIGIOUS_SITE",
+          "latitude": null,
+          "longitude": null
+        }
+      ],
+      "economic-activities": [
+        {
+          "name": "الزيتون في نطاق تقرير عقربا ويانون",
+          "description": "يذكر القسم الزراعي زراعة الزيتون ضمن نطاق عقربا ويانون المجمع؛ لم تنقل كميات أو مساحات منه إلى سجل عقربا وحدها. المصدر: Aqraba including Yanun Village Profile (2014)؛ الاقتصاد أو الزراعة، ص PDF 13؛ اطلاع 2026-12-05.",
+          "source": {
+            "id": 1007,
+            "title": "Aqraba including Yanun Village Profile (2014)",
+            "sourceType": "report",
+            "publicationDate": null
+          },
+          "verificationStatus": "PENDING",
+          "activityType": "LOCAL_ECONOMY"
+        }
+      ],
+      "facilities": [
+        {
+          "name": "عقربا الأساسية للبنات",
+          "description": "مدرسة حكومية مدرجة ضمن بيانات العام الدراسي 2011/2012؛ لا يثبت هذا السجل استمرار الاسم أو التشغيل الحالي. المصدر: Aqraba including Yanun Village Profile (2014)؛ قسم Education، ص PDF 10؛ اطلاع 2026-12-05.",
+          "source": {
+            "id": 1007,
+            "title": "Aqraba including Yanun Village Profile (2014)",
+            "sourceType": "report",
+            "publicationDate": null
+          },
+          "verificationStatus": "PENDING",
+          "facilityType": "SCHOOL",
+          "latitude": null,
+          "longitude": null
+        },
+        {
+          "name": "عيادة عقربا الحكومية",
+          "description": "مرفق صحي ورد في تقرير 2014 اعتمادًا على معلومات المجلس المحلي لعام 2013؛ الاسم هنا وصف للمرفق، ولا يثبت استمرار تشغيله أو مستوى خدماته اليوم. المصدر: Aqraba including Yanun Village Profile (2014)؛ قسم Health Status، ص PDF 10؛ اطلاع 2026-12-05.",
+          "source": {
+            "id": 1007,
+            "title": "Aqraba including Yanun Village Profile (2014)",
+            "sourceType": "report",
+            "publicationDate": null
+          },
+          "verificationStatus": "PENDING",
+          "facilityType": "HEALTH",
+          "latitude": null,
+          "longitude": null
+        }
+      ]
+    },
+    {
+      "village": {
+        "id": 108,
+        "governorateId": 3,
+        "nameAr": "قريوت",
+        "nameEn": "Qaryut",
+        "nameOrigin": "يعرض أريج رواية كنعانية تقسم الاسم إلى قار ويوت بمعنى المركز والقرية، وينسبها إلى المجلس المحلي 2013؛ ليست إثباتًا لغويًا مستقلًا.",
+        "localAffiliation": "تجمع ضمن محافظة نابلس؛ يذكر تقرير 2014 دمجًا إداريًا مع جالود في 2012، لكنه يستعمل أيضًا وصف المجلس القروي؛ لم يحسم الوضع الإداري الحالي.",
+        "locationDescription": "تجمع جنوب نابلس. يجمع تقرير أريج 2014 قريوت وجالود في نطاق واحد؛ لم تستخدم مساحة ذلك النطاق أو حدوده أو تعداد سكانه لتوصيف قريوت منفردة. المصدر: أريج 2014، ص PDF 5؛ المساحة الكلية، إن وردت، وفق حدود الهيئات المحلية 2011 وليست المساحة المبنية. اطلاع 2026-12-05.",
+        "latitude": null,
+        "longitude": null,
+        "elevationM": null,
+        "landAreaKm2": null
+      },
+      "aliases": [],
+      "names": [],
+      "neighbors": [],
+      "evidence": [
+        {
+          "sourceId": 1001,
+          "citationDetails": "المصدر: التعداد العام للسكان والمساكن والمنشآت 2017: المؤشرات الأساسية حسب نوع التجمع السكاني؛ المتن؛ اطلاع 2026-12-05."
+        },
+        {
+          "sourceId": 1008,
+          "citationDetails": "المصدر: Qaryut including Jalud Village Profile (2014)؛ الموقع والخلفية والقطاعات؛ انظر إحالات السجلات؛ اطلاع 2026-12-05."
+        },
+        {
+          "sourceId": 1014,
+          "citationDetails": "المصدر: الاستيطان في محافظة نابلس – قسم مستوطنة شيلو؛ قسم مستوطنة شيلو؛ اطلاع 2026-12-05."
+        }
+      ],
+      "gaps": [
+        "لم يضف تعداد 2007: لا تتوفر هنا قيمة مستقلة مقروءة للتجمع بنفس تعريف النطاق؛ لم تستخدم قيمة التجمعين المدمجة.",
+        "إحداثيات مركز التجمع غير مثبتة؛ بقيت null، ولم تستخدم إحداثيات معلم أو مركز نطاق تراثي.",
+        "الارتفاع والمساحة null: تقرير أريج يشمل تجمعين، ولم تتوفر هنا بيانات مستقلة قابلة للتحقق لنطاق التجمع وحده.",
+        "لم تنقل علاقة جوار ذاتية وردت في وصف نطاق قريوت وجالود؛ يلزم مصدر مستقل للجوار وحدود التجمع."
+      ],
+      "population-records": [
+        {
+          "populationValue": 2560,
+          "referenceYear": 2017,
+          "referenceDate": null,
+          "comparisonContext": "تجمع مستقل ضمن محافظة نابلس؛ تعداد 2017، وليس تقديرًا للسكان الحاليين. رمز التجمع في جدول PCBS: 151410. يشمل العدد تقدير نقص الشمول كما في حاشية جدول 5.",
+          "citationDetails": "المصدر: التعداد العام للسكان والمساكن والمنشآت 2017: المؤشرات الأساسية حسب نوع التجمع السكاني؛ جدول 5، ص PDF 43؛ اطلاع 2026-12-05.",
+          "source": {
+            "id": 1001,
+            "title": "التعداد العام للسكان والمساكن والمنشآت 2017: المؤشرات الأساسية حسب نوع التجمع السكاني",
+            "sourceType": "report",
+            "publicationDate": null
+          },
+          "status": "PENDING",
+          "revision": 0,
+          "supersedesId": null
+        }
+      ],
+      "history-entries": [
+        {
+          "entryType": "LOCAL_HISTORY",
+          "title": "قريوت وجالود في تقرير أريج",
+          "description": "يصف أريج دمج قريوت وجالود إداريًا في 2012؛ يحتفظ هذا الملف بسجل PCBS المستقل لقريوت ولا ينشئ جالود. المصدر: Qaryut including Jalud Village Profile (2014)؛ الموقع والخلفية، ص PDF 5–6؛ اطلاع 2026-12-05.",
+          "eventYear": 2012,
+          "eventDate": null,
+          "source": {
+            "id": 1008,
+            "title": "Qaryut including Jalud Village Profile (2014)",
+            "sourceType": "report",
+            "publicationDate": null
+          },
+          "verificationStatus": "PENDING"
+        }
+      ],
+      "heritage-items": [
+        {
+          "name": "خربة سيلون",
+          "description": "تصف وفا خربة سيلون بأنها موقع أثري في قرية قريوت وتذكر آثارًا من فترات كنعانية ورومانية وإسلامية؛ لم تستخدم إحداثيات الموقع لتحديد مركز القرية. المصدر: الاستيطان في محافظة نابلس – قسم مستوطنة شيلو؛ قسم مستوطنة شيلو؛ اطلاع 2026-12-05.",
+          "source": {
+            "id": 1014,
+            "title": "الاستيطان في محافظة نابلس – قسم مستوطنة شيلو",
+            "sourceType": "website",
+            "publicationDate": null
+          },
+          "verificationStatus": "PENDING",
+          "itemType": "ARCHAEOLOGICAL_SITE",
+          "latitude": null,
+          "longitude": null
+        }
+      ],
+      "economic-activities": [
+        {
+          "name": "معاصر الزيتون في نطاق قريوت وجالود",
+          "description": "يذكر التقرير معاصر للزيتون ضمن وصف اقتصاد النطاق الذي يجمع قريوت وجالود؛ لم تنسب أعداد المنشآت أو المساحات إلى قريوت وحدها. المصدر: Qaryut including Jalud Village Profile (2014)؛ الاقتصاد أو الزراعة، ص PDF 11؛ اطلاع 2026-12-05.",
+          "source": {
+            "id": 1008,
+            "title": "Qaryut including Jalud Village Profile (2014)",
+            "sourceType": "report",
+            "publicationDate": null
+          },
+          "verificationStatus": "PENDING",
+          "activityType": "LOCAL_ECONOMY"
+        }
+      ],
+      "facilities": [
+        {
+          "name": "قريوت الثانوية المختلطة",
+          "description": "مدرسة حكومية مدرجة ضمن بيانات العام الدراسي 2011/2012؛ لا يثبت هذا السجل استمرار الاسم أو التشغيل الحالي. المصدر: Qaryut including Jalud Village Profile (2014)؛ قسم Education، ص PDF 10؛ اطلاع 2026-12-05.",
+          "source": {
+            "id": 1008,
+            "title": "Qaryut including Jalud Village Profile (2014)",
+            "sourceType": "report",
+            "publicationDate": null
+          },
+          "verificationStatus": "PENDING",
+          "facilityType": "SCHOOL",
+          "latitude": null,
+          "longitude": null
+        },
+        {
+          "name": "مركز قريوت الصحي الحكومي",
+          "description": "مرفق صحي ورد في تقرير 2014 اعتمادًا على معلومات المجلس المحلي لعام 2013؛ الاسم هنا وصف للمرفق، ولا يثبت استمرار تشغيله أو مستوى خدماته اليوم. المصدر: Qaryut including Jalud Village Profile (2014)؛ قسم Health Status، ص PDF 10؛ اطلاع 2026-12-05.",
+          "source": {
+            "id": 1008,
+            "title": "Qaryut including Jalud Village Profile (2014)",
+            "sourceType": "report",
+            "publicationDate": null
+          },
+          "verificationStatus": "PENDING",
+          "facilityType": "HEALTH",
+          "latitude": null,
+          "longitude": null
+        }
+      ]
+    },
+    {
+      "village": {
+        "id": 109,
+        "governorateId": 3,
+        "nameAr": "قصرة",
+        "nameEn": "Qusra",
+        "nameOrigin": null,
+        "localAffiliation": "قرية في تقرير أريج 2014 ضمن محافظة نابلس؛ يذكر مجلسًا قرويًا منذ 1994 وعضوية مجلس خدمات جنوب شرق نابلس. لا يستنتج من هذا الوضع القانوني الحالي.",
+        "locationDescription": "نحو 16.3 كم جنوب شرق نابلس؛ جوريش شمالًا وتلفيت غربًا وجالود جنوبًا، ومجدل بني فاضل ودوما شرقًا وفق أريج 2014. المصدر: أريج 2014، ص PDF 5؛ المساحة الكلية، إن وردت، وفق حدود الهيئات المحلية 2011 وليست المساحة المبنية. اطلاع 2026-12-05.",
+        "latitude": null,
+        "longitude": null,
+        "elevationM": 741,
+        "landAreaKm2": 8.887
+      },
+      "aliases": [],
+      "names": [],
+      "neighbors": [],
+      "evidence": [
+        {
+          "sourceId": 1001,
+          "citationDetails": "المصدر: التعداد العام للسكان والمساكن والمنشآت 2017: المؤشرات الأساسية حسب نوع التجمع السكاني؛ المتن؛ اطلاع 2026-12-05."
+        },
+        {
+          "sourceId": 1009,
+          "citationDetails": "المصدر: Qusra Village Profile (2014)؛ الموقع والخلفية والقطاعات؛ انظر إحالات السجلات؛ اطلاع 2026-12-05."
+        }
+      ],
+      "gaps": [
+        "إحداثيات مركز التجمع غير مثبتة؛ بقيت null، ولم تستخدم إحداثيات معلم أو مركز نطاق تراثي.",
+        "أصل الاسم بقي null: فقرة أصل التسمية في التقرير تحيل إلى مجلس ياصيد، ما يثير احتمال خطأ نسخ؛ لم تعتمد الروايات دون سند مستقل."
+      ],
+      "population-records": [
+        {
+          "populationValue": 4310,
+          "referenceYear": 2007,
+          "referenceDate": null,
+          "comparisonContext": "تجمع مستقل ضمن محافظة نابلس؛ تعداد 2007، وليس تقديرًا للسكان الحاليين. منقول عن PCBS بواسطة أريج؛ لا يفترض تطابق الحدود أو طريقة احتساب نقص الشمول مع تعداد 2017.",
+          "citationDetails": "المصدر: Qusra Village Profile (2014)؛ قسم Population، ص PDF 7؛ اطلاع 2026-12-05.",
+          "source": {
+            "id": 1009,
+            "title": "Qusra Village Profile (2014)",
+            "sourceType": "report",
+            "publicationDate": null
+          },
+          "status": "PENDING",
+          "revision": 0,
+          "supersedesId": null
+        },
+        {
+          "populationValue": 5418,
+          "referenceYear": 2017,
+          "referenceDate": null,
+          "comparisonContext": "تجمع مستقل ضمن محافظة نابلس؛ تعداد 2017، وليس تقديرًا للسكان الحاليين. رمز التجمع في جدول PCBS: 151365. يشمل العدد تقدير نقص الشمول كما في حاشية جدول 5.",
+          "citationDetails": "المصدر: التعداد العام للسكان والمساكن والمنشآت 2017: المؤشرات الأساسية حسب نوع التجمع السكاني؛ جدول 5، ص PDF 43؛ اطلاع 2026-12-05.",
+          "source": {
+            "id": 1001,
+            "title": "التعداد العام للسكان والمساكن والمنشآت 2017: المؤشرات الأساسية حسب نوع التجمع السكاني",
+            "sourceType": "report",
+            "publicationDate": null
+          },
+          "status": "PENDING",
+          "revision": 0,
+          "supersedesId": null
+        }
+      ],
+      "history-entries": [
+        {
+          "entryType": "LOCAL_HISTORY",
+          "title": "تأسيس المجلس القروي",
+          "description": "يؤرخ تقرير أريج تأسيس المجلس القروي بعام 1994. المصدر: Qusra Village Profile (2014)؛ الموقع والخلفية، ص PDF 5–6؛ اطلاع 2026-12-05.",
+          "eventYear": 1994,
+          "eventDate": null,
+          "source": {
+            "id": 1009,
+            "title": "Qusra Village Profile (2014)",
+            "sourceType": "report",
+            "publicationDate": null
+          },
+          "verificationStatus": "PENDING"
+        }
+      ],
+      "heritage-items": [
+        {
+          "name": "مساجد قصرة في تقرير أريج",
+          "description": "يذكر التقرير مساجد النورين والصحابة والكبير والشهداء؛ هذا توثيق أسماء وردت في تقرير 2014 وليس تأريخًا أثريًا أو إثبات تشغيل حالي. المصدر: Qusra Village Profile (2014)؛ قسم Religious and Archaeological Sites، ص PDF 7؛ اطلاع 2026-12-05.",
+          "source": {
+            "id": 1009,
+            "title": "Qusra Village Profile (2014)",
+            "sourceType": "report",
+            "publicationDate": null
+          },
+          "verificationStatus": "PENDING",
+          "itemType": "RELIGIOUS_SITE",
+          "latitude": null,
+          "longitude": null
+        }
+      ],
+      "economic-activities": [
+        {
+          "name": "معصرة الزيتون والورش المحلية",
+          "description": "يسجل تقرير أريج معصرة للزيتون وورشًا ضمن اقتصاد القرية بحسب بيانات 2013. المصدر: Qusra Village Profile (2014)؛ الاقتصاد أو الزراعة، ص PDF 10؛ اطلاع 2026-12-05.",
+          "source": {
+            "id": 1009,
+            "title": "Qusra Village Profile (2014)",
+            "sourceType": "report",
+            "publicationDate": null
+          },
+          "verificationStatus": "PENDING",
+          "activityType": "LOCAL_ECONOMY"
+        }
+      ],
+      "facilities": [
+        {
+          "name": "قصرة الثانوية للبنات",
+          "description": "مدرسة حكومية مدرجة ضمن بيانات العام الدراسي 2011/2012؛ لا يثبت هذا السجل استمرار الاسم أو التشغيل الحالي. المصدر: Qusra Village Profile (2014)؛ قسم Education، ص PDF 8؛ اطلاع 2026-12-05.",
+          "source": {
+            "id": 1009,
+            "title": "Qusra Village Profile (2014)",
+            "sourceType": "report",
+            "publicationDate": null
+          },
+          "verificationStatus": "PENDING",
+          "facilityType": "SCHOOL",
+          "latitude": null,
+          "longitude": null
+        },
+        {
+          "name": "عيادة قصرة الصحية الحكومية",
+          "description": "مرفق صحي ورد في تقرير 2014 اعتمادًا على معلومات المجلس المحلي لعام 2013؛ الاسم هنا وصف للمرفق، ولا يثبت استمرار تشغيله أو مستوى خدماته اليوم. المصدر: Qusra Village Profile (2014)؛ قسم Health Status، ص PDF 9؛ اطلاع 2026-12-05.",
+          "source": {
+            "id": 1009,
+            "title": "Qusra Village Profile (2014)",
+            "sourceType": "report",
+            "publicationDate": null
+          },
+          "verificationStatus": "PENDING",
+          "facilityType": "HEALTH",
+          "latitude": null,
+          "longitude": null
+        }
+      ]
+    },
+    {
+      "village": {
+        "id": 110,
+        "governorateId": 3,
+        "nameAr": "طلوزة",
+        "nameEn": "Talluza",
+        "nameOrigin": "ينقل أريج عن المجلس المحلي رواية تل اللوز، أي التل المرتبط باللوز؛ تظل تفسيرًا منسوبًا إلى التقرير.",
+        "localAffiliation": "قرية ضمن محافظة نابلس؛ يذكر أريج مجلسًا قرويًا منذ 1952 وإعادة تأسيسه في 1994، حسب معلومات 2013.",
+        "locationDescription": "نحو 6.51 كم شمال نابلس؛ عصيرة الشمالية غربًا وجنوبًا، وياسيد شمالًا، والباذان ووادي الفارعة شرقًا وفق أريج 2014. المصدر: أريج 2014، ص PDF 5؛ المساحة الكلية، إن وردت، وفق حدود الهيئات المحلية 2011 وليست المساحة المبنية. اطلاع 2026-12-05.",
+        "latitude": null,
+        "longitude": null,
+        "elevationM": 542,
+        "landAreaKm2": 11.051
+      },
+      "aliases": [
+        "تل اللوز"
+      ],
+      "names": [
+        {
+          "name": "تل اللوز",
+          "languageCode": "ar",
+          "nameType": "HISTORICAL",
+          "notes": "المصدر: Talluza Village Profile (2014)؛ History، ص PDF 6؛ رواية أصل التسمية؛ اطلاع 2026-12-05."
+        }
+      ],
+      "neighbors": [
+        {
+          "villageId": 102,
+          "relationshipDescription": "يرد التجمع المجاور غربًا وجنوبًا في وصف أريج 2014، ص PDF 5؛ علاقة اتجاهية من التجمع الأول ولا تستحدث علاقة عكسية. اطلاع 2026-12-05."
+        }
+      ],
+      "evidence": [
+        {
+          "sourceId": 1001,
+          "citationDetails": "المصدر: التعداد العام للسكان والمساكن والمنشآت 2017: المؤشرات الأساسية حسب نوع التجمع السكاني؛ المتن؛ اطلاع 2026-12-05."
+        },
+        {
+          "sourceId": 1010,
+          "citationDetails": "المصدر: Talluza Village Profile (2014)؛ الموقع والخلفية والقطاعات؛ انظر إحالات السجلات؛ اطلاع 2026-12-05."
+        }
+      ],
+      "gaps": [
+        "إحداثيات مركز التجمع غير مثبتة؛ بقيت null، ولم تستخدم إحداثيات معلم أو مركز نطاق تراثي."
+      ],
+      "population-records": [
+        {
+          "populationValue": 2339,
+          "referenceYear": 2007,
+          "referenceDate": null,
+          "comparisonContext": "تجمع مستقل ضمن محافظة نابلس؛ تعداد 2007، وليس تقديرًا للسكان الحاليين. منقول عن PCBS بواسطة أريج؛ لا يفترض تطابق الحدود أو طريقة احتساب نقص الشمول مع تعداد 2017.",
+          "citationDetails": "المصدر: Talluza Village Profile (2014)؛ قسم Population، ص PDF 8؛ اطلاع 2026-12-05.",
+          "source": {
+            "id": 1010,
+            "title": "Talluza Village Profile (2014)",
+            "sourceType": "report",
+            "publicationDate": null
+          },
+          "status": "PENDING",
+          "revision": 0,
+          "supersedesId": null
+        },
+        {
+          "populationValue": 2795,
+          "referenceYear": 2017,
+          "referenceDate": null,
+          "comparisonContext": "تجمع مستقل ضمن محافظة نابلس؛ تعداد 2017، وليس تقديرًا للسكان الحاليين. رمز التجمع في جدول PCBS: 150775. يشمل العدد تقدير نقص الشمول كما في حاشية جدول 5.",
+          "citationDetails": "المصدر: التعداد العام للسكان والمساكن والمنشآت 2017: المؤشرات الأساسية حسب نوع التجمع السكاني؛ جدول 5، ص PDF 41؛ اطلاع 2026-12-05.",
+          "source": {
+            "id": 1001,
+            "title": "التعداد العام للسكان والمساكن والمنشآت 2017: المؤشرات الأساسية حسب نوع التجمع السكاني",
+            "sourceType": "report",
+            "publicationDate": null
+          },
+          "status": "PENDING",
+          "revision": 0,
+          "supersedesId": null
+        }
+      ],
+      "history-entries": [
+        {
+          "entryType": "LOCAL_HISTORY",
+          "title": "إعادة تأسيس المجلس القروي",
+          "description": "يذكر أريج إعادة تأسيس المجلس القروي في 1994، بعد مجلس يرجع إلى 1952. المصدر: Talluza Village Profile (2014)؛ الموقع والخلفية، ص PDF 5–6؛ اطلاع 2026-12-05.",
+          "eventYear": 1994,
+          "eventDate": null,
+          "source": {
+            "id": 1010,
+            "title": "Talluza Village Profile (2014)",
+            "sourceType": "report",
+            "publicationDate": null
+          },
+          "verificationStatus": "PENDING"
+        }
+      ],
+      "heritage-items": [
+        {
+          "name": "المعاصر القديمة في طلوزة",
+          "description": "يذكر تقرير أريج معاصر قديمة ضمن المواقع ذات الاهتمام الأثري في طلوزة؛ لم يفترض عمرها أو حالتها الراهنة. المصدر: Talluza Village Profile (2014)؛ قسم Religious and Archaeological Sites، ص PDF 7؛ اطلاع 2026-12-05.",
+          "source": {
+            "id": 1010,
+            "title": "Talluza Village Profile (2014)",
+            "sourceType": "report",
+            "publicationDate": null
+          },
+          "verificationStatus": "PENDING",
+          "itemType": "ARCHAEOLOGICAL_SITE",
+          "latitude": null,
+          "longitude": null
+        }
+      ],
+      "economic-activities": [
+        {
+          "name": "الزراعة وعصر الزيتون",
+          "description": "يصف تقرير أريج الزراعة ضمن أنشطة القرية ويذكر معصرة للزيتون؛ البيانات تعود لمعلومات المجلس لعام 2013. المصدر: Talluza Village Profile (2014)؛ الاقتصاد أو الزراعة، ص PDF 11؛ اطلاع 2026-12-05.",
+          "source": {
+            "id": 1010,
+            "title": "Talluza Village Profile (2014)",
+            "sourceType": "report",
+            "publicationDate": null
+          },
+          "verificationStatus": "PENDING",
+          "activityType": "LOCAL_ECONOMY"
+        }
+      ],
+      "facilities": [
+        {
+          "name": "طلوزة الثانوية للبنات",
+          "description": "مدرسة حكومية مدرجة ضمن بيانات العام الدراسي 2011/2012؛ لا يثبت هذا السجل استمرار الاسم أو التشغيل الحالي. المصدر: Talluza Village Profile (2014)؛ قسم Education، ص PDF 9؛ اطلاع 2026-12-05.",
+          "source": {
+            "id": 1010,
+            "title": "Talluza Village Profile (2014)",
+            "sourceType": "report",
+            "publicationDate": null
+          },
+          "verificationStatus": "PENDING",
+          "facilityType": "SCHOOL",
+          "latitude": null,
+          "longitude": null
+        },
+        {
+          "name": "عيادة طلوزة الحكومية",
+          "description": "مرفق صحي ورد في تقرير 2014 اعتمادًا على معلومات المجلس المحلي لعام 2013؛ الاسم هنا وصف للمرفق، ولا يثبت استمرار تشغيله أو مستوى خدماته اليوم. المصدر: Talluza Village Profile (2014)؛ قسم Health Status، ص PDF 10؛ اطلاع 2026-12-05.",
+          "source": {
+            "id": 1010,
+            "title": "Talluza Village Profile (2014)",
+            "sourceType": "report",
+            "publicationDate": null
+          },
+          "verificationStatus": "PENDING",
+          "facilityType": "HEALTH",
+          "latitude": null,
+          "longitude": null
+        }
+      ]
+    }
+  ],
+  "researchEvidence": [
+    {
+      "sourceId": 1002,
+      "retrievedOn": "2026-12-05",
+      "pdfSha256": "afec57acc49164c6ccdc5a84f1abab378c080a5b32c8c287b81b96e9f88f7e38",
+      "reportYear": 2014,
+      "notes": "قُرئت صفحات التقرير؛ تمت مراجعة الأرقام السكانية والمكانية المختارة على الصور بسبب أخطاء خرائط الأرقام في استخراج PDF. الإحالات لترتيب صفحات PDF."
+    },
+    {
+      "sourceId": 1003,
+      "retrievedOn": "2026-12-05",
+      "pdfSha256": "13d3def92da37163b8202311454c1a63d060665d8fc65915526df0d6910ab86d",
+      "reportYear": 2014,
+      "notes": "قُرئت صفحات التقرير؛ تمت مراجعة الأرقام السكانية والمكانية المختارة على الصور بسبب أخطاء خرائط الأرقام في استخراج PDF. الإحالات لترتيب صفحات PDF."
+    },
+    {
+      "sourceId": 1004,
+      "retrievedOn": "2026-12-05",
+      "pdfSha256": "7f29c9ad812c75814e4f5c579a633dd19223bf100f4b72e4d356f5e5c5892dcb",
+      "reportYear": 2014,
+      "notes": "قُرئت صفحات التقرير؛ تمت مراجعة الأرقام السكانية والمكانية المختارة على الصور بسبب أخطاء خرائط الأرقام في استخراج PDF. الإحالات لترتيب صفحات PDF."
+    },
+    {
+      "sourceId": 1005,
+      "retrievedOn": "2026-12-05",
+      "pdfSha256": "66eb0c7ec942e275ee742ac6f24082e895763a8174b79b0ca1e99eeaf1f5170d",
+      "reportYear": 2014,
+      "notes": "قُرئت صفحات التقرير؛ تمت مراجعة الأرقام السكانية والمكانية المختارة على الصور بسبب أخطاء خرائط الأرقام في استخراج PDF. الإحالات لترتيب صفحات PDF."
+    },
+    {
+      "sourceId": 1006,
+      "retrievedOn": "2026-12-05",
+      "pdfSha256": "0189f8f5ebfd4c4dd6db53fafeec06f88b8ca14ef40ac94836fdf5cc9acd4577",
+      "reportYear": 2014,
+      "notes": "قُرئت صفحات التقرير؛ تمت مراجعة الأرقام السكانية والمكانية المختارة على الصور بسبب أخطاء خرائط الأرقام في استخراج PDF. الإحالات لترتيب صفحات PDF."
+    },
+    {
+      "sourceId": 1007,
+      "retrievedOn": "2026-12-05",
+      "pdfSha256": "f6829a1dbe9c72039f17661f92823dd53493bcf594210446c8ed6fef49bf6c7d",
+      "reportYear": 2014,
+      "notes": "قُرئت صفحات التقرير؛ تمت مراجعة الأرقام السكانية والمكانية المختارة على الصور بسبب أخطاء خرائط الأرقام في استخراج PDF. الإحالات لترتيب صفحات PDF."
+    },
+    {
+      "sourceId": 1008,
+      "retrievedOn": "2026-12-05",
+      "pdfSha256": "9a0af153f56f048af7df812ff257c905edc487c05867d925c2bfa5b9659a6d27",
+      "reportYear": 2014,
+      "notes": "قُرئت صفحات التقرير؛ تمت مراجعة الأرقام السكانية والمكانية المختارة على الصور بسبب أخطاء خرائط الأرقام في استخراج PDF. الإحالات لترتيب صفحات PDF."
+    },
+    {
+      "sourceId": 1009,
+      "retrievedOn": "2026-12-05",
+      "pdfSha256": "0ac1585de0cc5e9e935e74df9dcc68e1fca61d91bae9adc7d92687cec4a99443",
+      "reportYear": 2014,
+      "notes": "قُرئت صفحات التقرير؛ تمت مراجعة الأرقام السكانية والمكانية المختارة على الصور بسبب أخطاء خرائط الأرقام في استخراج PDF. الإحالات لترتيب صفحات PDF."
+    },
+    {
+      "sourceId": 1010,
+      "retrievedOn": "2026-12-05",
+      "pdfSha256": "6b0ff69b6890d5fcdec010e5bac54977078b8cce2c4bcc445b51d27a89d04aa8",
+      "reportYear": 2014,
+      "notes": "قُرئت صفحات التقرير؛ تمت مراجعة الأرقام السكانية والمكانية المختارة على الصور بسبب أخطاء خرائط الأرقام في استخراج PDF. الإحالات لترتيب صفحات PDF."
+    }
+  ],
+  "limitations": [
+    "لا إحداثيات موثقة لمراكز التجمعات في هذا الإصدار؛ لا تستخدم إحداثيات مواقع أثرية بدلًا منها.",
+    "بيانات المرافق مؤرخة ولا تثبت استمرار التشغيل.",
+    "التصنيف الحضري/الريفي في تعداد 2017 إحصائي ولا يثبت صفة البلدية القانونية الحالية.",
+    "سجلات 2007 منقولة عن PCBS بواسطة أريج؛ اختلاف الحدود أو تصحيح نقص الشمول يمنع افتراض قابلية المقارنة الكاملة بسجلات 2017.",
+    "عدم إضافة جار خارج العشرة مقصود؛ تظل أسماء هؤلاء في وصف الموقع فقط."
+  ]
+}
