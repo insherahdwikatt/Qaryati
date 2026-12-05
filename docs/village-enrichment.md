@@ -1,5 +1,8 @@
 # Enrichment of the ten curated villages
 
+For the separate ten Nablus localities and their explicit import command, see
+[Nablus enrichment](nablus-village-data.md). The previous dataset below is unchanged.
+
 ## Authoritative files and import
 
 `docs/meera-public-village-data.json` is the authoritative **additive enrichment

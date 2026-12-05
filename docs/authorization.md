@@ -51,6 +51,7 @@ its own profile and the previously authenticated infrastructure reads.
 | Operation | Anonymous | C | V | A | Authenticated, no roles | Conditions/source |
 | --- | --- | --- | --- | --- | --- | --- |
 | GET `/api/v1/governorates` | Allowed, 200 | Allowed | Allowed | Allowed | Allowed | Existing public contract; UC-01 / authentication.md |
+| POST `/api/v1/governorates` | 401 with valid CSRF | 403 | 403 | 201 new / 200 matching | 403 | Team import support policy; CSRF required; [details](nablus-village-data.md#governorate-creation-api) |
 | GET `/api/v1/villages` | Allowed, 200 | Allowed | Allowed | Allowed | Allowed | Paginated envelope; empty content remains successful |
 | GET `/api/v1/villages/search` | Allowed, 200 | Allowed | Allowed | Allowed | Allowed | Implemented database search/filter/page/sort; UC-01 / API-01 |
 | GET `/api/v1/villages/{id}` | Allowed | Allowed | Allowed | Allowed | Allowed | Implemented core details; 200 or 404; UC-02 / FR-01/02 |

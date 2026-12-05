@@ -1,0 +1,42 @@
+.village-print-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  overflow-y: auto;
+  background: #e9e5d8;
+  color: #28372d;
+  font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+  padding: 24px;
+}
+.vpc-toolbar { max-width: 186mm; margin: 0 auto 20px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.vpc-toolbar p { flex-basis: 100%; margin: 0; line-height: 1.8; }
+.vpc-toolbar button { background: #294536; color: white; border-radius: 8px; padding: 10px 18px; }
+.vpc-sheet { max-width: 186mm; margin: auto; padding: 14mm; background: white; box-shadow: 0 4px 24px #28372d18; line-height: 1.85; font-size: 11pt; overflow-wrap: anywhere; }
+.vpc-header { border-bottom: 3px solid #788956; padding-bottom: 18px; margin-bottom: 22px; }
+.vpc-brand { color: #294536; font-weight: 800; font-size: 15pt; }
+.vpc-header h1 { font-size: 30pt; line-height: 1.5; margin: 12px 0 0; color: #294536; }
+.vpc-header p { margin: 4px 0; }
+.vpc-english { text-align: right; font-size: 15pt; }
+.vpc-sheet section { margin: 0 0 20px; }
+.vpc-sheet h2 { color: #294536; font-size: 15pt; margin: 0 0 8px; border-bottom: 1px solid #e9e5d8; padding-bottom: 5px; break-after: avoid-page; }
+.vpc-sheet h3 { font-size: 12pt; margin: 0 0 5px; break-after: avoid-page; }
+.vpc-sheet p { margin: 4px 0 10px; white-space: pre-wrap; orphans: 3; widows: 3; }
+.vpc-record { margin-bottom: 12px; }
+.vpc-note, .vpc-reference { font-size: 9pt; color: #53614f; }
+.vpc-sheet ol { padding-inline-start: 25px; margin: 0; }
+.vpc-sheet li { padding-inline-start: 5px; margin-bottom: 7px; }
+.vpc-url { font-size: 8pt; text-align: left; }
+.vpc-sheet .vpc-footer { background: transparent; color: #53614f; border-top: 1px solid #788956; padding: 12px 0 0; margin-top: 25px; text-align: right; font-size: 9pt; }
+.vpc-sheet .vpc-footer p { margin: 3px 0; }
+@media (max-width: 600px) { .village-print-layer { padding: 12px; } .vpc-sheet { padding: 20px; } }
+@page village-card { size: A4; margin: 14mm; }
+@media print {
+  body.village-card-open > :not(.village-print-layer) { display: none !important; }
+  body.village-card-open { background: white; min-width: 0; overflow: visible !important; }
+  .village-print-layer { position: static; overflow: visible; padding: 0; background: white; }
+  .vpc-toolbar { display: none; }
+  .vpc-sheet { page: village-card; max-width: none; padding: 0; box-shadow: none; }
+  .vpc-header, .vpc-record, .vpc-sheet li, .vpc-sheet .vpc-footer { break-inside: avoid-page; }
+  .vpc-sheet p { overflow: visible; }
+  .vpc-sheet { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}

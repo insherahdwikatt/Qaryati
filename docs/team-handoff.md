@@ -26,6 +26,7 @@ Filter and sort allowlists differ by endpoint; inspect the matching request DTO.
 | --- | --- | --- |
 | `/auth/csrf`, `/auth/login`, `/auth/me`, `/auth/logout` | GET token; POST form login; GET profile; POST logout | Profile authenticated; unsafe methods need CSRF |
 | `/governorates` | GET array | Public |
+| `/governorates` | POST `{nameAr,nameEn}`; 201 new / 200 existing | ADMINISTRATOR + CSRF; ambiguous/conflicting identity 409; [details](nablus-village-data.md#governorate-creation-api) |
 | `/villages`, `/villages/search` | GET page; search adds q/governorateId | Public; collection is no longer an array |
 | `/villages/suggest` | GET array, q/limit | Public; primary and alternative names |
 | `/villages` and `/villages/{id}` | POST; GET/PUT/DELETE item | Public GET; ADMINISTRATOR writes |
