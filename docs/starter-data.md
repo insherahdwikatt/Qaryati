@@ -8,6 +8,11 @@ No shared online database is synchronized or replaced. The facts were researched
 on **2026-11-29** and are bundled locally: import never downloads/crawls their URLs.
 Original instructor-specification compliance is not claimed.
 
+For the later, richer ten-village dataset and additive API import, see
+[village enrichment](village-enrichment.md). The versioned starter JSON remains
+unchanged; `docs/meera-public-village-data.json` is the authoritative enrichment
+input. Neither file transfers local review approvals through Git.
+
 ## Included content and references
 
 Fresh-database result: **2 governorates, 10 villages, 12 sources, 15 village-source

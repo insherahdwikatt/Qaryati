@@ -6,14 +6,18 @@ param(
 
     [switch]$ReplaceDescriptions,
 
-    [string]$BaseUrl = 'http://localhost:8080/api/v1'
+    [string]$BaseUrl = 'http://localhost:8080/api/v1',
+
+    [string]$DataFile = (Join-Path $PSScriptRoot '../docs/meera-public-village-data.json'),
+
+    [System.Management.Automation.PSCredential]$Credential
 )
 
 $ErrorActionPreference = 'Stop'
 
 $base = $BaseUrl.TrimEnd('/')
 
-$file = Join-Path $PSScriptRoot '../docs/meera-public-village-data.json'
+$file = $DataFile
 
 $utf8 = New-Object System.Text.UTF8Encoding($false)
 
@@ -105,14 +109,25 @@ function Write-Q($path, $method, $body) {
         ($body | ConvertTo-Json -Depth 30)
     )
 
-    $response = Invoke-WebRequest `
-        -Uri "$base$path" `
-        -Method $method `
-        -WebSession $jar `
-        -Headers $headers `
-        -ContentType 'application/json; charset=utf-8' `
-        -Body $bytes `
-        -UseBasicParsing
+    for ($attempt = 0; ; $attempt++) {
+        try {
+            $response = Invoke-WebRequest `
+                -Uri "$base$path" -Method $method -WebSession $jar `
+                -Headers $headers -ContentType 'application/json; charset=utf-8' `
+                -Body $bytes -UseBasicParsing
+            break
+        } catch {
+            # Retry only a known pre-mutation rate-limit denial, never an
+            # uncertain network failure after a POST may have committed.
+            if ($null -eq $_.Exception.Response -or
+                [int]$_.Exception.Response.StatusCode -ne 429 -or $attempt -ge 4) { throw }
+            $wait = 1
+            $retry = $_.Exception.Response.Headers.GetValues('Retry-After') | Select-Object -First 1
+            if ($retry -match '^\d+$') { $wait = [Math]::Min(60, [Math]::Max(1, [int]$retry)) }
+            Write-Warning "Rate limited; retrying after $wait seconds."
+            Start-Sleep -Seconds $wait
+        }
+    }
 
     if ($response.StatusCode -eq 204) {
         return
@@ -140,8 +155,9 @@ function Get-Fields($object, $fields) {
 # ADMINISTRATOR LOGIN
 # ========================================
 
-$credential = Get-Credential `
-    -Message 'Qaryati administrator account'
+if ($null -eq $Credential) {
+    $Credential = Get-Credential -Message 'Qaryati administrator account'
+}
 
 $csrf = Get-Q '/auth/csrf' $jar
 
@@ -458,7 +474,8 @@ try {
             $sameTitle = @(
 
                 $existingSources | Where-Object {
-                    $_.title -eq $source.title
+                    $_.title -eq $source.title -and
+                    $_.authorOrOrganization -eq $source.authorOrOrganization
                 }
             )
 
@@ -548,6 +565,9 @@ try {
         )
     }
 
+    # Sources, names and directed neighbors are additive. Existing local metadata
+    # is retained; no reverse neighbor, review decision or actor is fabricated.
+
     # ========================================
     # ENRICH VILLAGES
     # ========================================
@@ -621,6 +641,48 @@ try {
         # ========================================
         # IMPORT VILLAGE RECORDS
         # ========================================
+
+        $links = @(Get-Q "/villages/$id/sources" $jar)
+        foreach ($evidence in $entry.evidence) {
+            $sourceId = $sourceIds[[string]$evidence.sourceId]
+            if ($null -eq $sourceId) { throw 'Missing evidence source mapping.' }
+            $matches = @($links | Where-Object { $_.source.id -eq $sourceId })
+            if ($matches.Count -gt 1) { throw 'Ambiguous village evidence link.' }
+            if ($matches.Count -eq 0) {
+                $link = Write-Q "/villages/$id/sources/$sourceId" 'PUT' @{
+                    citationDetails = $evidence.citationDetails
+                }
+                $links += $link
+            }
+        }
+
+        $names = @(Get-Q "/villages/$id/names" $jar)
+        foreach ($name in $entry.names) {
+            $matches = @($names | Where-Object { $_.name -eq $name.name })
+            if ($matches.Count -gt 1) { throw 'Ambiguous alternative village name.' }
+            if ($matches.Count -eq 0) {
+                $added = Write-Q "/villages/$id/names" 'POST' (Get-Fields $name @(
+                    'name', 'languageCode', 'nameType', 'notes'
+                ))
+                $names += $added
+            }
+        }
+
+        $neighbors = @(Get-Q "/villages/$id/neighbors" $jar)
+        foreach ($neighbor in $entry.neighbors) {
+            $neighborId = $villageIds[[string]$neighbor.villageId]
+            if ($null -eq $neighborId -or $neighborId -eq $id) {
+                throw 'Invalid or missing directed neighbor mapping.'
+            }
+            $matches = @($neighbors | Where-Object { $_.neighborVillageId -eq $neighborId })
+            if ($matches.Count -gt 1) { throw 'Ambiguous directed neighbor link.' }
+            if ($matches.Count -eq 0) {
+                $added = Write-Q "/villages/$id/neighbors/$neighborId" 'PUT' @{
+                    relationshipDescription = $neighbor.relationshipDescription
+                }
+                $neighbors += $added
+            }
+        }
 
         foreach ($module in $modules) {
 
