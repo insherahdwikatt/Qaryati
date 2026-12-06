@@ -1,0 +1,58 @@
+.village-atlas { margin: 0 0 clamp(44px, 7vw, 84px); }
+.atlas-heading { margin-block-end: 20px; }
+.atlas-heading h2 { color: var(--green); font-size: clamp(26px, 3vw, 36px); margin: 0; }
+.atlas-heading p, .atlas-copy p { line-height: 1.8; color: #586752; }
+.atlas-heading p { margin: 6px 0 0; }
+.atlas-layout { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); align-items: start; gap: clamp(14px, 2vw, 24px); }
+.atlas-map-frame, .atlas-panel { border: 1px solid #d9dece; border-radius: 16px; overflow: hidden; position: relative; box-shadow: 0 5px 22px #2945360c; }
+.atlas-map-frame { isolation: isolate; }
+.atlas-map { height: clamp(440px, 42vw, 545px); width: 100%; background: #e6e9db; font-family: inherit; }
+.atlas-map:focus-visible, .atlas-picker select:focus-visible { outline: 3px solid var(--olive); outline-offset: -3px; }
+.atlas-reset, .atlas-close { position: absolute; z-index: 500; top: 12px; inset-inline-start: 12px; background: #fffff8; color: var(--green); border-radius: 10px; min-height: 44px; box-shadow: 0 2px 9px #1e36292c; }
+.atlas-reset { padding: 6px 13px; font-weight: 650; }
+.atlas-reset span { font-size: 20px; vertical-align: middle; }
+.atlas-close { width: 44px; font-size: 25px; }
+.tile-status { position: absolute; bottom: 36px; inset-inline: 12px; width: fit-content; z-index: 500; padding: 4px 8px; background: #fffff8; }
+.atlas-map .leaflet-bar { border: 1px solid #bac4ad; overflow: hidden; border-radius: 9px; }
+.atlas-map .leaflet-bar a { width: 44px; height: 44px; line-height: 44px; color: var(--green); }
+.atlas-map .leaflet-control-attribution { max-width: 100%; font-size: 10px; white-space: normal; }
+.village-pin { display: grid; place-items: center; }
+.village-pin span { width: 24px; height: 24px; background: #4f6937; border: 2px solid #ffffef; border-radius: 60% 60% 60% 2px; transform: rotate(-45deg); box-shadow: -2px 2px 5px #22341f66; }
+.village-pin span::after { content: ''; position: absolute; inset: 6px; border-radius: 100%; background: #ecedda; }
+.village-pin.is-selected span { background: #203b29; outline: 3px solid #b0bf87; }
+.village-label { font: 700 14px/1.6 'Segoe UI', sans-serif; color: #294536; }
+.village-cluster { display: grid; place-items: center; background: #dce6c9d9; border: 1px solid #809669; border-radius: 50%; }
+.village-cluster span { display: grid; place-items: center; background: #3e5a35; border-radius: 50%; color: white; width: 29px; height: 29px; font: bold 15px/1 'Segoe UI', sans-serif; }
+.atlas-panel { background: #fffef9; min-width: 0; }
+.atlas-panel .village-photo { height: clamp(155px, 17vw, 215px); }
+.atlas-copy, .atlas-picker { padding: 20px clamp(15px, 2vw, 26px); }
+.atlas-copy h3 { margin: 0; color: var(--green); font-size: clamp(21px, 2.2vw, 28px); }
+.atlas-copy p { margin: 8px 0 0; overflow-wrap: anywhere; }
+.atlas-copy > small, .atlas-place { color: #52654c; }
+.atlas-copy .primary { margin-top: 12px; width: 100%; }
+.atlas-picker { padding-top: 15px; background: #f1f4e9; border-top: 1px solid #e0e5d6; }
+.atlas-picker label { display: block; margin-bottom: 6px; font-weight: 650; }
+.atlas-status, .atlas-missing { font-size: 13px; color: #52634c; margin-top: 8px; }
+.atlas-missing summary { cursor: pointer; padding-block: 5px; }
+.atlas-missing ul { display: flex; flex-wrap: wrap; gap: 4px; list-style: none; margin: 3px 0; padding: 0; }
+.atlas-missing button, .atlas-retry { padding: 6px; background: transparent; text-decoration: underline; color: var(--green); }
+.atlas-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); gap: 10px; margin: 12px 0 0; }
+.atlas-facts div { padding-inline-start: 10px; border-inline-start: 2px solid #b4c39b; }
+.atlas-facts dt, .atlas-facts small, .atlas-note { color: #5a6a53; font-size: 13px; }
+.atlas-facts dd { margin: 4px 0; font-weight: 650; }
+.atlas-note {
+  padding: 8px 10px;
+  border: 1px dashed #a5b18e;
+  border-radius: 8px;
+  background: #f1f4e9;
+  font-weight: 650;
+}
+@media (max-width: 760px) {
+  .atlas-layout { grid-template-columns: minmax(0, 1fr); }
+  .atlas-map { height: clamp(355px, 65svh, 470px); }
+  .atlas-panel .village-photo { height: 185px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .village-atlas *, .village-atlas *::before, .village-atlas *::after { transition: none !important; animation: none !important; }
+}
