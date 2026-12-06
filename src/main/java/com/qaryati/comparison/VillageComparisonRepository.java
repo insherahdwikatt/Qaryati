@@ -16,7 +16,18 @@ import java.util.Map;
 /**
  * Parameterized bulk read-only repository for village comparison.
  * Retrieves only the 2–4 requested visible villages and their approved workflow-managed
- * evidence using fixed-count {@code IN (:ids)} queries (zero N+1 queries).
+ * evidence using fixed-count {@code IN (:ids)} queries (zero N+1 queries):
+ * <ol>
+ *   <li>Visible villages + governorates ({@code villages LEFT JOIN governorates}) — returns early
+ *       after 1 query when no requested IDs are visible.</li>
+ *   <li>Total approved population record counts ({@code population_records}).</li>
+ *   <li>Effective non-superseded approved population claims ({@code population_records JOIN sources}).</li>
+ *   <li>Approved history entries ({@code history_entries}).</li>
+ *   <li>Approved heritage items ({@code heritage_items}).</li>
+ *   <li>Approved economic activities ({@code economic_activities}).</li>
+ *   <li>Approved public facilities ({@code facilities}).</li>
+ * </ol>
+ * Total: 7 fixed queries for 2–4 visible villages (1 query when none match).
  */
 @Repository
 public class VillageComparisonRepository {

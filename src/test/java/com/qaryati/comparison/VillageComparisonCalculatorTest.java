@@ -64,12 +64,16 @@ class VillageComparisonCalculatorTest {
         assertNotNull(dist.distanceKm());
         assertTrue(dist.distanceKm() > 0.5 && dist.distanceKm() < 2.0);
 
-        // Density
+        // Indicative density (unverified boundary/time-period alignment under schema V1-V8)
         var d1 = result.insights().populationDensities().get(0);
-        assertTrue(d1.comparable());
-        assertEquals("AVAILABLE", d1.status());
+        assertFalse(d1.comparable());
+        assertFalse(d1.boundaryAndPeriodVerified());
+        assertEquals("INDICATIVE_UNVERIFIED_ALIGNMENT", d1.status());
         assertEquals(575.0, d1.densityPerKm2()); // 4600 / 8.0
         assertEquals(2017, d1.referenceYear());
+        assertNotNull(d1.limitation());
+        assertTrue(d1.limitation().contains("reference year"));
+        assertTrue(d1.note().contains("Indicative ratio"));
 
         // Growth
         var g1 = result.insights().populationGrowths().get(0);
@@ -131,8 +135,10 @@ class VillageComparisonCalculatorTest {
 
         var density = result.insights().populationDensities().get(0);
         assertFalse(density.comparable());
+        assertFalse(density.boundaryAndPeriodVerified());
         assertEquals("COMPETING_POPULATION_CLAIMS", density.status());
         assertNull(density.densityPerKm2());
+        assertNull(density.limitation());
 
         var dist = result.insights().pairwiseDistances().get(0);
         assertFalse(dist.comparable());

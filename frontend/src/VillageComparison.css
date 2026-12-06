@@ -300,3 +300,9 @@
   line-height: 1.8;
   margin-top: 22px;
 }
+
+.cmp-caveat-note {
+  color: #7c5c19;
+  font-size: 12px;
+  line-height: 1.6;
+}

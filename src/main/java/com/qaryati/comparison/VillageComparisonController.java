@@ -22,8 +22,9 @@ public class VillageComparisonController {
     @GetMapping("/compare")
     @Operation(
             summary = "Compare 2 to 4 villages",
-            description = "Returns structured side-by-side profiles and comparable derived insights "
-                    + "(pairwise Haversine distances, unambiguous population density and growth, "
+            description = "Returns structured side-by-side profiles and derived insights "
+                    + "(pairwise Haversine distances, indicative population density explicitly flagged as "
+                    + "unverified for boundary/time-period alignment, same-context population growth, "
                     + "shared categories, and data coverage differences) using approved evidence only. "
                     + "Competing population claims are preserved without selecting a canonical value."
     )

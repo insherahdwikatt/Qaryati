@@ -31,7 +31,7 @@ Users exploring a village benefit from discovering similar villages ("قرى م�
    - `CulturalHeritageSimilarityStrategy` (`0.15`): Jaccard similarity over normalized distinct approved `item_type` tokens.
    - `HistoricalCharacteristicsSimilarityStrategy` (`0.15`): Jaccard similarity over normalized distinct approved `entry_type` tokens.
    - `PublicFacilitySimilarityStrategy` (`0.10`): Jaccard similarity over normalized distinct approved `facility_type` tokens.
-   - `PopulationSimilarityStrategy` (`0.10`): Ratio similarity `min / max` only when both villages have unambiguous non-superseded approved latest counts within a 5-year reference window.
+   - `PopulationSimilarityStrategy` (`0.10`): Ratio similarity `min / max` only when both villages have unambiguous non-superseded approved latest counts within a 5-year reference window **and** compatible `comparisonContext` strings (exact stripped match, or exact match after boundary-safe abstraction of each village's own primary Arabic/English name with non-empty shared methodology text remaining). Contexts that still differ are conservatively marked non-comparable without claiming semantic equivalence or methodological difference.
    - `LandAreaSimilarityStrategy` (`0.05`): Ratio similarity `min / max` over positive documented `land_area_km2`.
 3. **Strict missing-data and evidence-integrity rules**:
    - Category tokens are normalized via `CategoryNormalizer` (`trim`, `lowercase`, collapse spaces/hyphens/underscores) so cross-governorate records such as `"Archaeological site"` and `"ARCHAEOLOGICAL_SITE"` match consistently without mutating stored values.
@@ -50,4 +50,5 @@ Users exploring a village benefit from discovering similar villages ("قرى م�
 - Every recommendation is fully auditable down to individual dimension scores, effective re-normalized weights, shared categories, and human-readable explanations.
 - No Flyway schema migration or external dependency is required.
 - Scores are explicitly presented as content-based overlap indexes, never as probabilities or factual guarantees.
+- Conservative population context matching prevents silently comparing incompatible measures (such as households vs. usual resident persons) and avoids false rejections caused solely by differing locality names, at the cost of conservatively excluding populations whose contexts differ in language or embed village-specific census codes until standardized.
 - As the village catalog grows to tens of thousands of rows, pre-filtering candidates by bounding box or introducing materialized feature views can extend this architecture without changing the public API contract or strategy interfaces.

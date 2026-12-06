@@ -113,10 +113,12 @@ public record VillageComparisonResponse(
             Long villageId,
             String nameAr,
             boolean comparable,
+            boolean boundaryAndPeriodVerified,
             String status,
             Double densityPerKm2,
             Integer referenceYear,
             String comparisonContext,
+            String limitation,
             String note
     ) {
     }

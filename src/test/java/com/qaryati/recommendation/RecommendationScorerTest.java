@@ -246,6 +246,86 @@ class RecommendationScorerTest {
     }
 
     @Test
+    void populationContextComparabilitySupportsLocalityTemplatesAndRejectsUnverifiedContexts() {
+        var strategy = new PopulationSimilarityStrategy();
+
+        // 1. Different English village names inside identical methodology template -> comparable
+        var battirEn = profile(1L, 1L, "بتير", "Battir", null, null, null,
+                Set.of(), Set.of(), Set.of(), Set.of(),
+                new VillageFeatureProfile.PopulationSnapshot(2017, 4000L, false, 1,
+                        "Usual resident persons; Battir locality (PCBS 2017)"));
+        var husanEn = profile(2L, 1L, "حوسان", "Husan", null, null, null,
+                Set.of(), Set.of(), Set.of(), Set.of(),
+                new VillageFeatureProfile.PopulationSnapshot(2017, 5000L, false, 1,
+                        "Usual resident persons; Husan locality (PCBS 2017)"));
+        var evalEnTemplate = strategy.evaluate(battirEn, husanEn);
+        assertTrue(evalEnTemplate.comparable());
+        assertEquals(0.8, evalEnTemplate.score(), 1e-4);
+
+        // 2. Different Arabic village names inside identical methodology template -> comparable
+        var battirAr = profile(1L, 1L, "بتير", "Battir", null, null, null,
+                Set.of(), Set.of(), Set.of(), Set.of(),
+                new VillageFeatureProfile.PopulationSnapshot(2017, 4000L, false, 1,
+                        "سكان تجمع بتير المقيمون (تعداد 2017)"));
+        var husanAr = profile(2L, 1L, "حوسان", "Husan", null, null, null,
+                Set.of(), Set.of(), Set.of(), Set.of(),
+                new VillageFeatureProfile.PopulationSnapshot(2017, 4000L, false, 1,
+                        "سكان تجمع حوسان المقيمون (تعداد 2017)"));
+        var evalArTemplate = strategy.evaluate(battirAr, husanAr);
+        assertTrue(evalArTemplate.comparable());
+        assertEquals(1.0, evalArTemplate.score(), 1e-4);
+
+        // 3. Different demographic measures (households vs persons) -> NOT comparable
+        var households = profile(3L, 1L, "أرطاس", "Artas", null, null, null,
+                Set.of(), Set.of(), Set.of(), Set.of(),
+                new VillageFeatureProfile.PopulationSnapshot(2017, 1000L, false, 1,
+                        "Households; Artas locality (PCBS 2017)"));
+        var evalDifferentMeasure = strategy.evaluate(battirEn, households);
+        assertFalse(evalDifferentMeasure.comparable());
+        assertNull(evalDifferentMeasure.score());
+        assertTrue(evalDifferentMeasure.explanation().contains("cannot be established automatically"));
+
+        // 4. Different wording/codes (cannot claim semantic equivalence without evidence) -> NOT comparable
+        var nablusCode1 = profile(4L, 2L, "سبسطية", "Sebastia", null, null, null,
+                Set.of(), Set.of(), Set.of(), Set.of(),
+                new VillageFeatureProfile.PopulationSnapshot(2017, 3200L, false, 1,
+                        "تجمع مستقل؛ رمز PCBS: 150765"));
+        var nablusCode2 = profile(5L, 2L, "بورين", "Burin", null, null, null,
+                Set.of(), Set.of(), Set.of(), Set.of(),
+                new VillageFeatureProfile.PopulationSnapshot(2017, 2900L, false, 1,
+                        "تجمع مستقل؛ رمز PCBS: 151080"));
+        var evalCodes = strategy.evaluate(nablusCode1, nablusCode2);
+        assertFalse(evalCodes.comparable());
+        assertNull(evalCodes.score());
+
+        // 5. Village-name-only contexts (no shared methodology text remaining) -> NOT comparable
+        var nameOnly1 = profile(6L, 1L, "بتير", "Battir", null, null, null,
+                Set.of(), Set.of(), Set.of(), Set.of(),
+                new VillageFeatureProfile.PopulationSnapshot(2017, 4000L, false, 1, "Battir"));
+        var nameOnly2 = profile(7L, 1L, "حوسان", "Husan", null, null, null,
+                Set.of(), Set.of(), Set.of(), Set.of(),
+                new VillageFeatureProfile.PopulationSnapshot(2017, 4000L, false, 1, "Husan"));
+        assertFalse(strategy.evaluate(nameOnly1, nameOnly2).comparable());
+
+        // 6. Missing/blank comparison context -> NOT comparable
+        var blankContext = profile(8L, 1L, "الولجة", "Al-Walaja", null, null, null,
+                Set.of(), Set.of(), Set.of(), Set.of(),
+                new VillageFeatureProfile.PopulationSnapshot(2017, 2600L, false, 1, "   "));
+        assertFalse(strategy.evaluate(battirEn, blankContext).comparable());
+
+        // 7. Boundary-safe replacement: short name "Al" must not match inside "Total"
+        var shortName = profile(9L, 1L, "آل", "Al", null, null, null,
+                Set.of(), Set.of(), Set.of(), Set.of(),
+                new VillageFeatureProfile.PopulationSnapshot(2017, 2000L, false, 1,
+                        "Total population (PCBS 2017)"));
+        var otherShort = profile(10L, 1L, "عين", "Ein", null, null, null,
+                Set.of(), Set.of(), Set.of(), Set.of(),
+                new VillageFeatureProfile.PopulationSnapshot(2017, 2000L, false, 1,
+                        "TotEin population (PCBS 2017)"));
+        assertFalse(strategy.evaluate(shortName, otherShort).comparable());
+    }
+
+    @Test
     void deterministicOrderingAndTieBreakingNeverIncludeSelf() {
         var target = profile(
                 1L, 1L, "الهدف", "Target",

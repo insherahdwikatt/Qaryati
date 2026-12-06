@@ -8,7 +8,7 @@ import { loadPages } from './villageCard'
 import './VillageComparison.css'
 
 const DENSITY_STATUS_AR = {
-  AVAILABLE: 'متاح',
+  INDICATIVE_UNVERIFIED_ALIGNMENT: 'نسبة تقريبية (تطابق الحدود والفترة الزمنية غير متحقق)',
   MISSING_LAND_AREA: 'المساحة غير متوفرة',
   MISSING_POPULATION: 'لا توجد بيانات سكانية معتمدة',
   COMPETING_POPULATION_CLAIMS: 'ادعاءات سكانية متنافسة (غير قابل لحساب قيمة وحيدة)',
@@ -510,19 +510,32 @@ export default function VillageComparison({
             </article>
 
             <article className="cmp-insight-card">
-              <h3>الكثافة السكانية (نسمة / كم²)</h3>
+              <h3>الكثافة السكانية التقريبية (نسمة / كم²)</h3>
               <ul>
                 {comparison.insights.populationDensities.map(item => (
                   <li key={item.villageId}>
                     <span>{item.nameAr}</span>
-                    <strong>
-                      {item.comparable
-                        ? `${item.densityPerKm2.toLocaleString()} نسمة/كم² (${item.referenceYear})`
-                        : DENSITY_STATUS_AR[item.status] || item.status}
-                    </strong>
+                    {item.densityPerKm2 != null ? (
+                      <>
+                        <strong>
+                          {item.densityPerKm2.toLocaleString()} نسمة/كم² ({item.referenceYear})
+                        </strong>
+                        {!item.boundaryAndPeriodVerified && (
+                          <small className="cmp-caveat-note">
+                            نسبة تقريبية — تطابق حدود المساحة والفترة الزمنية مع السجل السكاني غير متحقق
+                          </small>
+                        )}
+                      </>
+                    ) : (
+                      <strong>{DENSITY_STATUS_AR[item.status] || item.status}</strong>
+                    )}
                   </li>
                 ))}
               </ul>
+              <p className="cmp-small-meta">
+                تنبيه منهجي: مساحة الأراضي الموثقة لا تحمل سنة مرجعية أو تعريف حدود جغرافية محدد،
+                لذا لا تُعد الكثافة المحسوبة متحققة التطابق مع حدود أو سنة التعداد السكاني.
+              </p>
             </article>
 
             <article className="cmp-insight-card">

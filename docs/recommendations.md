@@ -47,7 +47,7 @@ See [ADR-007](adr/ADR-007-content-based-recommendation-engine.md) for architectu
 | `culturalHeritage` | `0.15` | Jaccard over normalized `item_type` sets | Both sets are non-empty |
 | `historicalCharacteristics` | `0.15` | Jaccard over normalized `entry_type` sets | Both sets are non-empty |
 | `publicFacilities` | `0.10` | Jaccard over normalized `facility_type` sets | Both sets are non-empty |
-| `population` | `0.10` | Ratio `min(p1, p2) / max(p1, p2)` (`1.0` if both `0`) | Both have unambiguous non-superseded approved latest claims within `<= 5` reference years |
+| `population` | `0.10` | Ratio `min(p1, p2) / max(p1, p2)` (`1.0` if both `0`) | Both have unambiguous non-superseded approved latest claims within `<= 5` reference years **and** compatible `comparisonContext` (see §3.3) |
 | `landArea` | `0.05` | Ratio `min(a1, a2) / max(a1, a2)` | Both have positive `land_area_km2` |
 
 ### 3.2 Category Normalization
@@ -59,6 +59,10 @@ See [ADR-007](adr/ADR-007-content-based-recommendation-engine.md) for architectu
 - Missing values are **never** treated as `0`.
 - Two empty categorical sets are **never** counted as similarity (`comparable = false, score = null`).
 - Competing approved population claims (differing counts or contexts in the latest year) mark `population` as non-comparable rather than silently selecting a canonical winner.
+- **Conservative population comparison-context policy (aligned with ADR-005):** Both villages must carry a non-blank `comparisonContext`. Contexts are treated as compatible only when:
+  1. Their stripped strings match verbatim, **or**
+  2. Abstracting each village's own primary Arabic/English name (boundary-safe, length `>= 2`) yields identical templates with non-empty shared methodology text remaining — so differing locality names alone are never misinterpreted as differing demographic methodologies.
+  When wording still differs (e.g., different measures, different languages, or village-specific census codes), `population` is marked `comparable = false, score = null` without asserting either semantic equivalence or methodological incompatibility.
 - Let $C$ be the set of comparable dimensions for a candidate. Effective weights are re-normalized:
 
 $$\tilde{w}_i = \frac{w_i}{\sum_{j \in C} w_j}, \qquad S(T, X) = \sum_{i \in C} \tilde{w}_i \cdot s_i(T, X)$$
@@ -162,7 +166,7 @@ All errors follow RFC 9457 `application/problem+json`:
 
 ## 6. Testing Strategy
 
-- **Unit tests** (`RecommendationScorerTest`, `GeoDistanceAndNormalizerTest`): identical characteristics (`1.0`), completely disjoint characteristics (`0.0`, excluded from recommendations), missing coordinates, empty sets never treated as similar, insufficient evidence threshold, competing/distant-year population exclusions, deterministic tie-breaking, and no self-recommendation.
+- **Unit tests** (`RecommendationScorerTest`, `GeoDistanceAndNormalizerTest`): identical characteristics (`1.0`), completely disjoint characteristics (`0.0`, excluded from recommendations), missing coordinates, empty sets never treated as similar, insufficient evidence threshold, competing/distant-year/incompatible-context population exclusions, locality-name-templated context compatibility (Arabic and English), village-name-only context rejection, substring boundary safety, deterministic tie-breaking, and no self-recommendation.
 - **PostgreSQL Testcontainers integration tests** (`RecommendationIntegrationTest`): end-to-end SQL CTE execution, exclusion of pending/rejected/legacy evidence, superseded population revision handling, competing claims handling, synthetic demo village exclusion (`404` as target, omitted as candidate), parameter validation (`400`), unknown ID (`404`), and authorization checks.
 - **Scale check** (`AnalyticsScalePerformanceTest`) & k6 script (`perf/analytics-read.js`).
 

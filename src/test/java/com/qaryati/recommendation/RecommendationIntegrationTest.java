@@ -252,6 +252,41 @@ class RecommendationIntegrationTest {
     }
 
     @Test
+    void enforcesPopulationContextCompatibilityEndToEnd() throws Exception {
+        long author = createUser("author");
+        long reviewer = createUser("reviewer");
+        long source = createSource();
+        long govId = createGovernorate("بيت لحم", "Bethlehem");
+
+        long targetId = createVillage(govId, "بتير سياق", "Context Battir",
+                new BigDecimal("31.72"), new BigDecimal("35.14"), null);
+        long templatedMatchId = createVillage(govId, "حوسان سياق", "Context Husan",
+                new BigDecimal("31.72"), new BigDecimal("35.14"), null);
+        long incompatibleContextId = createVillage(govId, "أرطاس سياق", "Context Artas",
+                new BigDecimal("31.72"), new BigDecimal("35.14"), null);
+
+        addApprovedEconomy(targetId, source, author, reviewer, "agriculture");
+        addApprovedEconomy(templatedMatchId, source, author, reviewer, "agriculture");
+        addApprovedEconomy(incompatibleContextId, source, author, reviewer, "agriculture");
+
+        addApprovedPopulation(targetId, source, author, reviewer, 4000, 2017,
+                "Usual resident persons; Context Battir locality (PCBS 2017)");
+        addApprovedPopulation(templatedMatchId, source, author, reviewer, 4000, 2017,
+                "Usual resident persons; Context Husan locality (PCBS 2017)");
+        addApprovedPopulation(incompatibleContextId, source, author, reviewer, 1200, 2017,
+                "Households; Context Artas locality (PCBS 2017)");
+
+        mvc.perform(get("/api/v1/villages/" + targetId + "/recommendations").param("limit", "5"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.recommendations[?(@.villageId == " + templatedMatchId
+                        + ")].dimensionScores[?(@.dimension == 'population')].comparable")
+                        .value(contains(true)))
+                .andExpect(jsonPath("$.recommendations[?(@.villageId == " + incompatibleContextId
+                        + ")].dimensionScores[?(@.dimension == 'population')].comparable")
+                        .value(contains(false)));
+    }
+
+    @Test
     void returnsNotFoundForUnknownOrSyntheticDemoVillage() throws Exception {
         long demoId = createVillage(null, PublicVillageVisibility.DEMO_NAME_AR,
                 PublicVillageVisibility.DEMO_NAME_EN, null, null, null);

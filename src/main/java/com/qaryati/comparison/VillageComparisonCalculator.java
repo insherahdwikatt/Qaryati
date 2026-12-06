@@ -31,7 +31,13 @@ public class VillageComparisonCalculator {
     public static final String DISCLAIMER =
             "Comparison uses only workflow-managed approved evidence and core village attributes. "
                     + "Competing population claims are preserved without selecting a canonical value, "
-                    + "and derived metrics are computed only when underlying evidence is comparable.";
+                    + "derived metrics are computed only when underlying evidence is comparable, and "
+                    + "indicative population density ratios do not verify geographic boundary or time-period "
+                    + "alignment between documented land area and dated population claims.";
+
+    public static final String DENSITY_ALIGNMENT_LIMITATION =
+            "Documented land_area_km2 does not store a reference year or geographic boundary definition; "
+                    + "boundary and time-period alignment with the population claim cannot be verified.";
 
     private final DataQualityCalculator dataQualityCalculator;
 
@@ -259,22 +265,22 @@ public class VillageComparisonCalculator {
     ) {
         if ("MISSING".equals(population.latestStatus())) {
             return new VillageComparisonResponse.PopulationDensityInsight(
-                    raw.villageId(), raw.nameAr(), false, "MISSING_POPULATION",
-                    null, null, null,
+                    raw.villageId(), raw.nameAr(), false, false, "MISSING_POPULATION",
+                    null, null, null, null,
                     "Approved population evidence is missing."
             );
         }
         if ("COMPETING_CLAIMS".equals(population.latestStatus()) || population.latestUnambiguousValue() == null) {
             return new VillageComparisonResponse.PopulationDensityInsight(
-                    raw.villageId(), raw.nameAr(), false, "COMPETING_POPULATION_CLAIMS",
-                    null, population.latestReferenceYear(), null,
+                    raw.villageId(), raw.nameAr(), false, false, "COMPETING_POPULATION_CLAIMS",
+                    null, population.latestReferenceYear(), null, null,
                     "Competing approved population claims exist for the latest year; no canonical figure is chosen to compute density."
             );
         }
         if (raw.landAreaKm2() == null || raw.landAreaKm2().compareTo(BigDecimal.ZERO) <= 0) {
             return new VillageComparisonResponse.PopulationDensityInsight(
-                    raw.villageId(), raw.nameAr(), false, "MISSING_LAND_AREA",
-                    null, population.latestReferenceYear(), null,
+                    raw.villageId(), raw.nameAr(), false, false, "MISSING_LAND_AREA",
+                    null, population.latestReferenceYear(), null, null,
                     "Documented land area is missing; population density cannot be calculated."
             );
         }
@@ -290,17 +296,22 @@ public class VillageComparisonCalculator {
                 1
         );
 
+        // Schema V1 stores villages.land_area_km2 without a reference year or boundary definition,
+        // so strict boundary/time-period comparability with the dated population claim cannot be established.
         return new VillageComparisonResponse.PopulationDensityInsight(
                 raw.villageId(),
                 raw.nameAr(),
-                true,
-                "AVAILABLE",
+                false,
+                false,
+                "INDICATIVE_UNVERIFIED_ALIGNMENT",
                 density,
                 population.latestReferenceYear(),
                 context,
+                DENSITY_ALIGNMENT_LIMITATION,
                 String.format(
                         Locale.ROOT,
-                        "Computed from %d approved population (%,d) divided by %.2f km² land area.",
+                        "Indicative ratio only: %d approved population (%,d) divided by %.2f km² documented land area. "
+                                + "Geographic boundary and time-period compatibility is unverified.",
                         population.latestReferenceYear(),
                         population.latestUnambiguousValue(),
                         raw.landAreaKm2().doubleValue()
