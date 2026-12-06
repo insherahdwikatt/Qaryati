@@ -33,6 +33,11 @@ Names, directed neighbors and evidence links are added only when absent. Reverse
 neighbors and settlements outside the ten villages are not created automatically;
 other surrounding places remain in the sourced location descriptions.
 
+For village geography, the importer fills a latitude or longitude only while the
+current API value is missing. Existing valid or manually reviewed coordinates are
+preserved. Coordinate provenance remains an API/audit concern; the enrichment JSON
+is a reviewable input and must not be used to relabel or replace that provenance.
+
 The source URL identifies a source; a matching title with the same organization
 but a different URL stops for reconciliation. Different organizations may legitimately
 publish documents with the same title. Ambiguous village/governorate/record matches

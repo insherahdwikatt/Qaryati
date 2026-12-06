@@ -19,6 +19,7 @@ export default function PalestineMap({ villages, selected, onSelect, onReset }) 
     const map = L.map(container.current, {
       scrollWheelZoom: false, zoomControl: false, maxZoom: 19, minZoom: 3, zoomSnap: 0.25,
       zoomAnimation: moving(), fadeAnimation: moving(), markerZoomAnimation: moving(),
+      keyboard: true, tap: true, dragging: true, doubleClickZoom: true,
     }).fitBounds(extent, fitOptions)
     mapRef.current = map
     const tiles = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
@@ -32,9 +33,17 @@ export default function PalestineMap({ villages, selected, onSelect, onReset }) 
     }, attribution: '<a href="https://www.geoboundaries.org/api/current/gbOpen/PSE/ADM0/">geoBoundaries</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>' }).addTo(map)
     L.control.zoom({ position: 'topleft', zoomInTitle: 'تكبير الخريطة', zoomOutTitle: 'تصغير الخريطة' }).addTo(map)
     L.control.scale({ imperial: false, position: 'bottomleft' }).addTo(map)
-    const observer = new ResizeObserver(() => map.invalidateSize())
-    observer.observe(container.current)
-    return () => { observer.disconnect(); tiles.off(); map.remove(); mapRef.current = null }
+    const observer = typeof ResizeObserver === 'undefined'
+      ? null
+      : new ResizeObserver(() => map.invalidateSize({ animate: false, pan: false }))
+    if (observer) observer.observe(container.current)
+    return () => {
+      if (observer) observer.disconnect()
+      tiles.off()
+      map.off()
+      map.remove()
+      mapRef.current = null
+    }
   }, [])
 
   const layers = useRef(null)
@@ -54,14 +63,20 @@ export default function PalestineMap({ villages, selected, onSelect, onReset }) 
     }
     group.addLayers([...markers.values()])
     layers.current = { group, markers }
-    return () => { map.removeLayer(group); layers.current = null }
+    return () => {
+      group.clearLayers()
+      map.removeLayer(group)
+      layers.current = null
+    }
   }, [villages, onSelect])
 
   useEffect(() => {
     const map = mapRef.current
+    if (!map) return undefined
     const point = selected && positionOf(selected)
     map.stop()
-    if (!point) { map.fitBounds(extent, fitOptions); return }
+    if (!point) { map.fitBounds(extent, fitOptions); return undefined }
+    if (!layers.current) return undefined
     const { group, markers } = layers.current
     const original = markers.get(selected.id)
     if (original) group.removeLayer(original)
@@ -74,7 +89,9 @@ export default function PalestineMap({ villages, selected, onSelect, onReset }) 
   return <div className="atlas-map-frame">
     <div className="atlas-map" ref={container} dir="ltr" role="region" aria-label="خريطة فلسطين التفاعلية" />
     <button type="button" className="atlas-reset" onClick={() => {
-      mapRef.current.stop().fitBounds(extent, fitOptions)
+      if (!mapRef.current) return
+      mapRef.current.stop()
+      mapRef.current.fitBounds(extent, fitOptions)
       onReset()
     }}><span aria-hidden="true">⛶</span> عرض فلسطين</button>
     {tilesFailed && <small className="tile-status" role="status">تعذّر تحميل بعض تفاصيل خريطة الأساس.</small>}

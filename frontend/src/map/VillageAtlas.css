@@ -47,10 +47,36 @@
   background: #f1f4e9;
   font-weight: 650;
 }
-@media (max-width: 760px) {
+.atlas-population-empty {
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: #eef1e5;
+  font-size: 13px;
+  color: #52634c;
+}
+.atlas-picker select {
+  width: 100%;
+  max-width: 100%;
+  min-height: 44px;
+}
+@media (max-width: 900px) {
   .atlas-layout { grid-template-columns: minmax(0, 1fr); }
   .atlas-map { height: clamp(355px, 65svh, 470px); }
   .atlas-panel .village-photo { height: 185px; }
+}
+@media (max-width: 480px) {
+  .village-atlas { margin-inline: 0; }
+  .atlas-heading h2 { font-size: 24px; }
+  .atlas-heading p { font-size: 14px; }
+  .atlas-layout { gap: 12px; }
+  .atlas-map { height: 360px; }
+  .atlas-panel .village-photo { height: 165px; }
+  .atlas-copy, .atlas-picker { padding: 16px; }
+  .atlas-copy h3 { font-size: 21px; }
+  .atlas-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .atlas-reset { max-width: calc(100% - 24px); }
+  .atlas-map .leaflet-bar a { width: 44px; height: 44px; }
+  .village-photo figcaption { font-size: 10px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

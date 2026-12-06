@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import PalestineMap from './PalestineMap'
 import VillageImage from './VillageImage'
 import VillageMapPreview from './VillageMapPreview'
-import { loadMapVillages, positionOf } from './mapData'
+import { coordinateStatusOf, loadMapVillages } from './mapData'
 import './VillageAtlas.css'
 
 export default function VillageAtlas({ request, governorates, onOpen }) {
@@ -19,8 +19,9 @@ export default function VillageAtlas({ request, governorates, onOpen }) {
     return () => controller.abort()
   }, [request, attempt])
   const nameOf = id => governorates.find(g => g.id === id)?.nameAr
-  const missing = villages.filter(v => !positionOf(v))
-  const mapped = villages.length - missing.length
+  const missing = villages.filter(v => coordinateStatusOf(v) === 'missing')
+  const invalid = villages.filter(v => coordinateStatusOf(v) === 'invalid')
+  const mappedLocated = villages.filter(v => coordinateStatusOf(v) === 'located').length
   return <section className="village-atlas" aria-labelledby="atlas-title">
     <header className="atlas-heading">
       <h2 id="atlas-title">اكتشف فلسطين على الخريطة</h2>
@@ -45,7 +46,9 @@ export default function VillageAtlas({ request, governorates, onOpen }) {
             onChange={e => select(villages.find(v => String(v.id) === e.target.value) || null)}>
             <option value="">عرض خريطة فلسطين</option>
             {villages.map(v => <option key={v.id} value={v.id}>{v.nameAr}
-              {nameOf(v.governorateId) && ` · ${nameOf(v.governorateId)}`}{!positionOf(v) && ' (دون إحداثيات)'}</option>)}
+              {nameOf(v.governorateId) && ` · ${nameOf(v.governorateId)}`}
+              {coordinateStatusOf(v) === 'missing' ? ' (دون إحداثيات)'
+                : coordinateStatusOf(v) === 'invalid' ? ' (إحداثيات غير صالحة)' : ''}</option>)}
           </select>
           <div role="status" className="atlas-status">
             {status === 'loading' && 'جارٍ تحميل مواقع القرى…'}
@@ -53,11 +56,15 @@ export default function VillageAtlas({ request, governorates, onOpen }) {
               setStatus('loading'); setAttempt(n => n + 1)
             }}>تعذّر تحميل القرى. أعد المحاولة</button>}
             {status === 'ready' && (!villages.length ? 'لا توجد قرى منشورة حاليًا.' :
-              `مواقع موثّقة على الخريطة: ${mapped.toLocaleString('ar-PS')} من ${villages.length.toLocaleString('ar-PS')}`)}
+              `قرى محددة الموقع على الخريطة: ${mappedLocated.toLocaleString('ar-PS')} من ${villages.length.toLocaleString('ar-PS')}`)}
           </div>
           {missing.length > 0 && <details className="atlas-missing">
-            <summary>قرى بانتظار توثيق الموقع ({missing.length.toLocaleString('ar-PS')})</summary>
+            <summary>قرى دون إحداثيات مسجلة ({missing.length.toLocaleString('ar-PS')})</summary>
             <ul>{missing.map(v => <li key={v.id}><button onClick={() => select(v)}>{v.nameAr}</button></li>)}</ul>
+          </details>}
+          {invalid.length > 0 && <details className="atlas-missing">
+            <summary>قرى بإحداثيات غير صالحة ({invalid.length.toLocaleString('ar-PS')})</summary>
+            <ul>{invalid.map(v => <li key={v.id}><button onClick={() => select(v)}>{v.nameAr}</button></li>)}</ul>
           </details>}
         </div>
       </aside>
