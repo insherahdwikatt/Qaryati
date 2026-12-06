@@ -1,4 +1,5 @@
-
+import VillageDataQuality from './VillageDataQuality'
+import DataQualityDashboard from './DataQualityDashboard'
 import { useEffect, useState } from 'react'
 import './App.css'
 import VillagePrintCard from './VillagePrintCard'
@@ -637,6 +638,11 @@ function App() {
               إدارة القرى
             </button>
           )}
+          {isAdmin && (
+  <button onClick={() => navigate('data-quality')}>
+    جودة البيانات
+  </button>
+)}
 
           {user ? (
             <>
@@ -726,7 +732,13 @@ function App() {
       )}
 
       <main className="container">
-
+{view === 'data-quality' && isAdmin && (
+  <DataQualityDashboard
+    key={refresh}
+    request={request}
+    onOpenVillage={openVillage}
+  />
+)}
         {view === 'home' && <VillageAtlas key={refresh} request={request}
           governorates={governorates} onOpen={openVillage} />}
 
@@ -923,7 +935,11 @@ function App() {
               <section className="panel">
 
                 <h2>معلومات القرية</h2>
-
+<VillageDataQuality
+  key={`${selected.id}-${refresh}`}
+  villageId={selected.id}
+  request={request}
+/>
                 <div className="detail-grid">
 
                   {[

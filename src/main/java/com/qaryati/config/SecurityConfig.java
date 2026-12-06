@@ -227,6 +227,16 @@ public class SecurityConfig {
         HttpMethod.POST,
         "/api/v1/auth/register"
 ).permitAll()
+.requestMatchers(
+        HttpMethod.GET,
+        "/api/v1/villages/{villageId}/data-quality"
+)
+.permitAll()
+.requestMatchers(
+        HttpMethod.GET,
+        "/api/v1/admin/data-quality/report"
+)
+.hasRole("ADMINISTRATOR")
 .anyRequest().denyAll());
                 http.exceptionHandling(errors -> errors
                                 .authenticationEntryPoint(

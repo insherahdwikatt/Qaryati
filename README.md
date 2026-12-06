@@ -1,4 +1,4 @@
-# Qaryati
+﻿# Qaryati
 
 Qaryati is an API-centric platform for organizing and providing reliable information about Palestinian villages.
 
@@ -85,7 +85,23 @@ Previous verification on 2026-11-29 recorded a successful package run with
 **379 tests**, zero failures/errors/skips, and JAR creation. See the
 [starter-data verification record](docs/starter-data.md). This was a previous run,
 not a newly executed check. Test counts are not a completion percentage.
+## Intelligent Village Data Quality Engine
 
+An automated analytics engine that evaluates village data
+coverage across six dimensions using approved evidence.
+
+Key features:
+
+- Explainable data coverage scoring.
+- Automatic identification of missing evidence.
+- Administrative dashboard for prioritizing data collection.
+- Cross-module analytics using optimized SQL aggregation.
+- Public and administrator-specific REST APIs.
+- Integration with the existing evidence review workflow.
+
+See [Data Quality Engine Documentation](docs/data-quality.md)
+for architecture, algorithm, API endpoints, and limitations.
+- [Intelligent Village Data Quality Engine](docs/data-quality.md)
 ## API Overview
 
 All application API paths below use the `/api/v1` prefix.
