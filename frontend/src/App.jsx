@@ -1,5 +1,9 @@
 import VillageDataQuality from './VillageDataQuality'
 import DataQualityDashboard from './DataQualityDashboard'
+import VillageRecommendations from './VillageRecommendations'
+import VillageComparison from './VillageComparison'
+import VillageTimeline from './VillageTimeline'
+import NeighborSuggestions from './NeighborSuggestions'
 import { useEffect, useState } from 'react'
 import './App.css'
 import VillagePrintCard from './VillagePrintCard'
@@ -13,6 +17,7 @@ const tabs = [
   ['overview', 'نظرة عامة'],
   ['population-records', 'السكان'],
   ['history-entries', 'التاريخ'],
+  ['timeline', 'الخط الزمني'],
   ['heritage-items', 'التراث'],
   ['economic-activities', 'الاقتصاد'],
   ['facilities', 'المرافق'],
@@ -153,6 +158,7 @@ function App() {
   const [printCard, setPrintCard] = useState(null)
   const [printLoading, setPrintLoading] = useState(false)
   const [printError, setPrintError] = useState('')
+  const [compareSeedIds, setCompareSeedIds] = useState([])
 
   const isAdmin = user?.roles?.includes('ADMINISTRATOR')
   const isVerifier = user?.roles?.includes('VERIFIER')
@@ -233,7 +239,7 @@ function App() {
   }, [search, governorate, page, refresh])
 
   useEffect(() => {
-    if (!selected || tab === 'overview' || view !== 'details') {
+    if (!selected || tab === 'overview' || tab === 'timeline' || view !== 'details') {
       return
     }
 
@@ -319,6 +325,11 @@ function App() {
     setShowPassword(false)
 
     navigate(destination)
+  }
+
+  function openCompare(ids = []) {
+    setCompareSeedIds(ids)
+    navigate('compare')
   }
 
   async function openVillage(id) {
@@ -629,6 +640,10 @@ function App() {
             القرى
           </button>
 
+          <button onClick={() => openCompare([])}>
+            مقارنة القرى
+          </button>
+
           <button onClick={() => navigate('about')}>
             عن المشروع
           </button>
@@ -739,6 +754,15 @@ function App() {
     onOpenVillage={openVillage}
   />
 )}
+        {view === 'compare' && (
+          <VillageComparison
+            key={`${compareSeedIds.join('-')}-${refresh}`}
+            request={request}
+            governorates={governorates}
+            initialIds={compareSeedIds}
+            onOpenVillage={openVillage}
+          />
+        )}
         {view === 'home' && <VillageAtlas key={refresh} request={request}
           governorates={governorates} onOpen={openVillage} />}
 
@@ -899,6 +923,13 @@ function App() {
               <button className="primary light" onClick={openPrintCard} disabled={printLoading}>
                 {printLoading ? 'جاري تجهيز البطاقة…' : 'طباعة أو حفظ بطاقة القرية'}
               </button>
+              <button
+                className="primary light"
+                style={{ marginRight: '10px' }}
+                onClick={() => openCompare([selected.id])}
+              >
+                مقارنة مع قرى أخرى
+              </button>
               <p><small>تفتح معاينة للطباعة؛ يمكنك اختيار حفظ بتنسيق PDF من نافذة الطباعة.</small></p>
               {printError && <p role="alert">{printError}</p>}
 
@@ -979,6 +1010,23 @@ function App() {
 
                 )}
 
+                <VillageRecommendations
+                  key={`rec-${selected.id}-${refresh}`}
+                  villageId={selected.id}
+                  request={request}
+                  onOpenVillage={openVillage}
+                  onCompareWith={otherId => openCompare([selected.id, otherId])}
+                />
+
+              </section>
+
+            ) : tab === 'timeline' ? (
+              <section className="panel">
+                <VillageTimeline
+                  key={`tl-${selected.id}-${refresh}`}
+                  villageId={selected.id}
+                  request={request}
+                />
               </section>
 
             ) : (
@@ -1149,6 +1197,15 @@ function App() {
                     </button>
 
                   </div>
+                )}
+
+                {tab === 'neighbors' && (
+                  <NeighborSuggestions
+                    key={`ns-${selected.id}-${refresh}`}
+                    villageId={selected.id}
+                    request={request}
+                    onOpenVillage={openVillage}
+                  />
                 )}
 
               </section>

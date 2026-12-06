@@ -61,6 +61,7 @@ public class SecurityConfig {
                                                 "/api/v1/auth/csrf")
                                 .permitAll()
                                 .requestMatchers(HttpMethod.GET, "/api/v1/villages/search", "/api/v1/villages/suggest",
+                                                "/api/v1/villages/compare",
                                                 "/api/v1/villages/{id}", "/api/v1/population-summaries/governorates")
                                 .permitAll()
                                 .requestMatchers(HttpMethod.POST, "/api/v1/governorates").hasRole("ADMINISTRATOR")
@@ -229,7 +230,10 @@ public class SecurityConfig {
 ).permitAll()
 .requestMatchers(
         HttpMethod.GET,
-        "/api/v1/villages/{villageId}/data-quality"
+        "/api/v1/villages/{villageId}/data-quality",
+        "/api/v1/villages/{villageId}/recommendations",
+        "/api/v1/villages/{villageId}/timeline",
+        "/api/v1/villages/{villageId}/neighbors/suggestions"
 )
 .permitAll()
 .requestMatchers(

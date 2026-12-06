@@ -33,7 +33,13 @@ class OpenApiDocumentationTest {
                 .andExpect(jsonPath("$.paths['/api/v1/villages'].post.responses['403'].content['application/problem+json']").exists())
                 .andExpect(jsonPath("$.paths['/api/v1/villages'].post.responses['429']").exists())
                 .andExpect(jsonPath("$.paths['/api/v1/villages'].post.security[0].csrfHeader").exists())
-                .andExpect(jsonPath("$.paths['/api/v1/villages/{villageId}/geocode'].get.responses['503']").exists());
+                .andExpect(jsonPath("$.paths['/api/v1/villages/{villageId}/geocode'].get.responses['503']").exists())
+                .andExpect(jsonPath("$.paths['/api/v1/villages/{villageId}/recommendations'].get").exists())
+                .andExpect(jsonPath("$.paths['/api/v1/villages/compare'].get").exists())
+                .andExpect(jsonPath("$.paths['/api/v1/villages/{villageId}/timeline'].get").exists())
+                .andExpect(jsonPath("$.paths['/api/v1/villages/{villageId}/neighbors/suggestions'].get").exists())
+                .andExpect(jsonPath("$.paths['/api/v1/admin/data-quality/report'].get.responses['403']").exists())
+                .andExpect(jsonPath("$.paths['/api/v1/admin/data-quality/report'].get.security[0].sessionCookie").exists());
     }
 
     @Test

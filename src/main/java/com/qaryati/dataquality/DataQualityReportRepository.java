@@ -86,7 +86,7 @@ public class DataQualityReportRepository {
                 LEFT JOIN facility f ON f.village_id = v.id
                 WHERE
                 """ + PublicVillageVisibility.SQL + """
-                
+
                 ORDER BY v.id
                 """;
 
