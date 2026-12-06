@@ -47,7 +47,9 @@ public interface PopulationRepository extends JpaRepository<PopulationRecord, Lo
                    MIN(l.reference_year) AS "earliestReferenceYear",
                    MAX(l.reference_year) AS "latestReferenceYear"
             FROM governorates g
-            LEFT JOIN villages v ON v.governorate_id = g.id
+            LEFT JOIN villages v ON v.governorate_id = g.id AND
+            """ + com.qaryati.village.PublicVillageVisibility.SQL + """
+
             LEFT JOIN latest l ON l.village_id = v.id
             GROUP BY g.id, g.name_ar, g.name_en
             ORDER BY g.id
