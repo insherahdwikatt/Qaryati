@@ -232,7 +232,7 @@ public class VillageService {
         }
 
         var page = villageRepository.findAll(
-                filters,
+                filters.and(PublicVillageVisibility.visible()),
                 PageRequest.of(request.page(), request.size(), sort)
         );
 

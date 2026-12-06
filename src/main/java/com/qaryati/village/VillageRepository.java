@@ -44,6 +44,9 @@ public interface VillageRepository extends JpaRepository<Village, Long>, JpaSpec
                    b.name AS "matchedName", b.alternative AS "alternative"
             FROM best b
             JOIN villages v ON v.id = b.village_id
+            WHERE
+            """ + PublicVillageVisibility.SQL + """
+
             ORDER BY b.prefix_match DESC, v.name_ar, v.id
             LIMIT :limit
             """)
