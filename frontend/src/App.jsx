@@ -3,6 +3,8 @@ import { useEffect, useState } from 'react'
 import './App.css'
 import VillagePrintCard from './VillagePrintCard'
 import { loadVillageCard } from './villageCard'
+import VillageAtlas from './map/VillageAtlas'
+import VillageImage from './map/VillageImage'
 
 const API = 'http://localhost:8080/api/v1'
 
@@ -304,7 +306,7 @@ function App() {
 
     window.scrollTo({
       top: 0,
-      behavior: 'smooth',
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
     })
   }
 
@@ -725,6 +727,9 @@ function App() {
 
       <main className="container">
 
+        {view === 'home' && <VillageAtlas key={refresh} request={request}
+          governorates={governorates} onOpen={openVillage} />}
+
         {error && (
           <div className="error">{error}</div>
         )}
@@ -806,7 +811,7 @@ function App() {
                     key={village.id}>
 
                     <div className="card-cover">
-                      <span>🌿</span>
+                      <VillageImage name={village.nameAr} governorate={governorateName(village.governorateId)} />
                       <small>
                         {governorateName(village.governorateId)}
                       </small>

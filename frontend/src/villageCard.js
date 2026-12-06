@@ -16,12 +16,7 @@ export function buildVillageCard(village, governorates, collections, issuedAt = 
   const approved = module => (collections[module] || []).filter(row =>
     (module === 'population-records' ? row.status : row.verificationStatus) === 'APPROVED'
     && row.workflowManaged !== false)
-  const population = approved('population-records')
-  const superseded = new Set(population.map(row => row.supersedesId).filter(present))
-  const candidates = population.filter(row => !superseded.has(row.id)
-    && Number.isInteger(row.referenceYear) && Number.isFinite(row.populationValue))
-  const year = candidates.length ? Math.max(...candidates.map(row => row.referenceYear)) : null
-  const latestPopulation = candidates.filter(row => row.referenceYear === year)
+  const latestPopulation = latestApprovedPopulation(collections['population-records'] || [])
   const sections = [
     ['heritage-items', 'المعالم والتراث'],
     ['economic-activities', 'الزراعة والاقتصاد المحلي'],
@@ -60,21 +55,33 @@ export function buildVillageCard(village, governorates, collections, issuedAt = 
   }
 }
 
+export function latestApprovedPopulation(records) {
+  const population = records.filter(row => row.status === 'APPROVED' && row.workflowManaged !== false)
+  const superseded = new Set(population.map(row => row.supersedesId).filter(present))
+  const candidates = population.filter(row => !superseded.has(row.id)
+    && Number.isInteger(row.referenceYear) && Number.isFinite(row.populationValue))
+  const year = candidates.reduce((latest, row) => Math.max(latest, row.referenceYear), -Infinity)
+  return candidates.filter(row => row.referenceYear === year)
+}
+
+export async function loadPages(request, path, filters = {}, options) {
+  const rows = []
+  let page = 0
+  let totalPages
+  do {
+    const query = new URLSearchParams({ page: String(page), size: '100', sort: 'id', direction: 'asc', ...filters })
+    const data = await request(`${path}?${query}`, options)
+    rows.push(...data.content)
+    totalPages = data.totalPages
+    page += 1
+  } while (page < totalPages)
+  return rows
+}
+
 export async function loadVillageCard(request, villageId, governorates) {
   async function collection(module) {
-    const rows = []
-    let page = 0
-    let totalPages
-    do {
-      const query = new URLSearchParams({
-        page: String(page), size: '100', sort: 'id', direction: 'asc',
-        [module === 'population-records' ? 'status' : 'verificationStatus']: 'APPROVED',
-      })
-      const data = await request(`/villages/${villageId}/${module}?${query}`)
-      rows.push(...data.content)
-      totalPages = data.totalPages
-      page += 1
-    } while (page < totalPages)
+    const field = module === 'population-records' ? 'status' : 'verificationStatus'
+    const rows = await loadPages(request, `/villages/${villageId}/${module}`, { [field]: 'APPROVED' })
     return [module, rows]
   }
   const [village, ...entries] = await Promise.all([

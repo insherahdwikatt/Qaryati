@@ -177,7 +177,7 @@ button:disabled {
 
 .stats {
   width: min(850px, 90%);
-  margin: -35px auto 20px;
+  margin: -35px auto 0;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   background: white;
@@ -216,6 +216,10 @@ button:disabled {
   margin: 0 auto;
   padding: 45px 25px 65px;
   flex: 1;
+}
+
+.stats + .container {
+  padding-top: 28px;
 }
 
 .section-heading {
