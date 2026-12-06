@@ -59,7 +59,8 @@ export function latestApprovedPopulation(records) {
   const population = records.filter(row => row.status === 'APPROVED' && row.workflowManaged !== false)
   const superseded = new Set(population.map(row => row.supersedesId).filter(present))
   const candidates = population.filter(row => !superseded.has(row.id)
-    && Number.isInteger(row.referenceYear) && Number.isFinite(row.populationValue))
+    && Number.isInteger(row.referenceYear) && Number.isFinite(row.populationValue)
+    && Number(row.populationValue) > 0)
   const year = candidates.reduce((latest, row) => Math.max(latest, row.referenceYear), -Infinity)
   return candidates.filter(row => row.referenceYear === year)
 }

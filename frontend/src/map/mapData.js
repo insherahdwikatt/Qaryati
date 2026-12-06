@@ -12,6 +12,13 @@ export function positionOf({ latitude, longitude }) {
   return [lat, lng]
 }
 
+export function coordinateStatusOf({ latitude, longitude }) {
+  if (latitude == null || longitude == null
+    || (typeof latitude === 'string' && latitude.trim() === '')
+    || (typeof longitude === 'string' && longitude.trim() === '')) return 'missing'
+  return positionOf({ latitude, longitude }) ? 'located' : 'invalid'
+}
+
 export async function loadMapVillages(request, signal) {
   const rows = await loadPages(request, '/villages', {}, { credentials: 'omit', signal })
   return [...new Map(rows.map(row => [row.id, row])).values()]
