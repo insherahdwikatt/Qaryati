@@ -1,0 +1,152 @@
+
+.dq-panel {
+  margin: 24px 0;
+  padding: 24px;
+  border: 1px solid #dce4d2;
+  border-radius: 16px;
+  background: #f8faf5;
+  color: #263521;
+}
+
+.dq-overview {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin: 24px 0;
+}
+
+.dq-overview > div:last-child {
+  flex: 1;
+  min-width: 180px;
+}
+
+.dq-ring {
+  width: 136px;
+  height: 136px;
+  border-radius: 50%;
+  background: conic-gradient(
+    #627b45 var(--coverage),
+    #e0e6d9 0
+  );
+  display: grid;
+  place-items: center;
+}
+
+.dq-ring > div {
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  background: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.dq-ring strong {
+  font-size: 30px;
+  color: #425a33;
+}
+
+.dq-ring span {
+  font-size: 13px;
+  color: #65745d;
+}
+
+.dq-dimensions,
+.dq-kpis {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit, minmax(min(180px, 100%), 1fr)
+  );
+  gap: 12px;
+}
+
+.dq-dimension,
+.dq-kpi {
+  border: 1px solid #dce4d2;
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: white;
+}
+
+.dq-covered {
+  border-right: 4px solid #66854e;
+}
+
+.dq-missing {
+  border-right: 4px solid #b5893f;
+}
+
+.dq-dimension small {
+  color: #666;
+}
+
+.dq-kpis {
+  margin: 24px 0;
+}
+
+.dq-kpi strong {
+  font-size: 30px;
+  color: #49663a;
+}
+
+.dq-gap {
+  margin: 16px 0;
+}
+
+.dq-gap-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.dq-gap progress {
+  display: block;
+  width: 100%;
+  height: 16px;
+  accent-color: #a48146;
+}
+
+.dq-table-wrapper {
+  overflow-x: auto;
+  margin: 20px 0;
+}
+
+.dq-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 560px;
+}
+
+.dq-table th,
+.dq-table td {
+  padding: 14px;
+  text-align: right;
+  border-bottom: 1px solid #e5e8e1;
+}
+
+.dq-table th {
+  background: #eef2e8;
+  color: #33482b;
+}
+
+.dq-table tbody tr:hover {
+  background: #f8faf5;
+}
+
+.dq-note {
+  font-size: 13px;
+  color: #64705f;
+  line-height: 1.8;
+  margin-top: 20px;
+}
+
+.dq-dashboard h2 {
+  margin-top: 30px;
+}

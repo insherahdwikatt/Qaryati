@@ -6,6 +6,7 @@ Two scenarios against a locally running Qaryati instance. Results go in
 | Script | What it does | Auth |
 | --- | --- | --- |
 | `read-heavy.js` | Village search, native-SQL name suggestions, paged collection, village details | None (public) |
+| `analytics-read.js` | Recommendations, 2-village comparison, historical timeline, geographic neighbor suggestions | None (public) |
 | `write-oriented.js` | Login once per VU (CSRF → login → CSRF), then create pending population records and history entries | CONTRIBUTOR or ADMINISTRATOR |
 
 ## 1. Prepare data (dev profile only)

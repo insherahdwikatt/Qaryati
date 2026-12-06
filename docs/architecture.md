@@ -29,7 +29,11 @@ flowchart TD
 | Package | Responsibility |
 | --- | --- |
 | governorate | Governorate lookup and public list |
-| village | Identity, search, details, alternative names, directed neighbors and source links |
+| village | Identity, search, details, alternative names, directed neighbors, read-only geographic neighbor suggestions and source links |
+| dataquality | Village evidence coverage scoring (6 dimensions) and administrator coverage gap report |
+| recommendation | Explainable content-based village recommendations using Strategy Pattern and single-CTE bulk SQL |
+| comparison | Multi-village (2–4) side-by-side comparison preserving competing population claims and guarded derived insights |
+| timeline | Chronological timeline combining explicitly dated approved history and effective approved population claims |
 | population | Dated claims, visibility, review, conflicts, correction lineage and summaries |
 | history, heritage, economy, facility | Source-backed content, ownership, pending updates and administrator review |
 | source | References, source management and safe deletion |
@@ -142,3 +146,5 @@ Historical ADRs retain their original context:
 - [ADR-004: Transactional provenance and auditing](adr/ADR-004-transactional-provenance-auditing.md)
 - [ADR-005: Population review and competing evidence](adr/ADR-005-population-review-and-competing-evidence.md)
 - [ADR-006: External geocoding](adr/ADR-006-external-geocoding.md)
+- [ADR-007: Content-based village recommendation engine](adr/ADR-007-content-based-recommendation-engine.md)
+- [ADR-008: Multi-village comparison preserving competing evidence](adr/ADR-008-village-comparison-and-competing-evidence.md)

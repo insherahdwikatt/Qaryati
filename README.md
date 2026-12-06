@@ -1,4 +1,4 @@
-# Qaryati
+﻿# Qaryati
 
 Qaryati is an API-centric platform for organizing and providing reliable information about Palestinian villages.
 
@@ -85,7 +85,30 @@ Previous verification on 2026-11-29 recorded a successful package run with
 **379 tests**, zero failures/errors/skips, and JAR creation. See the
 [starter-data verification record](docs/starter-data.md). This was a previous run,
 not a newly executed check. Test counts are not a completion percentage.
+## Intelligent Village Data Quality Engine
 
+An automated analytics engine that evaluates village data
+coverage across six dimensions using approved evidence.
+
+Key features:
+
+- Explainable data coverage scoring.
+- Automatic identification of missing evidence.
+- Administrative dashboard for prioritizing data collection.
+- Cross-module analytics using optimized SQL aggregation.
+- Public and administrator-specific REST APIs.
+- Integration with the existing evidence review workflow.
+
+See [Data Quality Engine Documentation](docs/data-quality.md)
+for architecture, algorithm, API endpoints, and limitations.
+
+## Smart Village Recommendation, Comparison & Analytics Engines
+
+Read-only, explainable analytics built directly over Qaryati's approved workflow-managed village evidence:
+
+- **Smart Village Recommendation Engine (`GET /api/v1/villages/{villageId}/recommendations?limit=5`):** Deterministic content-based similarity across 7 Strategy Pattern dimensions (Haversine geographic distance, normalized Jaccard overlap for economy/heritage/history/facilities, comparable population scale under a conservative comparison-context policy, and land area) with dynamic weight re-normalization, minimum evidence thresholds, human-readable explanations, and the `"قرى مشابهة"` frontend section. See [Recommendations Documentation](docs/recommendations.md) and [ADR-007](docs/adr/ADR-007-content-based-recommendation-engine.md).
+- **Smart Village Comparison (`GET /api/v1/villages/compare?ids=1,2,3`):** Side-by-side comparison of 2 to 4 visible villages reusing `DataQualityCalculator`, preserving competing approved population claims and comparison contexts without silently picking canonical values, and returning pairwise distances, indicative population density (explicitly flagged as unverified for geographic boundary and time-period alignment), same-context population growth, and shared traits. Integrated as a dedicated Arabic comparison view (`مقارنة القرى`). See [Village Comparison Documentation](docs/village-comparison.md) and [ADR-008](docs/adr/ADR-008-village-comparison-and-competing-evidence.md).
+- **Historical Village Timeline (`GET /api/v1/villages/{villageId}/timeline`) & Geographic Neighbor Suggestions (`GET /api/v1/villages/{villageId}/neighbors/suggestions`):** Chronological view of explicitly dated approved history and population records without fabricated dates, plus read-only coordinate-based nearby village suggestions explicitly distinguished from officially documented neighbor records. See [Timeline & Neighbor Suggestions Documentation](docs/timeline-and-neighbor-suggestions.md).
 ## API Overview
 
 All application API paths below use the `/api/v1` prefix.
@@ -97,6 +120,11 @@ All application API paths below use the `/api/v1` prefix.
 - Village search: `/api/v1/villages/search`
 - Village name suggestions: `/api/v1/villages/suggest?q=...` (primary and alternative names)
 - Village details: `/api/v1/villages/{id}`
+- Village data coverage: `/api/v1/villages/{id}/data-quality` (administrator report: `/api/v1/admin/data-quality/report`)
+- Similar village recommendations: `/api/v1/villages/{id}/recommendations?limit=5`
+- Multi-village comparison (2–4 villages): `/api/v1/villages/compare?ids=1,2,3`
+- Chronological village timeline: `/api/v1/villages/{id}/timeline`
+- Geographic neighbor suggestions (read-only): `/api/v1/villages/{id}/neighbors/suggestions`
 - Governorate population summary: `/api/v1/population-summaries/governorates`
 - Geocoding suggestions (administrator): `GET /api/v1/villages/{id}/geocode`
 - Apply a suggestion (administrator): `POST /api/v1/villages/{id}/geocode/apply`
@@ -480,6 +508,12 @@ Synthetic `SEED-` performance fixtures are separate from curated real facts.
 - [Architecture](docs/architecture.md) and [database design and ERD](docs/database.md)
 - [Performance testing report](docs/performance.md) and [k6 scripts](perf/README.md)
 - [ADR-006: External geocoding](docs/adr/ADR-006-external-geocoding.md)
+- [ADR-007: Content-based recommendation engine](docs/adr/ADR-007-content-based-recommendation-engine.md)
+- [ADR-008: Multi-village comparison preserving competing evidence](docs/adr/ADR-008-village-comparison-and-competing-evidence.md)
+- [Data Quality Engine](docs/data-quality.md)
+- [Smart Village Recommendation Engine](docs/recommendations.md)
+- [Smart Village Comparison](docs/village-comparison.md)
+- [Historical Timeline & Geographic Neighbor Suggestions](docs/timeline-and-neighbor-suggestions.md)
 - [Team handoff](docs/team-handoff.md)
 - [Curated starter data and import](docs/starter-data.md)
 

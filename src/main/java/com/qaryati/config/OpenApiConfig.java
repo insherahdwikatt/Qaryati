@@ -123,7 +123,8 @@ OpenApiCustomizer problemResponsesCustomizer() {
                             path.equals("/api/v1/sources") ||
                             path.startsWith("/api/v1/sources/") ||
                             path.endsWith("/sources") ||
-                            path.endsWith("/geocode")
+                            path.endsWith("/geocode") ||
+                            path.equals("/api/v1/admin/data-quality/report")
                         );
 
                 boolean authenticatedRead =
