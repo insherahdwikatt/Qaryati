@@ -9,8 +9,8 @@ The platform combines public browsing with authenticated contributions, independ
 | Resource | Link |
 |---|---|
 | Live Website | https://qaryati-five.vercel.app/ |
-| Backend | https://qaryati-xkls.onrender.com |
-| API Base | https://qaryati-xkls.onrender.com/api/v1 |
+| Backend | https://qaryati-api-mh.azurewebsites.net |
+| API Base | https://qaryati-api-mh.azurewebsites.net/api/v1 |
 | Public API Documentation | https://ydz42ovs0s.apidog.io/ |
 | Project Wiki | https://github.com/insherahdwikatt/Qaryati/wiki |
 
@@ -59,7 +59,7 @@ Missing information remains distinguishable from measured values. Recommendation
 | Testing | JUnit, Spring Boot Test, MockMvc, Testcontainers, Node.js tests |
 | Performance | k6 and PostgreSQL query-plan analysis |
 | Documentation | springdoc-openapi, Swagger UI, Apidog, Markdown, Mermaid |
-| Build and deployment | Maven Wrapper, Docker, Docker Compose, Vercel, Render |
+| Build and deployment | Maven Wrapper, Docker, Docker Compose, Vercel, Microsoft Azure |
 | Collaboration | Git and GitHub |
 
 ## Architecture
@@ -77,11 +77,11 @@ Shared infrastructure provides authentication, authorization, validation, error 
 The React frontend is deployed separately from the Spring Boot backend:
 
 - **Vercel:** frontend hosting.
-- **Render:** backend hosting.
+- **Microsoft Azure:** backend and PostgreSQL database hosting.
 - **PostgreSQL:** persistent application data.
 - **Apidog:** public API documentation.
 
-The frontend reads its API base from `VITE_API_URL`. The Vercel configuration forwards `/api` requests to the Render backend.
+The frontend reads its API base from `VITE_API_URL`. The Vercel configuration forwards `/api` requests to the Azure backend.
 
 See [Architecture](https://github.com/insherahdwikatt/Qaryati/wiki/Architecture) for diagrams and design justification.
 
@@ -187,6 +187,8 @@ Compose commands requiring environment configuration must run in a terminal wher
 
 ## Deployment Configuration
 
+The frontend is hosted on Vercel. The Spring Boot backend and PostgreSQL database are hosted on Microsoft Azure.
+
 For the Vercel forwarding arrangement, build the frontend with:
 
 ```text
@@ -196,7 +198,7 @@ VITE_API_URL=/api/v1
 `frontend/vercel.json` forwards:
 
 ```text
-/api/:path* → https://qaryati-xkls.onrender.com/api/:path*
+/api/:path* → https://qaryati-api-mh.azurewebsites.net/api/:path*
 ```
 
 Vite incorporates environment settings during the build. Updating them requires rebuilding the frontend.
@@ -233,7 +235,7 @@ The production profile disables these endpoints by default unless `QARYATI_API_D
 
 ```bash
 curl --request GET \
-  'https://qaryati-xkls.onrender.com/api/v1/villages?page=0&size=10'
+  'https://qaryati-api-mh.azurewebsites.net/api/v1/villages?page=0&size=10'
 ```
 
 ### Resource Areas
